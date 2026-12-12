@@ -1,8 +1,8 @@
 {
-    "version":  "4",
+    "version":  "5",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-12 17:08",
+    "date":  "2026-12-12 17:47",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -119,6 +119,12 @@
                      "url":  "https://cdn.modrinth.com/data/jJfV67b1/versions/lTAAe4sZ/citadel-2.6.3-1.20.1.jar"
                  },
                  {
+                     "file":  "Clumps-forge-1.20.1-12.0.0.4.jar",
+                     "sha1":  "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+                     "size":  20300,
+                     "url":  "https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar"
+                 },
+                 {
                      "file":  "Connector-1.0.0-beta.49+1.20.1.jar",
                      "sha1":  "328ed70459bbae96e8f9cf4d90d7a4169decaf1d",
                      "size":  5046108,
@@ -215,6 +221,12 @@
                      "url":  "https://cdn.modrinth.com/data/tpehi7ww/versions/ojHpWOrz/dungeons-and-taverns-3.0.3.f.jar"
                  },
                  {
+                     "file":  "dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
+                     "sha1":  "43b3e0766a9e7a30651cc01756476657b865b7a2",
+                     "size":  402345,
+                     "url":  "https://cdn.modrinth.com/data/LQ3K71Q1/versions/EjdIWWqG/dynamic-fps-3.11.4%2Bminecraft-1.20.0-forge.jar"
+                 },
+                 {
                      "file":  "easy_npc_bundle-forge-1.20.1-7.22.2.jar",
                      "sha1":  "b18ca9d6c73b6cb8919fb6eda0dbf99a3184059b",
                      "size":  25441,
@@ -279,6 +291,18 @@
                      "sha1":  "efdf64144852cb4c79396ba1303a3752ad023818",
                      "size":  425995,
                      "url":  "https://cdn.modrinth.com/data/iYGRt6QB/versions/z7GZWiak/FarmersStructures-1.0.4-1.20.jar"
+                 },
+                 {
+                     "file":  "FastSuite-1.20.1-5.1.2.jar",
+                     "sha1":  "32ea4495b0e646f8f060e4e97d17044dd9fdefbd",
+                     "size":  26600,
+                     "url":  "https://cdn.modrinth.com/data/roccmqou/versions/nhk4VpGm/FastSuite-1.20.1-5.1.2.jar"
+                 },
+                 {
+                     "file":  "ferritecore-6.0.1-forge.jar",
+                     "sha1":  "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
+                     "size":  123034,
+                     "url":  "https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar"
                  },
                  {
                      "file":  "firstperson-forge-2.8.0-mc1.20.1.jar",
@@ -419,6 +443,12 @@
                      "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/eqVRAF1i/mezz_config-1.20.1-forge-0.7.3.jar"
                  },
                  {
+                     "file":  "modernfix-forge-5.28.9+mc1.20.1.jar",
+                     "sha1":  "3bc9424f39067142bea6852c33cd6e88d8e9adf9",
+                     "size":  1045690,
+                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/bN1zN6sT/modernfix-forge-5.28.9%2Bmc1.20.1.jar"
+                 },
+                 {
                      "file":  "moonlight-1.20-2.16.39-forge.jar",
                      "sha1":  "12405de298c0d6c8ba53effdc5c8f28edee3aadc",
                      "size":  1423451,
@@ -489,6 +519,12 @@
                      "sha1":  "a1b3cdfb0895cbfc81a53f6f6eacdb0a0ee091e1",
                      "size":  70069,
                      "url":  "https://cdn.modrinth.com/data/P8STLvzB/versions/CucvhaTX/Perception-FORGE-0.1.4%2B1.20.1.jar"
+                 },
+                 {
+                     "file":  "Placebo-1.20.1-8.6.3.jar",
+                     "sha1":  "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f",
+                     "size":  282474,
+                     "url":  "https://cdn.modrinth.com/data/tCkE8p2N/versions/6SkuAGoz/Placebo-1.20.1-8.6.3.jar"
                  },
                  {
                      "file":  "ragdollified-forge-1.20.1-1.2.2.jar",
@@ -810,6 +846,11 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/dynamic_fps.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/embeddium-mixins.properties",
                           "sha1":  "a729ee50d18cf2204ff9fc33bc21641d55185c88",
                           "init_only":  false
@@ -850,6 +891,16 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/fastsuite.cfg",
+                          "sha1":  "53080f2147a8fccc967a70c817a01819e1a4e0e7",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/ferritecore-mixin.toml",
+                          "sha1":  "bada32b53873ce4121ffefb82ca804c94aef2e0b",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/firstperson.json",
                           "sha1":  "55267bb6ab68f555c50522997ff88d3dae99df15",
                           "init_only":  false
@@ -881,7 +932,7 @@
                       },
                       {
                           "path":  "config/handson_delight.properties",
-                          "sha1":  "4c19e756f57d0330cf76ae9051c9aa0ab30c6622",
+                          "sha1":  "310047848c61b60e0c83b28f5315e4c111ec2333",
                           "init_only":  false
                       },
                       {
@@ -930,6 +981,16 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/modernfix-common.toml",
+                          "sha1":  "046452d3af87f5c1fd5de5650e3d1b73c930fd92",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/modernfix-mixins.properties",
+                          "sha1":  "ed98cc676ea9a10c0901c94c6d97dd4df6275c71",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/moonlight-client.toml",
                           "sha1":  "2b7b74e7a52aa0863a6d8d92ceca1e7e5dc247be",
                           "init_only":  false
@@ -961,12 +1022,12 @@
                       },
                       {
                           "path":  "config/oculus.properties",
-                          "sha1":  "9ab68b10bcd4ff22dab9ec7711d5a8b5792317f8",
+                          "sha1":  "5ab1a27f19e1935cb0eb51f8a488f2ba66de7f5d",
                           "init_only":  false
                       },
                       {
                           "path":  "config/packetfixer.properties",
-                          "sha1":  "15b9200ca1e13b38f191405dbb7db5344cb789bf",
+                          "sha1":  "d2298b3c907786af9cd07538546888ec611e4430",
                           "init_only":  false
                       },
                       {
@@ -2276,7 +2337,7 @@
                       },
                       {
                           "path":  "config/fabric/indigo-renderer.properties",
-                          "sha1":  "dece329e4ca1a305189d4aee2fbb72d15f5c642e",
+                          "sha1":  "918ceb317db3243269394f7418ad0f56aba05eb5",
                           "init_only":  false
                       },
                       {

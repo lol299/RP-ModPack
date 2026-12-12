@@ -3,3 +3,18 @@
 https://cdn.modrinth.com/data/Gh3tnMca/versions/I108Sjye/SimpleLogin-Universal-Forge-1.17.0.jar
 # SkinRestorer - affiche les skins meme sans compte officiel (/skin set ...)
 https://cdn.modrinth.com/data/ghrZDhGW/versions/1Z5DYMhm/skinrestorer-2.11.1%2B1.20-forge.jar
+# --- Optimisation (ajoute le 2026-12-12) ---
+# Canary - optimisations generales du serveur (port de Lithium)
+https://cdn.modrinth.com/data/qa2H4BS9/versions/lauzXB0n/canary-mc1.20.1-0.3.3.jar
+# Noisium - generation du terrain plus rapide
+https://cdn.modrinth.com/data/KuNKN7d2/versions/gbYUKrDP/noisium-forge-2.3.0%2Bmc1.20-1.20.1.jar
+# Structure Layout Optimizer - generation des structures (villages, chateaux...) plus rapide
+https://cdn.modrinth.com/data/ayPU0OHc/versions/h6AhmnSU/structure_layout_optimizer-forge-1.0.12.jar
+# Resourceful Config - requis par Structure Layout Optimizer
+https://cdn.modrinth.com/data/M1953qlQ/versions/DERs8u7v/resourcefulconfig-forge-1.20.1-2.1.3.jar
+# Async Locator - /locate et cartes d'explorateur sans freeze
+https://cdn.modrinth.com/data/rkN8aqci/versions/Eip0qUwF/async-locator-forge-1.20-1.3.0.jar
+# AI Improvements - IA des mobs plus legere
+https://cdn.modrinth.com/data/DSVgwcji/versions/eJihmpNQ/AI-Improvements-1.20-0.5.2.jar
+# spark - analyse des lags (/spark profiler)
+https://cdn.modrinth.com/data/l6YH9Als/versions/4FXHDE9F/spark-1.10.53-forge.jar
