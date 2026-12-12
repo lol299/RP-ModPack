@@ -1,8 +1,8 @@
 {
-    "version":  "1",
+    "version":  "2",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-12 01:03",
+    "date":  "2026-12-12 01:28",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -2305,6 +2305,11 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/fancymenu/assets/b1_gris.png",
+                          "sha1":  "352ac19e367e9f4b200722e5ae7d4413ac3408f5",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/fancymenu/assets/b2.png",
                           "sha1":  "72c398e5ff04479990720511229426dfb0ea07e1",
                           "init_only":  false
@@ -2346,7 +2351,7 @@
                       },
                       {
                           "path":  "config/fancymenu/customization/title_screen_layout.txt",
-                          "sha1":  "ebda6ed61caef0ac93d9b422778c329344e8a7b7",
+                          "sha1":  "e106163302554dcab4b2729c462ac0c681679276",
                           "init_only":  false
                       },
                       {

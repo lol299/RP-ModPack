@@ -451,6 +451,75 @@ element {
 }
 
 element {
+  button_element_executable_block_identifier = cafe8fcd-ae36-4f37-bc7c-d6ea97477435-1797035307384
+  [executable_block:cafe8fcd-ae36-4f37-bc7c-d6ea97477435-1797035307384][type:generic] = [executables:]
+  backgroundnormal = [source:local]/config/fancymenu/assets/b1_gris.png
+  backgroundhovered = [source:local]/config/fancymenu/assets/b1_gris.png
+  background_texture_inactive = [source:local]/config/fancymenu/assets/b1_gris.png
+  restartbackgroundanimations = true
+  nine_slice_custom_background = false
+  nine_slice_border_x = 5
+  nine_slice_border_y = 5
+  label = §7Rejoindre
+  description = §cTon modpack n'est pas à jour.%n%§7Clique sur « Mise à jour disponible ! »%n%§7puis lance MettreAJour.bat.
+  label_scale = 1.5
+  navigatable = true
+  widget_active_state_requirement_container_identifier = 740845ca-4bbe-42c7-903a-c69e65669cfc-1797035307384
+  [loading_requirement_container_meta:740845ca-4bbe-42c7-903a-c69e65669cfc-1797035307384] = [groups:][instances:f0e27171-811e-45f0-b87e-f8aec41a9b43-1797035307384;]
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if][req_id:f0e27171-811e-45f0-b87e-f8aec41a9b43-1797035307384] = ["mode":"contains","text":"<><{"placeholder":"file_text","values":{"path_or_url":"/modpack_version.txt","mode":"last","last_lines":"1"}}>","compare_with":"<{"placeholder":"webtext","values":{"link":"https://raw.githubusercontent.com/lol299/RP-ModPack/main/version.txt"}}>"]$
+  is_template = false
+  template_apply_width = false
+  template_apply_height = false
+  template_apply_posx = false
+  template_apply_posy = false
+  template_apply_opacity = false
+  template_apply_visibility = false
+  template_apply_label = false
+  template_share_with = buttons
+  nine_slice_slider_handle = false
+  nine_slice_slider_handle_border_x = 5
+  nine_slice_slider_handle_border_y = 5
+  element_type = custom_button
+  instance_identifier = 3be15eb6-85ac-4992-ad0b-03d452ad3cf4-1797035307384
+  appearance_delay = no_delay
+  appearance_delay_seconds = 1.0
+  fade_in_v2 = no_fading
+  fade_in_speed = 1.0
+  fade_out = no_fading
+  fade_out_speed = 1.0
+  base_opacity = 1.0
+  auto_sizing = false
+  auto_sizing_base_screen_width = 1920
+  auto_sizing_base_screen_height = 1080
+  sticky_anchor = false
+  anchor_point = mid-centered
+  x = -75
+  y = -18
+  width = 151
+  height = 37
+  stretch_x = false
+  stretch_y = false
+  stay_on_screen = true
+  element_loading_requirement_container_identifier = 2ba25ce6-3d0c-4a74-8704-125bc76e7ff5-1797035307384
+  [loading_requirement_container_meta:2ba25ce6-3d0c-4a74-8704-125bc76e7ff5-1797035307384] = [groups:][instances:4f1e6639-98e3-45c2-bc3c-b48792164884-1797035307384;]
+  [loading_requirement:fancymenu_visibility_requirement_is_text][requirement_mode:if_not][req_id:4f1e6639-98e3-45c2-bc3c-b48792164884-1797035307384] = ["mode":"contains","text":"<><{"placeholder":"file_text","values":{"path_or_url":"/modpack_version.txt","mode":"last","last_lines":"1"}}>","compare_with":"<{"placeholder":"webtext","values":{"link":"https://raw.githubusercontent.com/lol299/RP-ModPack/main/version.txt"}}>"]$
+  enable_parallax = false
+  parallax_intensity_v2 = 0.5
+  invert_parallax = false
+  animated_offset_x = 0
+  animated_offset_y = 0
+  load_once_per_session = false
+  in_editor_color = #FFC800FF
+  layer_hidden_in_editor = false
+  rotation_degrees = 0.0
+  advanced_rotation_mode = false
+  vertical_tilt_degrees = 0.0
+  advanced_vertical_tilt_mode = false
+  horizontal_tilt_degrees = 0.0
+  advanced_horizontal_tilt_mode = false
+}
+
+element {
   button_element_executable_block_identifier = 3afa41e4-cb73-4efa-9af6-c1f58bcc0bc3-1797031851802
   [executable_action_instance:c686be0e-e47d-4466-916c-c8e07721e266-1797031851802][action_type:set_variable] = menu_autre:oui
   [executable_block:3afa41e4-cb73-4efa-9af6-c1f58bcc0bc3-1797031851802][type:generic] = [executables:c686be0e-e47d-4466-916c-c8e07721e266-1797031851802;]
@@ -624,9 +693,9 @@ element {
   sticky_anchor = false
   anchor_point = mid-centered
   x = -100
-  y = -18
+  y = 25
   width = 200
-  height = 37
+  height = 25
   stretch_x = false
   stretch_y = false
   stay_on_screen = true
