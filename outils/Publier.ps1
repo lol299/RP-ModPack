@@ -4,7 +4,8 @@
 # =====================================================================
 param(
     [string]$Instance = "E:\Jeux\curseforge\Instances\RP",
-    [string]$Message = ""
+    [string]$Message = "",
+    [switch]$SansEnvoi   # prepare tout mais n'envoie rien sur GitHub
 )
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
@@ -76,6 +77,34 @@ if ($introuvables.Count) {
 }
 Write-Host ("  {0} mods ({1} Modrinth, {2} CurseForge)" -f $mods.Count, ($mods | Where-Object { $_.url -like "*modrinth*" }).Count, ($mods | Where-Object { $_.url -notlike "*modrinth*" }).Count)
 
+# --- 1b. Liste des mods du serveur (sans les mods "client seulement") -------
+$projet = @{}   # sha1 -> id du projet Modrinth
+foreach ($p in $mr.PSObject.Properties) { $projet[$p.Name] = $p.Value.project_id }
+$ids = @($projet.Values | Sort-Object -Unique)
+$clientSeul = @{}
+for ($i = 0; $i -lt $ids.Count; $i += 50) {
+    $lot = $ids[$i..([Math]::Min($i + 49, $ids.Count - 1))]
+    $q = [Uri]::EscapeDataString((ConvertTo-Json @($lot) -Compress))
+    foreach ($pr in (Invoke-RestMethod -Uri "https://api.modrinth.com/v2/projects?ids=$q" -UserAgent "rp-modpack-updater/1.0")) {
+        if ($pr.server_side -eq "unsupported") { $clientSeul[$pr.id] = $true }
+    }
+}
+$motifs = @()
+$ex = Join-Path $Repo "serveur\exclus.txt"
+if (Test-Path $ex) { $motifs = @(Get-Content $ex | Where-Object { $_.Trim() -and -not $_.StartsWith("#") } | ForEach-Object { $_.Trim() }) }
+$serveur = @(); $modsClient = @()
+foreach ($m in $mods) {
+    $out = ($projet.ContainsKey($m.sha1) -and $clientSeul.ContainsKey($projet[$m.sha1]))
+    foreach ($mo in $motifs) { if ($m.file -like $mo) { $out = $true } }
+    if ($out) { $modsClient += $m.file } else { $serveur += $m.url }
+}
+New-Item -ItemType Directory -Force (Join-Path $Repo "serveur") | Out-Null
+$entete = "# Mods du serveur RP - genere par Publier.ps1, ne pas modifier a la main`n"
+$seul = Join-Path $Repo "serveur\mods-serveur-seulement.txt"
+if (Test-Path $seul) { $serveur += @(Get-Content $seul | Where-Object { $_.Trim() -and -not $_.StartsWith("#") } | ForEach-Object { $_.Trim() }) }
+[IO.File]::WriteAllText((Join-Path $Repo "serveur\mods.txt"), $entete + ($serveur -join "`n") + "`n", $Utf8)
+Write-Host ("  Serveur : {0} mods ({1} mods client exclus)" -f $serveur.Count, $modsClient.Count)
+
 # --- 2. Overrides : copier configs, packs, menu... -------------------------
 Write-Host "Copie des configs..."
 if (Test-Path $Overrides) { Remove-Item -Recurse -Force $Overrides }
@@ -125,6 +154,7 @@ Write-Host "  Version $version" -ForegroundColor Green
 Push-Location $Repo
 try {
     if (-not (Test-Path ".git")) { throw "Ce dossier n'est pas encore un depot git." }
+    if ($SansEnvoi) { Write-Host "Version $version prete localement (rien n'a ete envoye)." -ForegroundColor Yellow; return }
     git add -A
     if (-not $Message) { $Message = "Version $version" }
     git commit -q -m $Message

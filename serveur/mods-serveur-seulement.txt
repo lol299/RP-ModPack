@@ -1,0 +1,5 @@
+# Mods installes UNIQUEMENT sur le serveur (pas chez les joueurs) : un lien de telechargement par ligne.
+# SimpleLogin - connexion par mot de passe (/register, /login)
+https://cdn.modrinth.com/data/Gh3tnMca/versions/I108Sjye/SimpleLogin-Universal-Forge-1.17.0.jar
+# SkinRestorer - affiche les skins meme sans compte officiel (/skin set ...)
+https://cdn.modrinth.com/data/ghrZDhGW/versions/1Z5DYMhm/skinrestorer-2.11.1%2B1.20-forge.jar

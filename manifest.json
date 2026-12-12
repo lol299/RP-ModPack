@@ -1,8 +1,8 @@
 {
-    "version":  "3",
+    "version":  "4",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-12 01:55",
+    "date":  "2026-12-12 17:08",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -2056,7 +2056,7 @@
                       },
                       {
                           "path":  "config/biomeswevegone/world_generation.json",
-                          "sha1":  "686f460d71bdca0f07d863d7da6606f1ce2925b7",
+                          "sha1":  "a5f1db65587fdaa051f03d40785b41842f87605a",
                           "init_only":  false
                       },
                       {

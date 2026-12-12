@@ -1,0 +1,47 @@
+# Serveur Minecraft RP - Forge 1.20.1 (47.4.28)
+# A coller dans Portainer : Stacks > Add stack > Web editor
+# Les fichiers du serveur (monde, configs, mods) sont dans /opt/RP sur la machine.
+
+services:
+  minecraft-rp:
+    image: itzg/minecraft-server:java17
+    container_name: minecraft-rp
+    restart: unless-stopped
+    stdin_open: true          # console accessible depuis Portainer (Attach)
+    tty: true
+    ports:
+      - "25565:25565"         # jeu (TCP)
+      - "24454:24454/udp"     # Simple Voice Chat (UDP)
+    volumes:
+      - /opt/RP:/data
+    environment:
+      EULA: "TRUE"
+      TZ: "Europe/Paris"
+
+      # --- Version -------------------------------------------------------
+      TYPE: "FORGE"
+      VERSION: "1.20.1"
+      FORGE_VERSION: "47.4.28"
+
+      # --- Mods : synchronises depuis GitHub a chaque demarrage -------------
+      # Liste generee par Publier.bat (sans les mods "client seulement")
+      MODS_FILE: "https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/mods.txt"
+      REMOVE_OLD_MODS: "TRUE"
+
+      # --- Memoire --------------------------------------------------------------
+      MEMORY: "10G"
+      USE_AIKAR_FLAGS: "true"
+
+      # --- Joueurs ----------------------------------------------------------------
+      ONLINE_MODE: "FALSE"    # pas de verification des comptes Minecraft
+      MAX_PLAYERS: "12"
+      MOTD: "§6Le Royaume §f- §cRP Médiéval de Noël"
+
+      # --- Monde ------------------------------------------------------------------
+      DIFFICULTY: "normal"
+      VIEW_DISTANCE: "10"
+      SIMULATION_DISTANCE: "8"
+      SPAWN_PROTECTION: "0"
+      ALLOW_FLIGHT: "TRUE"    # evite les expulsions avec planeurs / machines Create
+      ENABLE_COMMAND_BLOCK: "TRUE"
+      MAX_TICK_TIME: "-1"     # evite les arrets du serveur sur un gros lag (pre-generation...)

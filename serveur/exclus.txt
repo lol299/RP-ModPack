@@ -1,0 +1,8 @@
+# Mods a NE PAS installer sur le serveur (client uniquement), un motif par ligne.
+# Les mods marques "client seulement" sur Modrinth sont deja exclus automatiquement.
+studious-keybinds-*
+voice-physics-*
+Cinematic Interaction-*
+fancymenu_*
+konkrete_*
+melody_*
