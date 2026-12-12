@@ -129,6 +129,9 @@ try {
     if (-not $Message) { $Message = "Version $version" }
     git commit -q -m $Message
     if (-not (git remote)) { Write-Host "Version $version prete (pas encore de depot GitHub relie, rien n'a ete envoye)." -ForegroundColor Yellow; return }
+    # Recupere d'abord ce qui a ete modifie directement sur le site GitHub (ex : README)
+    git -c core.editor=true pull --rebase -q
+    if ($LASTEXITCODE -ne 0) { git rebase --abort 2>$null; throw "Conflit avec une modification faite sur GitHub : demande de l'aide." }
     git push -q
     if ($LASTEXITCODE -ne 0) { throw "Echec de l'envoi sur GitHub (git push)." }
     Write-Host "Version $version publiee ! Les joueurs verront l'alerte au prochain lancement." -ForegroundColor Green
