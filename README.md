@@ -5,7 +5,7 @@ Minecraft **1.20.1** · Forge **47.4.28** · serveur **lol.plumy25.fr**
 ## Installation (une seule fois)
 
 1. Dans **CurseForge** → onglet Minecraft → **Créer un profil personnalisé** (« Create Custom Profile »).
-   - Nom : `RP` (ou ce que tu veux)
+   - Nom : `RP`
    - Version : **1.20.1**
    - Mod loader : **Forge 47.4.28**
 2. Sur le profil créé : **⋯ → Ouvrir le dossier**.
@@ -24,9 +24,3 @@ Clique dessus : le jeu se ferme et ouvre le dossier → double-clique sur **Mett
 Tes réglages perso (touches, graphismes, minimap) ne sont pas touchés.
 Les mods retirés du modpack sont déplacés dans le dossier `mods_retires` (pas supprimés).
 
----
-
-### Pour l'admin
-
-Après avoir modifié le modpack dans `E:\Jeux\curseforge\Instances\RP`, double-clique sur **Publier.bat** :
-la version augmente, la liste des mods et les configs sont envoyées sur GitHub, et les joueurs voient l'alerte.
