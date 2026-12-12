@@ -1,8 +1,8 @@
 {
-    "version":  "5",
+    "version":  "6",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-12 17:47",
+    "date":  "2026-12-12 18:36",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -197,10 +197,10 @@
                      "url":  "https://cdn.modrinth.com/data/rmDY6fYt/versions/1lt5savO/delightlib-26.05.18-1.20-forge.jar"
                  },
                  {
-                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.24.jar",
-                     "sha1":  "646c350153c80b68a6e13ae217a3cb9e01d3be37",
-                     "size":  1929659,
-                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/3x87ARbF/diegesis-forge-1.20.1-1.0.0-beta.24.jar"
+                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.25.jar",
+                     "sha1":  "70509619e78e80026272051ba8f575962e9fd216",
+                     "size":  1940611,
+                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/J3kdNgHq/diegesis-forge-1.20.1-1.0.0-beta.25.jar"
                  },
                  {
                      "file":  "displaydelight-1.7.0.jar",
@@ -335,10 +335,10 @@
                      "url":  "https://edge.forgecdn.net/files/5787/839/GlitchCore-forge-1.20.1-0.0.1.1.jar"
                  },
                  {
-                     "file":  "handson_delight-forge-1.20.1-1.8.1.jar",
-                     "sha1":  "0e30f68915ca2098f3b212048e8029b894b2a67b",
-                     "size":  1749905,
-                     "url":  "https://cdn.modrinth.com/data/akw8BJFr/versions/I92eebMh/handson_delight-forge-1.20.1-1.8.1.jar"
+                     "file":  "handson_delight-forge-1.20.1-1.9.0.jar",
+                     "sha1":  "b00c98e2e1058fd19005cd99cbeddc2788632c15",
+                     "size":  1751590,
+                     "url":  "https://cdn.modrinth.com/data/akw8BJFr/versions/SiC0Ex9H/handson_delight-forge-1.20.1-1.9.0.jar"
                  },
                  {
                      "file":  "hearth_and_home-forge-1.20.1-2.0.3.jar",
@@ -411,6 +411,12 @@
                      "sha1":  "68ed3fa9524bef601064f49f60a30423db2f8fdc",
                      "size":  2041283,
                      "url":  "https://cdn.modrinth.com/data/1DWmBJVA/versions/2I4cH49O/letsdo-vinery-forge-1.4.41.jar"
+                 },
+                 {
+                     "file":  "lithostitched-forge-1.20.1-1.4.12.jar",
+                     "sha1":  "c8a23f9c1975f11a8d10110aa862251a6043db78",
+                     "size":  480788,
+                     "url":  "https://cdn.modrinth.com/data/XaDC71GB/versions/Uqt1Zm1l/lithostitched-forge-1.20.1-1.4.12.jar"
                  },
                  {
                      "file":  "mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
@@ -539,6 +545,12 @@
                      "url":  "https://cdn.modrinth.com/data/B3pb093D/versions/PdGBsNte/ritchiesprojectilelib-2.1.1%2Bmc.1.20.1-forge.jar"
                  },
                  {
+                     "file":  "schematicprinter-2.0.0.jar",
+                     "sha1":  "a95ee349b02461814f8313a3e3a1fb71b9fe911d",
+                     "size":  239352,
+                     "url":  "https://edge.forgecdn.net/files/9586/565/schematicprinter-2.0.0.jar"
+                 },
+                 {
                      "file":  "SereneSeasons-forge-1.20.1-9.1.0.3.jar",
                      "sha1":  "e553c2a50dc08d7b8b2aee6da1db0dc156fe961a",
                      "size":  160885,
@@ -605,10 +617,22 @@
                      "url":  "https://cdn.modrinth.com/data/fFEIiSDQ/versions/geO7x6Vi/supplementaries-1.20-3.1.45-forge.jar"
                  },
                  {
+                     "file":  "tectonic-3.0.17-forge-1.20.1.jar",
+                     "sha1":  "07bfe13bc1bd75a6277f3d62bf92a549b33067a9",
+                     "size":  322575,
+                     "url":  "https://cdn.modrinth.com/data/lWDHr9jE/versions/KLmvRxwh/tectonic-3.0.17-forge-1.20.1.jar"
+                 },
+                 {
                      "file":  "TerraBlender-forge-1.20.1-3.0.1.11.jar",
                      "sha1":  "ee0e4263fe48320ee6a79939be7299497f695744",
                      "size":  107575,
                      "url":  "https://cdn.modrinth.com/data/kkmrDlKT/versions/IfcgopfA/TerraBlender-forge-1.20.1-3.0.1.11.jar"
+                 },
+                 {
+                     "file":  "Terralith_1.20.x_v2.5.4.jar",
+                     "sha1":  "79e1409b8db4ce86df9d6d6730f09c4bd8860a30",
+                     "size":  3156901,
+                     "url":  "https://cdn.modrinth.com/data/8oi3bsk5/versions/WeYhEb5d/Terralith_1.20.x_v2.5.4.jar"
                  },
                  {
                      "file":  "Tips-Forge-1.20.1-12.1.9.jar",
@@ -663,6 +687,12 @@
                      "sha1":  "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
                      "size":  536782,
                      "url":  "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar"
+                 },
+                 {
+                     "file":  "worldedit-mod-7.2.15.jar",
+                     "sha1":  "9c52765ca56f917ef8cbafc20e9a4f45c346508f",
+                     "size":  5825402,
+                     "url":  "https://cdn.modrinth.com/data/1u6JkXh5/versions/Wrlqaul6/worldedit-mod-7.2.15.jar"
                  },
                  {
                      "file":  "xaerominimap-forge-1.20.1-26.6.0.jar",
@@ -932,7 +962,7 @@
                       },
                       {
                           "path":  "config/handson_delight.properties",
-                          "sha1":  "310047848c61b60e0c83b28f5315e4c111ec2333",
+                          "sha1":  "8ab3b75386215704a2bcc1b7f50c31f55ac5a8da",
                           "init_only":  false
                       },
                       {
@@ -973,6 +1003,11 @@
                       {
                           "path":  "config/kiwi-common.yaml",
                           "sha1":  "f34bc5c866d532177b3af4f1542d59422a7c3529",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/lithostitched.json",
+                          "sha1":  "d8ab129158fc6ff5d685a9938528ec1d35c83e48",
                           "init_only":  false
                       },
                       {
@@ -1022,12 +1057,12 @@
                       },
                       {
                           "path":  "config/oculus.properties",
-                          "sha1":  "5ab1a27f19e1935cb0eb51f8a488f2ba66de7f5d",
+                          "sha1":  "c2398aca3062a6b0ec3333ed27b2090926d311b9",
                           "init_only":  false
                       },
                       {
                           "path":  "config/packetfixer.properties",
-                          "sha1":  "d2298b3c907786af9cd07538546888ec611e4430",
+                          "sha1":  "6f8e02ce80cec1349cb0e313e7d679d3a76d8b61",
                           "init_only":  false
                       },
                       {
@@ -1128,6 +1163,11 @@
                       {
                           "path":  "config/supplementaries-common.toml",
                           "sha1":  "9bf4e043e3e525a748b4736cb01be3339e98fedd",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/tectonic.json",
+                          "sha1":  "e8eca24272739a2de1c0c299602e86a04d11d38d",
                           "init_only":  false
                       },
                       {
@@ -2117,7 +2157,7 @@
                       },
                       {
                           "path":  "config/biomeswevegone/world_generation.json",
-                          "sha1":  "a5f1db65587fdaa051f03d40785b41842f87605a",
+                          "sha1":  "686f460d71bdca0f07d863d7da6606f1ce2925b7",
                           "init_only":  false
                       },
                       {
@@ -2337,7 +2377,7 @@
                       },
                       {
                           "path":  "config/fabric/indigo-renderer.properties",
-                          "sha1":  "918ceb317db3243269394f7418ad0f56aba05eb5",
+                          "sha1":  "a239633839106d1270e8613a7066a4470eb39fef",
                           "init_only":  false
                       },
                       {
@@ -2997,7 +3037,7 @@
                       },
                       {
                           "path":  "servers.dat",
-                          "sha1":  "85596c3ff66280e2523fb052122a0042e7c0d91a",
+                          "sha1":  "7dbaa6a638a6b78376583c79d38e4927780285de",
                           "init_only":  true
                       },
                       {
