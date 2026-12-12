@@ -461,7 +461,7 @@ element {
   nine_slice_border_x = 5
   nine_slice_border_y = 5
   label = §7Rejoindre
-  description = §cTon modpack n'est pas à jour.%n%§7Clique sur « Mise à jour disponible ! »%n%§7puis lance MettreAJour.bat.
+  description = §cTon modpack n'est pas à jour.%n%§7Clique sur « Mise à jour disponible ! » :%n%§7le jeu se ferme et la mise à jour se lance.
   label_scale = 1.5
   navigatable = true
   widget_active_state_requirement_container_identifier = 740845ca-4bbe-42c7-903a-c69e65669cfc-1797035307384
@@ -653,7 +653,7 @@ element {
 
 element {
   button_element_executable_block_identifier = aa4e1ab7-4a18-452e-8735-260049b67d9e-1797033406227
-  [executable_action_instance:32bef9c9-cfc0-42c1-b4b2-7268c1d8e0ca-1797033406227][action_type:open_file_folder_in_game_dir] = /
+  [executable_action_instance:32bef9c9-cfc0-42c1-b4b2-7268c1d8e0ca-1797033406227][action_type:open_file_folder_in_game_dir] = /MettreAJour.bat
   [executable_action_instance:e581778f-0c02-449b-8966-f75c96fb1a9a-1797033406227][action_type:quitgame] = 
   [executable_block:aa4e1ab7-4a18-452e-8735-260049b67d9e-1797033406227][type:generic] = [executables:32bef9c9-cfc0-42c1-b4b2-7268c1d8e0ca-1797033406227;e581778f-0c02-449b-8966-f75c96fb1a9a-1797033406227;]
   backgroundnormal = [source:local]/config/fancymenu/assets/b1.png

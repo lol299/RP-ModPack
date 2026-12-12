@@ -27,9 +27,18 @@ Write-Host "   Mise a jour du modpack RP" -ForegroundColor Cyan
 Write-Host "==============================================" -ForegroundColor Cyan
 
 # --- Minecraft doit etre ferme ------------------------------------------------
-$jeu = Get-CimInstance Win32_Process -Filter "name='javaw.exe' or name='java.exe'" -ErrorAction SilentlyContinue |
-       Where-Object { $_.CommandLine -and $_.CommandLine -like "*$Instance*" }
-if ($jeu) { Fin "Minecraft est encore ouvert ! Ferme le jeu puis relance MettreAJour.bat." "Red" }
+function Test-JeuOuvert {
+    [bool](Get-CimInstance Win32_Process -Filter "name='javaw.exe' or name='java.exe'" -ErrorAction SilentlyContinue |
+           Where-Object { $_.CommandLine -and $_.CommandLine -like "*$Instance*" })
+}
+if (Test-JeuOuvert) {
+    # Lance depuis le bouton du jeu : on attend que Minecraft se ferme (2 minutes max)
+    Write-Host "En attente de la fermeture de Minecraft..." -ForegroundColor Yellow
+    $t0 = Get-Date
+    while ((Test-JeuOuvert) -and ((Get-Date) - $t0).TotalSeconds -lt 120) { Start-Sleep -Seconds 1 }
+    if (Test-JeuOuvert) { Fin "Minecraft est encore ouvert ! Ferme le jeu puis relance MettreAJour.bat." "Red" }
+    Start-Sleep -Seconds 5   # laisse Windows liberer les fichiers des mods
+}
 
 # --- Lire la version en ligne ----------------------------------------------------
 try {

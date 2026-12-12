@@ -19,7 +19,8 @@ Minecraft **1.20.1** · Forge **47.4.28** · serveur **lol.plumy25.fr**
 ## Quand il y a une mise à jour
 
 Le menu du jeu affiche **« Mise à jour disponible ! »** à la place de « Rejoindre ».
-Clique dessus : le jeu se ferme et ouvre le dossier → double-clique sur **MettreAJour.bat** → relance le jeu.
+Clique dessus : le jeu se ferme et **la mise à jour se lance toute seule** (fenêtre noire).
+Attends le message « Modpack à jour », puis relance le jeu depuis CurseForge.
 
 Tes réglages perso (touches, graphismes, minimap) ne sont pas touchés.
 Les mods retirés du modpack sont déplacés dans le dossier `mods_retires` (pas supprimés).

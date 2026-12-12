@@ -1,8 +1,8 @@
 {
-    "version":  "2",
+    "version":  "3",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-12 01:28",
+    "date":  "2026-12-12 01:55",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -881,7 +881,7 @@
                       },
                       {
                           "path":  "config/handson_delight.properties",
-                          "sha1":  "177c16b1f4daf8647cd4c22d7e0e9f1c078889a0",
+                          "sha1":  "4c19e756f57d0330cf76ae9051c9aa0ab30c6622",
                           "init_only":  false
                       },
                       {
@@ -961,12 +961,12 @@
                       },
                       {
                           "path":  "config/oculus.properties",
-                          "sha1":  "69de34a84581690f25ea724e205719509a56b09f",
+                          "sha1":  "9ab68b10bcd4ff22dab9ec7711d5a8b5792317f8",
                           "init_only":  false
                       },
                       {
                           "path":  "config/packetfixer.properties",
-                          "sha1":  "0e4bd2ec6b2b3cef830d764070ca3523a2b503fb",
+                          "sha1":  "15b9200ca1e13b38f191405dbb7db5344cb789bf",
                           "init_only":  false
                       },
                       {
@@ -2276,7 +2276,7 @@
                       },
                       {
                           "path":  "config/fabric/indigo-renderer.properties",
-                          "sha1":  "8e6212cb7aadce82428bc9ba30161eb4234877f1",
+                          "sha1":  "dece329e4ca1a305189d4aee2fbb72d15f5c642e",
                           "init_only":  false
                       },
                       {
@@ -2351,7 +2351,7 @@
                       },
                       {
                           "path":  "config/fancymenu/customization/title_screen_layout.txt",
-                          "sha1":  "e106163302554dcab4b2729c462ac0c681679276",
+                          "sha1":  "2cea7474b9cc702159f714fa663413f73d95320d",
                           "init_only":  false
                       },
                       {
