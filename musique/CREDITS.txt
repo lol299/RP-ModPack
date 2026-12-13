@@ -1,0 +1,14 @@
+Musique de l'auberge de la Derniere Lanterne
+=============================================
+
+A copier dans la description / section "Musique" de chaque stream :
+
+The Britons, Master of the Feast, Minstrel Guild, Thatched Villagers, Village Consort,
+Kings of Tara, Midnight Tale, Suonatore di Liuto, Teller of the Tales, Pippin the Hunchback,
+Errigal, Frozen Star, Adeste Fideles Waltz, Nouvelle Noel, Winter Chimes
+by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Source des fichiers (liens directs utilises dans la table de gravure d'Etched) :
+https://incompetech.com/music/royalty-free/mp3-royaltyfree/<Titre>.mp3
