@@ -1,8 +1,8 @@
 {
-    "version":  "6",
+    "version":  "7",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-12 18:36",
+    "date":  "2026-12-13 02:02",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -65,6 +65,18 @@
                      "url":  "https://cdn.modrinth.com/data/uy4Cnpcm/versions/7eS5OIHj/Bookshelf-Forge-1.20.1-20.2.15.jar"
                  },
                  {
+                     "file":  "Bountiful-6.0.4+1.20.1-forge.jar",
+                     "sha1":  "3627112f17aeef9018d98883a2469e7f90afc3c4",
+                     "size":  502662,
+                     "url":  "https://cdn.modrinth.com/data/BpwWFOVM/versions/EM7Su3PD/Bountiful-6.0.4%2B1.20.1-forge.jar"
+                 },
+                 {
+                     "file":  "BrewinAndChewin-1.20.1-3.2.1.jar",
+                     "sha1":  "b11a91386ef9da2569b69fd4c229b1c31dcc2eb9",
+                     "size":  1206255,
+                     "url":  "https://cdn.modrinth.com/data/hIu9KJTT/versions/9myDFPCD/BrewinAndChewin-1.20.1-3.2.1.jar"
+                 },
+                 {
                      "file":  "butchery-5.3.1-forge-1.20.1.jar",
                      "sha1":  "6d13f93b8ca637c8c7c1132b95836f4fedea6b4f",
                      "size":  18734666,
@@ -125,6 +137,12 @@
                      "url":  "https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar"
                  },
                  {
+                     "file":  "comforts-forge-6.4.0+1.20.1.jar",
+                     "sha1":  "e7b9fe89566bb1ee013e33745f22f309f679536e",
+                     "size":  382083,
+                     "url":  "https://cdn.modrinth.com/data/SaCpeal4/versions/gBDsc134/comforts-forge-6.4.0%2B1.20.1.jar"
+                 },
+                 {
                      "file":  "Connector-1.0.0-beta.49+1.20.1.jar",
                      "sha1":  "328ed70459bbae96e8f9cf4d90d7a4169decaf1d",
                      "size":  5046108,
@@ -147,6 +165,12 @@
                      "sha1":  "7f5f0b62a638b6053c95919cbe8c2bea2e0c93d0",
                      "size":  64187,
                      "url":  "https://cdn.modrinth.com/data/rLLJ1OZM/versions/6rPDKAT8/coroutil-forge-1.20.1-1.3.7.jar"
+                 },
+                 {
+                     "file":  "corpse-forge-1.20.1-1.0.23.jar",
+                     "sha1":  "78a776f057588a84a86c57dbe376b9b26f69f2c4",
+                     "size":  245643,
+                     "url":  "https://cdn.modrinth.com/data/WrpuIfhw/versions/7fc0hJN6/corpse-forge-1.20.1-1.0.23.jar"
                  },
                  {
                      "file":  "cratedelight-26.07.01-1.20-forge.jar",
@@ -251,6 +275,12 @@
                      "url":  "https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar"
                  },
                  {
+                     "file":  "emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar",
+                     "sha1":  "fcff067375cfe917cbf235218f49ceb58e598a5c",
+                     "size":  680255,
+                     "url":  "https://cdn.modrinth.com/data/pZ2wrerK/versions/2f5mEUPY/emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar"
+                 },
+                 {
                      "file":  "EnigmaticLegacy-2.30.1.jar",
                      "sha1":  "8aa671114aee6d8ec1e3aac5c13dab84224bf2bb",
                      "size":  7276807,
@@ -261,6 +291,12 @@
                      "sha1":  "07642eb0a0ad168c1299bf33ca41a8f044d9f42e",
                      "size":  1532642,
                      "url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar"
+                 },
+                 {
+                     "file":  "exposure-forge-1.20.1-1.9.24.jar",
+                     "sha1":  "5af123b2ac6e553d7fbd13491487b8e35a9b621d",
+                     "size":  2249680,
+                     "url":  "https://cdn.modrinth.com/data/hB899VmG/versions/vPrmURi1/exposure-forge-1.20.1-1.9.24.jar"
                  },
                  {
                      "file":  "fabric-api-0.92.6+1.11.15+1.20.1.jar",
@@ -335,6 +371,12 @@
                      "url":  "https://edge.forgecdn.net/files/5787/839/GlitchCore-forge-1.20.1-0.0.1.1.jar"
                  },
                  {
+                     "file":  "guardvillagers-1.20.1-1.6.20.jar",
+                     "sha1":  "ffaa2106e6c85bf1d47709c8b443992305f51bfd",
+                     "size":  204837,
+                     "url":  "https://cdn.modrinth.com/data/H1sntfo8/versions/MOpy8RE8/guardvillagers-1.20.1-1.6.20.jar"
+                 },
+                 {
                      "file":  "handson_delight-forge-1.20.1-1.9.0.jar",
                      "sha1":  "b00c98e2e1058fd19005cd99cbeddc2788632c15",
                      "size":  1751590,
@@ -351,6 +393,12 @@
                      "sha1":  "9eacd407b7dea636d375dc47335d92f616484ea2",
                      "size":  532063,
                      "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/rvsLEEZU/ImmediatelyFast-Forge-1.5.5%2B1.20.4.jar"
+                 },
+                 {
+                     "file":  "immersive_armors-1.7.3+1.20.1-forge.jar",
+                     "sha1":  "fe9f33300cf916e2fafea2230d4afffdb8a646ed",
+                     "size":  1254181,
+                     "url":  "https://cdn.modrinth.com/data/eE2Db4YU/versions/dTMWVRD0/immersive_armors-1.7.3%2B1.20.1-forge.jar"
                  },
                  {
                      "file":  "ItemPhysic_FORGE_v1.8.17_mc1.20.1.jar",
@@ -383,6 +431,12 @@
                      "url":  "https://cdn.modrinth.com/data/v17FatAc/versions/Jtm73Mqn/kaleidoscopecookery-1.7.0-forge%2Bmc1.20.1.jar"
                  },
                  {
+                     "file":  "Kambrik-6.1.1+1.20.1-forge.jar",
+                     "sha1":  "48cdc22a0f6698c9059f437538e5546f74900541",
+                     "size":  325546,
+                     "url":  "https://cdn.modrinth.com/data/zfbCkvdZ/versions/er56DwLJ/Kambrik-6.1.1%2B1.20.1-forge.jar"
+                 },
+                 {
                      "file":  "Kiwi-1.20.1-Forge-11.10.3.jar",
                      "sha1":  "1380034abc414f84fbfaf4a39ceea359db0723c0",
                      "size":  1677733,
@@ -393,6 +447,12 @@
                      "sha1":  "2019d821bed9071daabed43979433a5473ceee49",
                      "size":  625185,
                      "url":  "https://cdn.modrinth.com/data/J81TRJWm/versions/skYziQQL/konkrete_forge_1.8.0_MC_1.20-1.20.1.jar"
+                 },
+                 {
+                     "file":  "kotlinforforge-4.13.0-all.jar",
+                     "sha1":  "f751c96d858698ddf944cdf45badd0065ddf7e8d",
+                     "size":  8131545,
+                     "url":  "https://cdn.modrinth.com/data/ordsPcFz/versions/mgARHmaN/kotlinforforge-4.13.0-all.jar"
                  },
                  {
                      "file":  "letsdocompat-forge-2.2.4.jar",
@@ -417,6 +477,12 @@
                      "sha1":  "c8a23f9c1975f11a8d10110aa862251a6043db78",
                      "size":  480788,
                      "url":  "https://cdn.modrinth.com/data/XaDC71GB/versions/Uqt1Zm1l/lithostitched-forge-1.20.1-1.4.12.jar"
+                 },
+                 {
+                     "file":  "lootr-forge-1.20-0.7.35.94.jar",
+                     "sha1":  "1ec77a7df8adbf3290a296bf25b8f99f37a60020",
+                     "size":  463485,
+                     "url":  "https://cdn.modrinth.com/data/EltpO5cN/versions/mWTXC1ZX/lootr-forge-1.20-0.7.35.94.jar"
                  },
                  {
                      "file":  "mcw-mcwfences-1.2.1-mc1.20.1forge.jar",
@@ -509,6 +575,12 @@
                      "url":  "https://cdn.modrinth.com/data/g8NOG5OR/versions/rs8XaUUr/Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar"
                  },
                  {
+                     "file":  "open-parties-and-claims-forge-1.20.1-0.34.1.jar",
+                     "sha1":  "f4282730ca767fa75a865964df7656913e120400",
+                     "size":  2054971,
+                     "url":  "https://cdn.modrinth.com/data/gF3BGWvG/versions/guurXl3W/open-parties-and-claims-forge-1.20.1-0.34.1.jar"
+                 },
+                 {
                      "file":  "packetfixer-3.3.2-1.18-1.20.4-merged.jar",
                      "sha1":  "79ebc5e66a5ee3ce92afb340e693d506e97361a0",
                      "size":  188661,
@@ -531,6 +603,12 @@
                      "sha1":  "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f",
                      "size":  282474,
                      "url":  "https://cdn.modrinth.com/data/tCkE8p2N/versions/6SkuAGoz/Placebo-1.20.1-8.6.3.jar"
+                 },
+                 {
+                     "file":  "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+                     "sha1":  "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+                     "size":  181437,
+                     "url":  "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar"
                  },
                  {
                      "file":  "ragdollified-forge-1.20.1-1.2.2.jar",
@@ -776,6 +854,16 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/brewinandchewin-client.toml",
+                          "sha1":  "687797f77bf567a50bc92877161db3c85f16517f",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/brewinandchewin-common.toml",
+                          "sha1":  "85d6c9ed8fce203c98baa7b38af003f02658161c",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/Butchery.toml",
                           "sha1":  "0212db839eafd44569d7a9416ce73dd9f9afd307",
                           "init_only":  false
@@ -813,6 +901,11 @@
                       {
                           "path":  "config/citadel-common.toml",
                           "sha1":  "f3aad9442cc4ae95760ceb68f75d5735e9247f6a",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/comforts-server.toml",
+                          "sha1":  "cd6ccfbefbebe7261153aec8e0b042c1947f5872",
                           "init_only":  false
                       },
                       {
@@ -886,6 +979,16 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/emotecraft.json",
+                          "sha1":  "be2b004960f2109f59b6964fbb2056b8c21f4ead",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/emotecraft_emote_map.json",
+                          "sha1":  "be63473ca7f8286a8827f2e151fff6ce4016ff4d",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/enigmaticlegacy-client.omniconf",
                           "sha1":  "85c4b0c72721763b1be8b1ae8b8c18c85bf78dd6",
                           "init_only":  false
@@ -908,6 +1011,16 @@
                       {
                           "path":  "config/epicfight-common.toml",
                           "sha1":  "169e9a0926589bb512772514a6cbfb6c21616478",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/exposure-client.toml",
+                          "sha1":  "538592959b1dfa6ca1a2f3c5279b75c802239dff",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/exposure-common.toml",
+                          "sha1":  "f66d4a5b98fe865912630ad254a860861e798576",
                           "init_only":  false
                       },
                       {
@@ -956,18 +1069,33 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/guardvillagers-client.toml",
+                          "sha1":  "fe068af7df98ab1d170f509406f9e7cfd0c4dd93",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/guardvillagers-common.toml",
+                          "sha1":  "31df829bc09a2ff6ba16e81521934a56af4fd696",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/handson_delight-book.properties",
                           "sha1":  "584056d44160b5201304953cef0ac11dae0763d5",
                           "init_only":  false
                       },
                       {
                           "path":  "config/handson_delight.properties",
-                          "sha1":  "8ab3b75386215704a2bcc1b7f50c31f55ac5a8da",
+                          "sha1":  "655e76b2e29d0ac6c55a067e1d980a9fa8c95c59",
                           "init_only":  false
                       },
                       {
                           "path":  "config/immediatelyfast.json",
                           "sha1":  "adcb21b0ad5f7f1c124517ff64fc701a737e4ea1",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/immersive_armors.json",
+                          "sha1":  "040793e5e96c87c56209ec73b1cd17b21a5c275a",
                           "init_only":  false
                       },
                       {
@@ -1008,6 +1136,16 @@
                       {
                           "path":  "config/lithostitched.json",
                           "sha1":  "d8ab129158fc6ff5d685a9938528ec1d35c83e48",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/lootr-client.toml",
+                          "sha1":  "ff7253d7fc45796726ffaca7ee41af83e2227b8f",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/lootr-common.toml",
+                          "sha1":  "319db60e75cfabc3d76bcfadd15bd897f3c5532a",
                           "init_only":  false
                       },
                       {
@@ -1057,12 +1195,12 @@
                       },
                       {
                           "path":  "config/oculus.properties",
-                          "sha1":  "c2398aca3062a6b0ec3333ed27b2090926d311b9",
+                          "sha1":  "242d43127678e76133e5d932b144e0d48d030d94",
                           "init_only":  false
                       },
                       {
                           "path":  "config/packetfixer.properties",
-                          "sha1":  "6f8e02ce80cec1349cb0e313e7d679d3a76d8b61",
+                          "sha1":  "650c6988c1b8f19867f9259fbc0323cd0c357b6f",
                           "init_only":  false
                       },
                       {
@@ -1088,6 +1226,11 @@
                       {
                           "path":  "config/power_config.json5",
                           "sha1":  "db91d726ef9e12661016bd060d9a9a1473672076",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/schematicprinter.toml",
+                          "sha1":  "09c9e3e5ec7d6cb35aab3adaf7601c999ac2151d",
                           "init_only":  false
                       },
                       {
@@ -2157,7 +2300,12 @@
                       },
                       {
                           "path":  "config/biomeswevegone/world_generation.json",
-                          "sha1":  "686f460d71bdca0f07d863d7da6606f1ce2925b7",
+                          "sha1":  "a5f1db65587fdaa051f03d40785b41842f87605a",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/bountiful/bountiful.json",
+                          "sha1":  "b0a361269f2d7a9a963038204c059a64b6272c67",
                           "init_only":  false
                       },
                       {
@@ -2377,7 +2525,7 @@
                       },
                       {
                           "path":  "config/fabric/indigo-renderer.properties",
-                          "sha1":  "a239633839106d1270e8613a7066a4470eb39fef",
+                          "sha1":  "0fa86f21d494d67b0bd3b4e1e33cfa64fce7ba4a",
                           "init_only":  false
                       },
                       {
@@ -2557,12 +2705,12 @@
                       },
                       {
                           "path":  "config/jade/plugins.json",
-                          "sha1":  "d58afa41b6f394e153aa2f9167832245dc57a62c",
+                          "sha1":  "3e7decbeac4b848b61ede329a856495ab4cd84a1",
                           "init_only":  false
                       },
                       {
                           "path":  "config/jade/sort-order.json",
-                          "sha1":  "ddf48fc1f72469498650981258fffeabbafc98a6",
+                          "sha1":  "79e675e79de1a3ec445f2419d62e7bd2e995a062",
                           "init_only":  false
                       },
                       {
@@ -2607,7 +2755,7 @@
                       },
                       {
                           "path":  "config/jei/client/ingredient-list-mod-sort-order.ini",
-                          "sha1":  "ce263db45dd41bec2005269336f8a2e3bf01b5a5",
+                          "sha1":  "4811d3c927f03aab06a8fcb4a0fc295fa62ab115",
                           "init_only":  false
                       },
                       {
@@ -2637,7 +2785,7 @@
                       },
                       {
                           "path":  "config/jei/client/recipe-category-sort-order.ini",
-                          "sha1":  "03ef761e12efdcc3c4f88512ffcb7bec6706e2ba",
+                          "sha1":  "9cd0526baf1154cdff4a76f61ffc455a91c47097",
                           "init_only":  false
                       },
                       {
@@ -2717,17 +2865,17 @@
                       },
                       {
                           "path":  "config/sereneseasons/fertility.toml",
-                          "sha1":  "14b9e3be4a982461c991df82f8abf7da46a3ceef",
+                          "sha1":  "61c024fe9fe133a58430e4446be009e2564aabd7",
                           "init_only":  false
                       },
                       {
                           "path":  "config/sereneseasons/seasons.toml",
-                          "sha1":  "86007c9dee08b6fac83e1781880ea3bc8c8fd81e",
+                          "sha1":  "6a4964029df4995b8961640e57eae3bf68dd3a73",
                           "init_only":  false
                       },
                       {
                           "path":  "config/sound_physics_remastered/allowed_sounds.properties",
-                          "sha1":  "13d397832eb3a112510d736428bd05e18d13397b",
+                          "sha1":  "43421116d5a543af0b0e43cd6639552ba8d24ab7",
                           "init_only":  false
                       },
                       {
@@ -2932,12 +3080,607 @@
                       },
                       {
                           "path":  "config/voicechat/voicechat-client.properties",
-                          "sha1":  "daaaae1f12d3e276f313186b13a0d947537d2484",
+                          "sha1":  "b0eca5c824d5654488a04539268de788690c6496",
                           "init_only":  false
                       },
                       {
                           "path":  "config/voicechat/voicechat-server.properties",
                           "sha1":  "4d24b1dea6c3fe109ce7282637d3dc7e73ae4c49",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/worldedit.properties",
+                          "sha1":  "b8f771e84b463e1411912eebb5cd165472e89a9c",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/.unpack_finished",
+                          "sha1":  "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/strings.json",
+                          "sha1":  "792c944c9a71d1ac89669ee6e0b624a31094b1e4",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/af/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ar/strings.json",
+                          "sha1":  "eb7aca3e7bf344549878fcb30c7f50e66c9c04cd",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ast/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/az/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ba/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/be/strings.json",
+                          "sha1":  "c60574caff3a7a6dd8846a49bf80fc25c41f394c",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/bg/strings.json",
+                          "sha1":  "c0e34950ff125d70db2890a5bc2bc79286dfa4be",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/br-FR/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/brb/strings.json",
+                          "sha1":  "4d12e8bb0d0e00eaa8dc3ee1e417776fdee97643",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/bs/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ca/strings.json",
+                          "sha1":  "a3b7bdfec7a09c4e38f50f198624768e29b0b5d6",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/cs/strings.json",
+                          "sha1":  "6b9e4dad49b46fb700b18d0aa75d8461cd3b5c90",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/cy/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/da/strings.json",
+                          "sha1":  "0364013945a196df3d24a984753d19f80608f8ef",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/de/strings.json",
+                          "sha1":  "02afc3e33312a76a16d423b54bc8ebc0cf682140",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/de-AT/strings.json",
+                          "sha1":  "02afc3e33312a76a16d423b54bc8ebc0cf682140",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/de-CH/strings.json",
+                          "sha1":  "cc296ccb2a3a69a2bdb33d8f3137b7137619336d",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/el/strings.json",
+                          "sha1":  "2322030c3ec0723fe5a5990b11dcda6c9b7d3f3f",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/en-AU/strings.json",
+                          "sha1":  "33271dc0b40bc0d7a24b9f61d3131e3ae55a808a",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/en-CA/strings.json",
+                          "sha1":  "d76eba76d98123e6d72a0240eab564145a273764",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/en-NZ/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/en-PT/strings.json",
+                          "sha1":  "324bb32bb400cfa4815f577c188eba10692a87e0",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/en-UD/strings.json",
+                          "sha1":  "dae16763f8f3309d7e52511b8bf387501fc35548",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/enp/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/eo/strings.json",
+                          "sha1":  "7c7e9812a5fea5ff44dafbad060d0631ed22ebbe",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/es-AR/strings.json",
+                          "sha1":  "bc9065046c72beada67cc91bde3d98770acbe288",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/es-CL/strings.json",
+                          "sha1":  "f025a25029b0a7eebf37b2dac8eed5e567869867",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/es-ES/strings.json",
+                          "sha1":  "1c5fc3b7478b635def45cc3103a9394fe6d35710",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/es-MX/strings.json",
+                          "sha1":  "1c5fc3b7478b635def45cc3103a9394fe6d35710",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/es-UY/strings.json",
+                          "sha1":  "1c5fc3b7478b635def45cc3103a9394fe6d35710",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/es-VE/strings.json",
+                          "sha1":  "00ce8803a69fae4dd4d65c55223ffc3dd6630fde",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/et/strings.json",
+                          "sha1":  "7c9f8fc602d158667a112341b013ea8a0f662e30",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/eu/strings.json",
+                          "sha1":  "1e8a373d399d0a356eded4df368e06a6f18e8f63",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fa/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fi/strings.json",
+                          "sha1":  "a66a02e0ab974728bb02470ceef4fa5a3ba91721",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fil/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fo/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fr/strings.json",
+                          "sha1":  "4e6d4f6957d9042ba1075e0f94c0b4ac8828a91d",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fr-CA/strings.json",
+                          "sha1":  "5f9029381123f5822e27d2da308adcd52d15a58c",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fra-DE/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/fy-NL/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ga-IE/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/gd/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/gl/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/got/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/gv/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/haw/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/he/strings.json",
+                          "sha1":  "bb1f9a33fb26ed2125279687066ce6647e588839",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/hi/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/hr/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/hu/strings.json",
+                          "sha1":  "9e67f756bbf76d9bb5971f0ec5a8bada354fcda7",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/hy-AM/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/id/strings.json",
+                          "sha1":  "396158aa200c2af801ba15826fa0356abb9f682c",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ido/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ig/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/is/strings.json",
+                          "sha1":  "8c719af96631d6a6c2d70c8a487c67f617fc0ca9",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/it/strings.json",
+                          "sha1":  "2f6a5db7985579763165efa2affb651460bc9eef",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ja/strings.json",
+                          "sha1":  "6616eb900ce6ebb4e5920c0925eeef7e3e37cfce",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/jbo/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ka/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/kab/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/kk/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/kn/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ko/strings.json",
+                          "sha1":  "e7c8c8054a0da08d45547dec13f082097f4b2626",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ksh/strings.json",
+                          "sha1":  "02afc3e33312a76a16d423b54bc8ebc0cf682140",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/kw/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/la-LA/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/lb/strings.json",
+                          "sha1":  "5184eb63dcc1b5280d91902c7285d1a827643960",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/li/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/lol/strings.json",
+                          "sha1":  "53a9f018460300fb51ef613e0cec43f536546e34",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/lt/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/lv/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/mi/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/mk/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/mn/strings.json",
+                          "sha1":  "5a1347a5588e481dd86ab92dc3ad84f316ff602a",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/moh/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ms/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/mt/strings.json",
+                          "sha1":  "235d227d4aeafb56c808c5257509d38c8c40e2c7",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/nds/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/nl/strings.json",
+                          "sha1":  "4d12e8bb0d0e00eaa8dc3ee1e417776fdee97643",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/nl-BE/strings.json",
+                          "sha1":  "68f394011931604ae0623fb3fdbb77b300791f10",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/nn-NO/strings.json",
+                          "sha1":  "bfd75f722dd1bcbda5b6ba8ace158f391fa7e89e",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/no/strings.json",
+                          "sha1":  "bfd75f722dd1bcbda5b6ba8ace158f391fa7e89e",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/nuk/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/oc/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/oj/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/pl/strings.json",
+                          "sha1":  "c3eb4e85056f1ecfe6c2fe62dcd8fb6c67bcfa71",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/pt-BR/strings.json",
+                          "sha1":  "9ded7fe8c66acc4cd043e1ba18eafd2c75f61fb8",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/pt-PT/strings.json",
+                          "sha1":  "088167f7b1d4fec597fe4bab1ce83da896f4115e",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/qya-AA/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ro/strings.json",
+                          "sha1":  "dbf641475bc55db3a776a6ca0088cdf835bc0e35",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ru/strings.json",
+                          "sha1":  "1be8e90bfec09a4d92d78cd496324b57f767f436",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/se/strings.json",
+                          "sha1":  "0e89ce1223b6b90c69c809a56441d3a9480eeccb",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/sk/strings.json",
+                          "sha1":  "3460136113848963844612776902d6fa4e6343c8",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/sl/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/so/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/sq/strings.json",
+                          "sha1":  "08655754f4bf8e9ff1aed11cc550ed72f548ad4c",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/sr/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/sv-SE/strings.json",
+                          "sha1":  "1b9d0d7339e86e204314d6d7eb6ae0fb089527b4",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/swg/strings.json",
+                          "sha1":  "02afc3e33312a76a16d423b54bc8ebc0cf682140",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/szl/strings.json",
+                          "sha1":  "c3eb4e85056f1ecfe6c2fe62dcd8fb6c67bcfa71",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/ta/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/th/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/tlh-AA/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/tr/strings.json",
+                          "sha1":  "1154120fc7238ed77b82674268d4ea0b6da4fa0c",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/tt-RU/strings.json",
+                          "sha1":  "ff503a4bf90a11bb6ccc2bca6d0b2dd57bf42003",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/tzl/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/uk/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/val-ES/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/vec/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/vi/strings.json",
+                          "sha1":  "2069d274a20fd8b178e30f1c5c4489e2e15a9d83",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/yi/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/yo/strings.json",
+                          "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/zh-CN/strings.json",
+                          "sha1":  "daf2870641ffe834cee67eeec30c458a43c0eada",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/.archive-unpack/2e1dd752/zh-TW/strings.json",
+                          "sha1":  "8c8421d8d42a6da81087c5e70fb5e4b55851c0cb",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/worldedit/schematics/auberge.schem",
+                          "sha1":  "c1750972666f1aad4a716629d1ebad8748101fbc",
                           "init_only":  false
                       },
                       {
@@ -2982,7 +3725,12 @@
                       },
                       {
                           "path":  "config/xaero/minimap/profiles/default.cfg",
-                          "sha1":  "f2f6ac1fbc53ce3a08e002735fefd93bed2db8ab",
+                          "sha1":  "3f990c86b3016b6ad2777cde801c301daf999a90",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/xaero/minimap/profiles/entity_radar_categories/default.cfg.json",
+                          "sha1":  "3883f4b50d5c56d0ad5034b4405050f28d9b40de",
                           "init_only":  false
                       },
                       {
@@ -3016,6 +3764,11 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "resourcepacks/Better_Snow_1.21.x.zip",
+                          "sha1":  "3ac167c583097fd679911e39e103cc574b933ca4",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "resourcepacks/Bloom \u0026 Serenity UI.zip",
                           "sha1":  "34602d0d8c80c267b47b68d72c030abfcccbad01",
                           "init_only":  false
@@ -3023,6 +3776,16 @@
                       {
                           "path":  "resourcepacks/Dustbound V3.zip",
                           "sha1":  "60ef807d1da1ad535fbc1c8a1f29bd516fe5c3cc",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "resourcepacks/Patch\u0027s Snow Layers v1.0.zip",
+                          "sha1":  "af6b38249e47563096c939a25e8d1342ecc4bf99",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "resourcepacks/Snowy Paws.zip",
+                          "sha1":  "a917253c98b159335e7c856fcf16c3ef40e5fae9",
                           "init_only":  false
                       },
                       {

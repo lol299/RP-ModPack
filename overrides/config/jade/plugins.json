@@ -57,6 +57,10 @@
   "butchery": {
     "player_corpse_status": true
   },
+  "exposure": {
+    "lightroom": true,
+    "photograph_frame": true
+  },
   "kaleidoscope_cookery": {
     "chopping_board": true,
     "shawarma_spit": true,
@@ -83,6 +87,9 @@
   },
   "waystones": {
     "waystone": true
+  },
+  "corpse": {
+    "corpse": true
   },
   "balm": {
     "jade": true
