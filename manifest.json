@@ -1,8 +1,8 @@
 {
-    "version":  "8",
+    "version":  "9",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-13 02:36",
+    "date":  "2026-12-13 18:50",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -227,10 +227,10 @@
                      "url":  "https://cdn.modrinth.com/data/rmDY6fYt/versions/1lt5savO/delightlib-26.05.18-1.20-forge.jar"
                  },
                  {
-                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.25.jar",
-                     "sha1":  "70509619e78e80026272051ba8f575962e9fd216",
-                     "size":  1940611,
-                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/J3kdNgHq/diegesis-forge-1.20.1-1.0.0-beta.25.jar"
+                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.26.jar",
+                     "sha1":  "6575b7ae610c6e619040ff4a0844159ab188d126",
+                     "size":  2086010,
+                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/DhHyvcD8/diegesis-forge-1.20.1-1.0.0-beta.26.jar"
                  },
                  {
                      "file":  "displaydelight-1.7.0.jar",
@@ -323,10 +323,10 @@
                      "url":  "https://edge.forgecdn.net/files/8641/553/fabric-api-0.92.6%2b1.11.15%2b1.20.1.jar"
                  },
                  {
-                     "file":  "fancymenu_forge_3.11.1_MC_1.20.1.jar",
-                     "sha1":  "844c908fe88ad88fc320c146a5d474612f72ee6f",
-                     "size":  38096861,
-                     "url":  "https://cdn.modrinth.com/data/Wq5SjeWM/versions/LSuPvec2/fancymenu_forge_3.11.1_MC_1.20.1.jar"
+                     "file":  "fancymenu_forge_3.11.2_MC_1.20.1.jar",
+                     "sha1":  "ab8bbfc5bb7a00284984af02c0c6bb67320de737",
+                     "size":  38146862,
+                     "url":  "https://cdn.modrinth.com/data/Wq5SjeWM/versions/YdGxmiXW/fancymenu_forge_3.11.2_MC_1.20.1.jar"
                  },
                  {
                      "file":  "farmers-cutting-biomes-o-plenty-1.0.0.jar",
@@ -791,10 +791,10 @@
                      "url":  "https://edge.forgecdn.net/files/8601/186/voicechat-forge-1.20.1-2.6.22.jar"
                  },
                  {
-                     "file":  "voice-physics-forge-neoforge-2.12.7-mc1.16.5-26.x.jar",
-                     "sha1":  "9ac2a93c1ccc9caa6c384589832b4634e55f192e",
-                     "size":  4851037,
-                     "url":  "https://edge.forgecdn.net/files/9856/23/voice-physics-forge-neoforge-2.12.7-mc1.16.5-26.x.jar"
+                     "file":  "voice-physics-2.13.0-mc1.16.5-26.x.jar",
+                     "sha1":  "ea2a5e88329d31eea295b94bc63a7d30555fdfb5",
+                     "size":  2471950,
+                     "url":  "https://edge.forgecdn.net/files/10278/799/voice-physics-2.13.0-mc1.16.5-26.x.jar"
                  },
                  {
                      "file":  "watut-forge-1.20.1-1.2.3.jar",
@@ -1011,6 +1011,11 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/Dusty Decorations Config.toml",
+                          "sha1":  "ac3e7a73114fe97cc7f4efd6eaf8ab06e4b75587",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/dynamic_fps.json",
                           "sha1":  "5f36b2ea290645ee34d943220a14b54ee5ea5be5",
                           "init_only":  false
@@ -1053,6 +1058,11 @@
                       {
                           "path":  "config/epicfight-common.toml",
                           "sha1":  "169e9a0926589bb512772514a6cbfb6c21616478",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/etched-client.toml",
+                          "sha1":  "903ecc143f711a40ce80a0b033a4178013d2e418",
                           "init_only":  false
                       },
                       {
@@ -1127,7 +1137,7 @@
                       },
                       {
                           "path":  "config/handson_delight.properties",
-                          "sha1":  "6a645d7524a5d1012778bcf8c1e9b6a3a9aee192",
+                          "sha1":  "0d2897925644314e2d0ed33fd590b8fbb8f2f12c",
                           "init_only":  false
                       },
                       {
@@ -1237,12 +1247,12 @@
                       },
                       {
                           "path":  "config/oculus.properties",
-                          "sha1":  "546d3b32282575bbeb0bd218b453f5434a64adb7",
+                          "sha1":  "1f8333fd545b68af0fa85ce8e7f676dcb685f28f",
                           "init_only":  false
                       },
                       {
                           "path":  "config/packetfixer.properties",
-                          "sha1":  "ee0cb96eadeaee3dec36a4e66651e771132f4cdd",
+                          "sha1":  "1c976f57433c287529cb015b7f268d0d1bf1fdec",
                           "init_only":  false
                       },
                       {
@@ -2342,7 +2352,7 @@
                       },
                       {
                           "path":  "config/biomeswevegone/world_generation.json",
-                          "sha1":  "686f460d71bdca0f07d863d7da6606f1ce2925b7",
+                          "sha1":  "a5f1db65587fdaa051f03d40785b41842f87605a",
                           "init_only":  false
                       },
                       {
@@ -2567,7 +2577,7 @@
                       },
                       {
                           "path":  "config/fabric/indigo-renderer.properties",
-                          "sha1":  "c1f721c0a65abf52927374e9fc74998dd6b659c8",
+                          "sha1":  "584f6de7c8482c8bf7db9830cabd1eeb29a2b3ef",
                           "init_only":  false
                       },
                       {
@@ -2797,7 +2807,7 @@
                       },
                       {
                           "path":  "config/jei/client/ingredient-list-mod-sort-order.ini",
-                          "sha1":  "4811d3c927f03aab06a8fcb4a0fc295fa62ab115",
+                          "sha1":  "71d7fe981ee520a3073d3b1035a005e35c82ddc7",
                           "init_only":  false
                       },
                       {
@@ -2917,7 +2927,7 @@
                       },
                       {
                           "path":  "config/sound_physics_remastered/allowed_sounds.properties",
-                          "sha1":  "43421116d5a543af0b0e43cd6639552ba8d24ab7",
+                          "sha1":  "c5434c1ff3afe2d142d112fbd8e2c07ad7f9c462",
                           "init_only":  false
                       },
                       {
