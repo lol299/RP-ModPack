@@ -1,8 +1,8 @@
 {
-    "version":  "9",
+    "version":  "10",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-13 18:50",
+    "date":  "2026-12-18 23:36",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -11,10 +11,10 @@
                      "url":  "https://cdn.modrinth.com/data/2cMuAZAp/versions/XoIASRVU/alexsmobs-1.22.9.jar"
                  },
                  {
-                     "file":  "AmbientSounds_FORGE_v6.3.12_mc1.20.1.jar",
-                     "sha1":  "1df48ac0981bac8c9abf7252262660a5212ea2e5",
-                     "size":  53433581,
-                     "url":  "https://cdn.modrinth.com/data/fM515JnW/versions/EzjT7FgT/AmbientSounds_FORGE_v6.3.12_mc1.20.1.jar"
+                     "file":  "AmbientSounds_FORGE_v6.4.0_mc1.20.1.jar",
+                     "sha1":  "2f9a0aad4421dbdb28b3c762a87a3cdace277764",
+                     "size":  54517401,
+                     "url":  "https://cdn.modrinth.com/data/fM515JnW/versions/sppm54LG/AmbientSounds_FORGE_v6.4.0_mc1.20.1.jar"
                  },
                  {
                      "file":  "amendments-1.20-2.2.6.jar",
@@ -93,12 +93,6 @@
                      "sha1":  "88ed61bf468908fb878eb731df3e66aa05f56c6f",
                      "size":  1081294,
                      "url":  "https://cdn.modrinth.com/data/h9XxzZxe/versions/RBmuDEPI/camps_castles_carriages-2.3.4.jar"
-                 },
-                 {
-                     "file":  "carryon-forge-1.20.1-2.1.2.7.jar",
-                     "sha1":  "9999714ca3dd2f2401f0396ca44f3b27c3784c4f",
-                     "size":  439457,
-                     "url":  "https://cdn.modrinth.com/data/joEfVgkn/versions/edGQD16r/carryon-forge-1.20.1-2.1.2.7.jar"
                  },
                  {
                      "file":  "chat_heads-0.15.7-forge-1.20.jar",
@@ -191,10 +185,10 @@
                      "url":  "https://cdn.modrinth.com/data/9enMEvoc/versions/syEXxY0h/Create-Structures-Arise-1.20.1-Forge-176.49.49.jar"
                  },
                  {
-                     "file":  "CreativeCore_FORGE_v2.12.42_mc1.20.1.jar",
-                     "sha1":  "1df289c0ac3ffb4b924eb73dc3d673af961479a8",
-                     "size":  1144767,
-                     "url":  "https://cdn.modrinth.com/data/OsZiaDHq/versions/HGkNDl47/CreativeCore_FORGE_v2.12.42_mc1.20.1.jar"
+                     "file":  "CreativeCore_FORGE_v2.12.44_mc1.20.1.jar",
+                     "sha1":  "a8f6599957530576aa1d36a259fa44bfec5ad932",
+                     "size":  1145058,
+                     "url":  "https://cdn.modrinth.com/data/OsZiaDHq/versions/9rOgHPOe/CreativeCore_FORGE_v2.12.44_mc1.20.1.jar"
                  },
                  {
                      "file":  "cristellib-1.1.6-forge.jar",
@@ -227,10 +221,10 @@
                      "url":  "https://cdn.modrinth.com/data/rmDY6fYt/versions/1lt5savO/delightlib-26.05.18-1.20-forge.jar"
                  },
                  {
-                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.26.jar",
-                     "sha1":  "6575b7ae610c6e619040ff4a0844159ab188d126",
-                     "size":  2086010,
-                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/DhHyvcD8/diegesis-forge-1.20.1-1.0.0-beta.26.jar"
+                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.28.jar",
+                     "sha1":  "801a914a4317feb701e25588c4954fdf6b744da3",
+                     "size":  2098140,
+                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/9hg0AXIL/diegesis-forge-1.20.1-1.0.0-beta.28.jar"
                  },
                  {
                      "file":  "displaydelight-1.7.0.jar",
@@ -389,10 +383,10 @@
                      "url":  "https://edge.forgecdn.net/files/5787/839/GlitchCore-forge-1.20.1-0.0.1.1.jar"
                  },
                  {
-                     "file":  "guardvillagers-1.20.1-1.6.20.jar",
-                     "sha1":  "ffaa2106e6c85bf1d47709c8b443992305f51bfd",
-                     "size":  204837,
-                     "url":  "https://cdn.modrinth.com/data/H1sntfo8/versions/MOpy8RE8/guardvillagers-1.20.1-1.6.20.jar"
+                     "file":  "guardvillagers-1.20.1-1.6.21.jar",
+                     "sha1":  "cfea71958b2116408eb72f6935a1048f815caf69",
+                     "size":  207530,
+                     "url":  "https://cdn.modrinth.com/data/H1sntfo8/versions/H0D9dOnW/guardvillagers-1.20.1-1.6.21.jar"
                  },
                  {
                      "file":  "handcrafted-forge-1.20.1-3.0.6.jar",
@@ -401,10 +395,16 @@
                      "url":  "https://cdn.modrinth.com/data/pJmCFF0p/versions/N7wZwOFy/handcrafted-forge-1.20.1-3.0.6.jar"
                  },
                  {
-                     "file":  "handson_delight-forge-1.20.1-1.9.0.jar",
-                     "sha1":  "b00c98e2e1058fd19005cd99cbeddc2788632c15",
-                     "size":  1751590,
-                     "url":  "https://cdn.modrinth.com/data/akw8BJFr/versions/SiC0Ex9H/handson_delight-forge-1.20.1-1.9.0.jar"
+                     "file":  "handson_delight-forge-1.20.1-1.9.1.jar",
+                     "sha1":  "3035032945be6abf8094d54a34c8cbd6dca90bd6",
+                     "size":  1751663,
+                     "url":  "https://cdn.modrinth.com/data/akw8BJFr/versions/aO56WaxY/handson_delight-forge-1.20.1-1.9.1.jar"
+                 },
+                 {
+                     "file":  "HatsRenewed-20.1.3-mc1.20.1-forge.jar",
+                     "sha1":  "6d20f33475d224a57eab3c761d8bf8b36c50ffcc",
+                     "size":  1831513,
+                     "url":  "https://cdn.modrinth.com/data/G7zR9HGM/versions/rxIPuKIW/HatsRenewed-20.1.3-mc1.20.1-forge.jar"
                  },
                  {
                      "file":  "hearth_and_home-forge-1.20.1-2.0.3.jar",
@@ -413,10 +413,10 @@
                      "url":  "https://cdn.modrinth.com/data/ePCzRQkj/versions/tLGvZFeu/hearth_and_home-forge-1.20.1-2.0.3.jar"
                  },
                  {
-                     "file":  "ImmediatelyFast-Forge-1.5.5+1.20.4.jar",
-                     "sha1":  "9eacd407b7dea636d375dc47335d92f616484ea2",
-                     "size":  532063,
-                     "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/rvsLEEZU/ImmediatelyFast-Forge-1.5.5%2B1.20.4.jar"
+                     "file":  "ImmediatelyFast-Forge-1.5.6-1.20.4.jar",
+                     "sha1":  "a26bba8e847880a7cfb11aafbd81b0aabd85f19d",
+                     "size":  532088,
+                     "url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/6XSg01MA/ImmediatelyFast-Forge-1.5.6%2B1.20.4.jar"
                  },
                  {
                      "file":  "immersive_armors-1.7.3+1.20.1-forge.jar",
@@ -425,16 +425,22 @@
                      "url":  "https://cdn.modrinth.com/data/eE2Db4YU/versions/dTMWVRD0/immersive_armors-1.7.3%2B1.20.1-forge.jar"
                  },
                  {
+                     "file":  "immersive_paintings-0.6.13+1.20.1-forge.jar",
+                     "sha1":  "3f2a668f2235a6a908fde545d140013456b5412f",
+                     "size":  4856103,
+                     "url":  "https://cdn.modrinth.com/data/6txNkua3/versions/DYpJU8lA/immersive_paintings-0.6.13%2B1.20.1-forge.jar"
+                 },
+                 {
                      "file":  "ItemPhysic_FORGE_v1.8.17_mc1.20.1.jar",
                      "sha1":  "a762980ee2d96e5e08a4f8a0a4f8b6ee58b17fb6",
                      "size":  55877,
                      "url":  "https://cdn.modrinth.com/data/aT8BzaOj/versions/W23Z3V3z/ItemPhysic_FORGE_v1.8.17_mc1.20.1.jar"
                  },
                  {
-                     "file":  "Jade-1.20.1-Forge-11.13.3.jar",
-                     "sha1":  "d08e64e66521d69e083c8525f1fc507f1c202384",
-                     "size":  553487,
-                     "url":  "https://cdn.modrinth.com/data/nvQzSEkH/versions/xJQHCmWJ/Jade-1.20.1-Forge-11.13.3.jar"
+                     "file":  "Jade-1.20.1-Forge-11.13.4.jar",
+                     "sha1":  "bc2a19b911ac6c7c13db8454cd58e92639ec2bb5",
+                     "size":  553523,
+                     "url":  "https://cdn.modrinth.com/data/nvQzSEkH/versions/Fsg63VLw/Jade-1.20.1-Forge-11.13.4.jar"
                  },
                  {
                      "file":  "jei-1.20.1-forge-15.75.0.244.jar",
@@ -545,16 +551,16 @@
                      "url":  "https://cdn.modrinth.com/data/NRjRiSSD/versions/3w0IxNtk/memoryleakfix-forge-1.17%2B-1.1.5.jar"
                  },
                  {
-                     "file":  "mezz_config-1.20.1-forge-0.7.3.jar",
-                     "sha1":  "343f826f385ba3b2cddf77a4ecff964dc142fc9b",
-                     "size":  387068,
-                     "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/eqVRAF1i/mezz_config-1.20.1-forge-0.7.3.jar"
+                     "file":  "mezz_config-1.20.1-forge-0.7.5.jar",
+                     "sha1":  "6138cde023d781e9d5a3aab0bef32e0c83e0849e",
+                     "size":  386918,
+                     "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/dZht77ga/mezz_config-1.20.1-forge-0.7.5.jar"
                  },
                  {
-                     "file":  "modernfix-forge-5.28.9+mc1.20.1.jar",
-                     "sha1":  "3bc9424f39067142bea6852c33cd6e88d8e9adf9",
-                     "size":  1045690,
-                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/bN1zN6sT/modernfix-forge-5.28.9%2Bmc1.20.1.jar"
+                     "file":  "modernfix-forge-5.28.10-mc1.20.1.jar",
+                     "sha1":  "bc20cfdce8a6155cc03514e6e71c56d61284bc63",
+                     "size":  1045859,
+                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/bCLtNjlN/modernfix-forge-5.28.10%2Bmc1.20.1.jar"
                  },
                  {
                      "file":  "moonlight-1.20-2.16.39-forge.jar",
@@ -669,6 +675,12 @@
                      "sha1":  "a95ee349b02461814f8313a3e3a1fb71b9fe911d",
                      "size":  239352,
                      "url":  "https://edge.forgecdn.net/files/9586/565/schematicprinter-2.0.0.jar"
+                 },
+                 {
+                     "file":  "selfexpression-2.22a-forge-1.20.1.jar",
+                     "sha1":  "c08e32895e4591ec3aa0cacabd39419a280be31d",
+                     "size":  6987776,
+                     "url":  "https://cdn.modrinth.com/data/yv3OK08E/versions/t1IdM5fJ/selfexpression-2.22a-forge-1.20.1.jar"
                  },
                  {
                      "file":  "SereneSeasons-forge-1.20.1-9.1.0.3.jar",
@@ -791,10 +803,10 @@
                      "url":  "https://edge.forgecdn.net/files/8601/186/voicechat-forge-1.20.1-2.6.22.jar"
                  },
                  {
-                     "file":  "voice-physics-2.13.0-mc1.16.5-26.x.jar",
-                     "sha1":  "ea2a5e88329d31eea295b94bc63a7d30555fdfb5",
-                     "size":  2471950,
-                     "url":  "https://edge.forgecdn.net/files/10278/799/voice-physics-2.13.0-mc1.16.5-26.x.jar"
+                     "file":  "voice-physics-forge-neoforge-2.13.0-mc1.16.5-26.x.jar",
+                     "sha1":  "2ddf504a699ea277c22bdea035a0fd3e43871e72",
+                     "size":  4871400,
+                     "url":  "https://edge.forgecdn.net/files/10278/783/voice-physics-forge-neoforge-2.13.0-mc1.16.5-26.x.jar"
                  },
                  {
                      "file":  "watut-forge-1.20.1-1.2.3.jar",
@@ -1051,16 +1063,6 @@
                           "init_only":  false
                       },
                       {
-                          "path":  "config/epicfight-client.toml",
-                          "sha1":  "73dd925f3b1295bcbbb889001dc3d1c7e7288eb3",
-                          "init_only":  false
-                      },
-                      {
-                          "path":  "config/epicfight-common.toml",
-                          "sha1":  "169e9a0926589bb512772514a6cbfb6c21616478",
-                          "init_only":  false
-                      },
-                      {
                           "path":  "config/etched-client.toml",
                           "sha1":  "903ecc143f711a40ce80a0b033a4178013d2e418",
                           "init_only":  false
@@ -1137,7 +1139,7 @@
                       },
                       {
                           "path":  "config/handson_delight.properties",
-                          "sha1":  "0d2897925644314e2d0ed33fd590b8fbb8f2f12c",
+                          "sha1":  "069bee509038415d72536db98595c880b31e8398",
                           "init_only":  false
                       },
                       {
@@ -1153,6 +1155,11 @@
                       {
                           "path":  "config/immersive_eating.toml",
                           "sha1":  "00bc8ff9d8ded72715f72190918f87582b3ccb69",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/immersive_paintings.json",
+                          "sha1":  "6f7a917d3a15a55efa68455e691fd9fb12bbad87",
                           "init_only":  false
                       },
                       {
@@ -1177,7 +1184,7 @@
                       },
                       {
                           "path":  "config/kiwi-client.yaml",
-                          "sha1":  "eebace6bdebb7bf4a7ab80cf2fb5d0a8e5c8bbe2",
+                          "sha1":  "0131c16fb422bc5191e9de9eaaf250de50b29c20",
                           "init_only":  false
                       },
                       {
@@ -1247,12 +1254,12 @@
                       },
                       {
                           "path":  "config/oculus.properties",
-                          "sha1":  "1f8333fd545b68af0fa85ce8e7f676dcb685f28f",
+                          "sha1":  "d64d170aa14c2d1cf96836e387bc5c18b5edd36c",
                           "init_only":  false
                       },
                       {
                           "path":  "config/packetfixer.properties",
-                          "sha1":  "1c976f57433c287529cb015b7f268d0d1bf1fdec",
+                          "sha1":  "0d105db9d618ab1fc61f6c49e48023bd672a5fbd",
                           "init_only":  false
                       },
                       {
@@ -1392,7 +1399,7 @@
                       },
                       {
                           "path":  "config/vc-audio-distance.properties",
-                          "sha1":  "fca3f8955604218ef4428a9c66059b0d5cb8b446",
+                          "sha1":  "40ed77050045b7fdc51942728a051babf03da4d8",
                           "init_only":  false
                       },
                       {
@@ -2446,6 +2453,11 @@
                           "init_only":  false
                       },
                       {
+                          "path":  "config/easy_npc/preset/humanoid/4a25f0ff-0dec-4237-97b3-b5fb3e45d00e.npc.nbt",
+                          "sha1":  "0fa3d9af4eef337a51648bf09de0c7d5aa84e593",
+                          "init_only":  false
+                      },
+                      {
                           "path":  "config/easy_npc/skin/allay/allay_template.png",
                           "sha1":  "1151704465feb6c1a7bd61f0ff8494e704df3926",
                           "init_only":  false
@@ -2571,13 +2583,8 @@
                           "init_only":  false
                       },
                       {
-                          "path":  "config/epicfight/native/ServerCommunicationHelper.dll",
-                          "sha1":  "de88db603af19542ea89cc47dfeaffc1e4f81bb9",
-                          "init_only":  false
-                      },
-                      {
                           "path":  "config/fabric/indigo-renderer.properties",
-                          "sha1":  "584f6de7c8482c8bf7db9830cabd1eeb29a2b3ef",
+                          "sha1":  "2bfd7cf6be10c34af287e28caa33835c5e12b3f0",
                           "init_only":  false
                       },
                       {
@@ -2922,7 +2929,7 @@
                       },
                       {
                           "path":  "config/sereneseasons/seasons.toml",
-                          "sha1":  "6a4964029df4995b8961640e57eae3bf68dd3a73",
+                          "sha1":  "fad75bb3e358726a985b77f4e636186fb4e40cbc",
                           "init_only":  false
                       },
                       {
@@ -3142,7 +3149,7 @@
                       },
                       {
                           "path":  "config/worldedit/worldedit.properties",
-                          "sha1":  "b8f771e84b463e1411912eebb5cd165472e89a9c",
+                          "sha1":  "1ee38567283da244a7512c53ca5cebae291ecc79",
                           "init_only":  false
                       },
                       {
