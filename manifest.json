@@ -1,8 +1,8 @@
 {
-    "version":  "10",
+    "version":  "12",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-18 23:36",
+    "date":  "2026-12-18 23:46",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -317,10 +317,10 @@
                      "url":  "https://edge.forgecdn.net/files/8641/553/fabric-api-0.92.6%2b1.11.15%2b1.20.1.jar"
                  },
                  {
-                     "file":  "fancymenu_forge_3.11.2_MC_1.20.1.jar",
-                     "sha1":  "ab8bbfc5bb7a00284984af02c0c6bb67320de737",
-                     "size":  38146862,
-                     "url":  "https://cdn.modrinth.com/data/Wq5SjeWM/versions/YdGxmiXW/fancymenu_forge_3.11.2_MC_1.20.1.jar"
+                     "file":  "fancymenu_forge_3.11.1_MC_1.20.1.jar",
+                     "sha1":  "844c908fe88ad88fc320c146a5d474612f72ee6f",
+                     "size":  38096861,
+                     "url":  "https://cdn.modrinth.com/data/Wq5SjeWM/versions/LSuPvec2/fancymenu_forge_3.11.1_MC_1.20.1.jar"
                  },
                  {
                      "file":  "farmers-cutting-biomes-o-plenty-1.0.0.jar",
