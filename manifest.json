@@ -1,8 +1,8 @@
 {
-    "version":  "12",
+    "version":  "13",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-18 23:46",
+    "date":  "2026-12-20 17:25",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -11,10 +11,10 @@
                      "url":  "https://cdn.modrinth.com/data/2cMuAZAp/versions/XoIASRVU/alexsmobs-1.22.9.jar"
                  },
                  {
-                     "file":  "AmbientSounds_FORGE_v6.4.0_mc1.20.1.jar",
-                     "sha1":  "2f9a0aad4421dbdb28b3c762a87a3cdace277764",
-                     "size":  54517401,
-                     "url":  "https://cdn.modrinth.com/data/fM515JnW/versions/sppm54LG/AmbientSounds_FORGE_v6.4.0_mc1.20.1.jar"
+                     "file":  "AmbientSounds_FORGE_v6.4.1_mc1.20.1.jar",
+                     "sha1":  "d58407d37a7079529c0b1185ea973bb0c9761dbd",
+                     "size":  54517503,
+                     "url":  "https://cdn.modrinth.com/data/fM515JnW/versions/4sj0l48C/AmbientSounds_FORGE_v6.4.1_mc1.20.1.jar"
                  },
                  {
                      "file":  "amendments-1.20-2.2.6.jar",
@@ -39,6 +39,18 @@
                      "sha1":  "6c23a97d771ea7ad43bee9bd71d2f2a1f2084170",
                      "size":  12430237,
                      "url":  "https://cdn.modrinth.com/data/TKB6INcv/versions/Hw2aD01e/ars_nouveau-1.20.1-4.12.7-all.jar"
+                 },
+                 {
+                     "file":  "ATi Structures V1.4.7.jar",
+                     "sha1":  "9ee67dd3438b00c7b646d49e53c7cbcbbc31a044",
+                     "size":  6566961,
+                     "url":  "https://cdn.modrinth.com/data/bii8qPSt/versions/mBQ2zW52/ATi%20Structures%20V1.4.7.jar"
+                 },
+                 {
+                     "file":  "awesomedungeon-forge-1.20.1-3.2.0.jar",
+                     "sha1":  "4d8693030871d363e1203d80a39f1881c03d108f",
+                     "size":  413679,
+                     "url":  "https://cdn.modrinth.com/data/ptzsjBKT/versions/GRFhAaFE/awesomedungeon-forge-1.20.1-3.2.0.jar"
                  },
                  {
                      "file":  "BadOptimizations-3.0.1-1.20.1.jar",
@@ -239,10 +251,22 @@
                      "url":  "https://cdn.modrinth.com/data/6FtRfnLg/versions/VH8QpKA5/do_a_barrel_roll-forge-3.5.6%2B1.20.1.jar"
                  },
                  {
+                     "file":  "Dungeon Crawl-1.20.1-2.3.15.jar",
+                     "sha1":  "e17ebc9be0b3f0646f2de10563b72827442cc866",
+                     "size":  758123,
+                     "url":  "https://cdn.modrinth.com/data/q0rRg4lH/versions/MJrfb4gi/Dungeon%20Crawl-1.20.1-2.3.15.jar"
+                 },
+                 {
                      "file":  "dungeons-and-taverns-3.0.3.f.jar",
                      "sha1":  "3f324242f3daf4785a8b9338f228679418f4870a",
                      "size":  13161907,
                      "url":  "https://cdn.modrinth.com/data/tpehi7ww/versions/ojHpWOrz/dungeons-and-taverns-3.0.3.f.jar"
+                 },
+                 {
+                     "file":  "DungeonsArise-1.20.x-2.1.58-release.jar",
+                     "sha1":  "30b4520e4fab40a6bb6153a2c72e34bcb721f0a5",
+                     "size":  8762342,
+                     "url":  "https://cdn.modrinth.com/data/8DfbfASn/versions/6hQpx5Tc/DungeonsArise-1.20.x-2.1.58-release.jar"
                  },
                  {
                      "file":  "DustyDecorations_1.20.1Forge_V1.13.jar",
@@ -257,22 +281,22 @@
                      "url":  "https://cdn.modrinth.com/data/LQ3K71Q1/versions/EjdIWWqG/dynamic-fps-3.11.4%2Bminecraft-1.20.0-forge.jar"
                  },
                  {
-                     "file":  "easy_npc_bundle-forge-1.20.1-7.22.2.jar",
-                     "sha1":  "b18ca9d6c73b6cb8919fb6eda0dbf99a3184059b",
-                     "size":  25441,
-                     "url":  "https://edge.forgecdn.net/files/10065/537/easy_npc_bundle-forge-1.20.1-7.22.2.jar"
+                     "file":  "easy_npc_bundle-forge-1.20.1-7.23.0.jar",
+                     "sha1":  "d6f0d927691bec920955759fcb19e51f931da093",
+                     "size":  24115,
+                     "url":  "https://edge.forgecdn.net/files/10426/468/easy_npc_bundle-forge-1.20.1-7.23.0.jar"
                  },
                  {
-                     "file":  "easy_npc_config_ui-forge-1.20.1-7.22.2.jar",
-                     "sha1":  "09de9143933cd9f9f6890081071560c4bad9411c",
-                     "size":  993639,
-                     "url":  "https://edge.forgecdn.net/files/10065/497/easy_npc_config_ui-forge-1.20.1-7.22.2.jar"
+                     "file":  "easy_npc_config_ui-forge-1.20.1-7.23.0.jar",
+                     "sha1":  "cc9e241d1c9b056a4a59bf0a822b37f919437978",
+                     "size":  992850,
+                     "url":  "https://edge.forgecdn.net/files/10426/456/easy_npc_config_ui-forge-1.20.1-7.23.0.jar"
                  },
                  {
-                     "file":  "easy_npc-forge-1.20.1-7.22.2.jar",
-                     "sha1":  "39efe9e598d2df8e638dbf7f10cc5ea3e36e5bb1",
-                     "size":  3106651,
-                     "url":  "https://edge.forgecdn.net/files/10065/452/easy_npc-forge-1.20.1-7.22.2.jar"
+                     "file":  "easy_npc-forge-1.20.1-7.23.0.jar",
+                     "sha1":  "3bfc58d450ef5eb81964aa90d5b0f89bc9a27363",
+                     "size":  3044261,
+                     "url":  "https://edge.forgecdn.net/files/10426/437/easy_npc-forge-1.20.1-7.23.0.jar"
                  },
                  {
                      "file":  "embeddium-0.3.31+mc1.20.1.jar",
@@ -303,6 +327,12 @@
                      "sha1":  "6400697aa955f12542e314a3318fa9b428dbe037",
                      "size":  611145,
                      "url":  "https://cdn.modrinth.com/data/zi3Fnfmc/versions/k1G15lhE/etched-3.0.4.jar"
+                 },
+                 {
+                     "file":  "Explorify v1.6.6.mod.jar",
+                     "sha1":  "d7b21626ad33d898536634764cec6c9a8cd55063",
+                     "size":  775401,
+                     "url":  "https://cdn.modrinth.com/data/HSfsxuTo/versions/oyrAnNG8/Explorify%20v1.6.6.mod.jar"
                  },
                  {
                      "file":  "exposure-forge-1.20.1-1.9.24.jar",
@@ -383,6 +413,12 @@
                      "url":  "https://edge.forgecdn.net/files/5787/839/GlitchCore-forge-1.20.1-0.0.1.1.jar"
                  },
                  {
+                     "file":  "graveyard-FORGE-4.0.1+mc1.20.1.jar",
+                     "sha1":  "e11d7055d8bfab6ea477e1f61b7252fa8ef04b68",
+                     "size":  10999983,
+                     "url":  "https://cdn.modrinth.com/data/U1jdQuSf/versions/MSk4YVNp/graveyard-FORGE-4.0.1%2Bmc1.20.1.jar"
+                 },
+                 {
                      "file":  "guardvillagers-1.20.1-1.6.21.jar",
                      "sha1":  "cfea71958b2116408eb72f6935a1048f815caf69",
                      "size":  207530,
@@ -413,6 +449,24 @@
                      "url":  "https://cdn.modrinth.com/data/ePCzRQkj/versions/tLGvZFeu/hearth_and_home-forge-1.20.1-2.0.3.jar"
                  },
                  {
+                     "file":  "HopoBetterRuinedPortals-[1.20-1.20.2]-1.3.7c.jar",
+                     "sha1":  "73fc57472fea0195c55401f87cfff92b9a899f21",
+                     "size":  350519,
+                     "url":  "https://cdn.modrinth.com/data/hIpLSyga/versions/qblrYEEZ/HopoBetterRuinedPortals-%5B1.20-1.20.2%5D-1.3.7c.jar"
+                 },
+                 {
+                     "file":  "idas_forge-1.13.0+1.20.1.jar",
+                     "sha1":  "84386b55c1729e8fb62f91211d046fb6d7ef23d2",
+                     "size":  14420114,
+                     "url":  "https://cdn.modrinth.com/data/Z8OZShAU/versions/mgwwWo3b/idas_forge-1.13.0%2B1.20.1.jar"
+                 },
+                 {
+                     "file":  "IllagerInvasion-v8.0.7-1.20.1-Forge.jar",
+                     "sha1":  "103953f4bf3d5a4a344ec5317d510ac90a25badc",
+                     "size":  2341695,
+                     "url":  "https://cdn.modrinth.com/data/jSV9w0J5/versions/h3xEIiW8/IllagerInvasion-v8.0.7-1.20.1-Forge.jar"
+                 },
+                 {
                      "file":  "ImmediatelyFast-Forge-1.5.6-1.20.4.jar",
                      "sha1":  "a26bba8e847880a7cfb11aafbd81b0aabd85f19d",
                      "size":  532088,
@@ -429,6 +483,12 @@
                      "sha1":  "3f2a668f2235a6a908fde545d140013456b5412f",
                      "size":  4856103,
                      "url":  "https://cdn.modrinth.com/data/6txNkua3/versions/DYpJU8lA/immersive_paintings-0.6.13%2B1.20.1-forge.jar"
+                 },
+                 {
+                     "file":  "integrated_api-forge-1.20.1-1.10.1.jar",
+                     "sha1":  "750c4070433f8f25923e88b940f8334c94749896",
+                     "size":  733774,
+                     "url":  "https://cdn.modrinth.com/data/V6fKbpBN/versions/JJrPQ92w/integrated_api-forge-1.20.1-1.10.1.jar"
                  },
                  {
                      "file":  "ItemPhysic_FORGE_v1.8.17_mc1.20.1.jar",
@@ -473,6 +533,12 @@
                      "url":  "https://edge.forgecdn.net/files/8322/142/Kiwi-1.20.1-Forge-11.10.3.jar"
                  },
                  {
+                     "file":  "Kobolds-2.12.0.jar",
+                     "sha1":  "27a2ddc3207ed9d1ff00337f8b5aa36a5063f758",
+                     "size":  2435938,
+                     "url":  "https://cdn.modrinth.com/data/ufaxN0Ay/versions/ZPkbHxUq/Kobolds-2.12.0.jar"
+                 },
+                 {
                      "file":  "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
                      "sha1":  "2019d821bed9071daabed43979433a5473ceee49",
                      "size":  625185,
@@ -501,6 +567,12 @@
                      "sha1":  "68ed3fa9524bef601064f49f60a30423db2f8fdc",
                      "size":  2041283,
                      "url":  "https://cdn.modrinth.com/data/1DWmBJVA/versions/2I4cH49O/letsdo-vinery-forge-1.4.41.jar"
+                 },
+                 {
+                     "file":  "libraryferret-forge-1.20.1-4.0.0.jar",
+                     "sha1":  "d99bd31f1b8f85cd97e86c2771dc7e715fde4807",
+                     "size":  244410,
+                     "url":  "https://cdn.modrinth.com/data/DOB2l4oJ/versions/wl68oCTb/libraryferret-forge-1.20.1-4.0.0.jar"
                  },
                  {
                      "file":  "lithostitched-forge-1.20.1-1.4.12.jar",
@@ -539,6 +611,12 @@
                      "url":  "https://cdn.modrinth.com/data/C7I0BCni/versions/SSIlzrPf/mcw-mcwwindows-2.4.2-mc1.20.1forge.jar"
                  },
                  {
+                     "file":  "medieval_buildings-1.20.1-1.1.3-forge.jar",
+                     "sha1":  "e9beed6998e6805acbbdd0fd10f4e873dde6a269",
+                     "size":  313635,
+                     "url":  "https://cdn.modrinth.com/data/sc9lpPiU/versions/lZ65XLzB/medieval_buildings-1.20.1-1.1.3-forge.jar"
+                 },
+                 {
                      "file":  "melody_forge_1.0.3_MC_1.20.1-1.20.4.jar",
                      "sha1":  "e0942d396a70c09038e6c2e5e1da6505178249b8",
                      "size":  37178,
@@ -551,16 +629,28 @@
                      "url":  "https://cdn.modrinth.com/data/NRjRiSSD/versions/3w0IxNtk/memoryleakfix-forge-1.17%2B-1.1.5.jar"
                  },
                  {
-                     "file":  "mezz_config-1.20.1-forge-0.7.5.jar",
-                     "sha1":  "6138cde023d781e9d5a3aab0bef32e0c83e0849e",
+                     "file":  "mezz_config-1.20.1-forge-0.7.6.jar",
+                     "sha1":  "e41e9c7399c6ea24e3766f7c9f33f6e0711e2783",
                      "size":  386918,
-                     "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/dZht77ga/mezz_config-1.20.1-forge-0.7.5.jar"
+                     "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/Jwr2EwNV/mezz_config-1.20.1-forge-0.7.6.jar"
                  },
                  {
-                     "file":  "modernfix-forge-5.28.10-mc1.20.1.jar",
-                     "sha1":  "bc20cfdce8a6155cc03514e6e71c56d61284bc63",
-                     "size":  1045859,
-                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/bCLtNjlN/modernfix-forge-5.28.10%2Bmc1.20.1.jar"
+                     "file":  "modernfix-forge-5.28.14-mc1.20.1.jar",
+                     "sha1":  "569a4145486bb76048b1035cafadda3ef13a05a6",
+                     "size":  1060906,
+                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/LIS9Aj7N/modernfix-forge-5.28.14%2Bmc1.20.1.jar"
+                 },
+                 {
+                     "file":  "MoogsStructureLib-forge-1.20-4.1.2.jar",
+                     "sha1":  "89b1739e1d4f9d4f9a9857675aef93fe2e251d70",
+                     "size":  1189990,
+                     "url":  "https://cdn.modrinth.com/data/1oUDhxuy/versions/ihlvUitE/MoogsStructureLib-forge-1.20-4.1.2.jar"
+                 },
+                 {
+                     "file":  "MoogsVoyagerStructures-universal-1.20-5.2.0.jar",
+                     "sha1":  "48237f841035d787256b0f20acea796faf5b9761",
+                     "size":  2485484,
+                     "url":  "https://cdn.modrinth.com/data/OQAgZMH1/versions/SDoFSlpx/MoogsVoyagerStructures-universal-1.20-5.2.0.jar"
                  },
                  {
                      "file":  "moonlight-1.20-2.16.39-forge.jar",
@@ -641,6 +731,12 @@
                      "url":  "https://cdn.modrinth.com/data/P8STLvzB/versions/CucvhaTX/Perception-FORGE-0.1.4%2B1.20.1.jar"
                  },
                  {
+                     "file":  "PhilipsRuins1.20.1-5.7.jar",
+                     "sha1":  "2b5ca7b5adc7feb6721ce6406fcd903e4c382c38",
+                     "size":  1525512,
+                     "url":  "https://cdn.modrinth.com/data/KdJhOYVV/versions/cXI1Sofu/PhilipsRuins1.20.1-5.7.jar"
+                 },
+                 {
                      "file":  "Placebo-1.20.1-8.6.3.jar",
                      "sha1":  "e85f53de2e582a79ce25ff1df1e7b5b5fc08440f",
                      "size":  282474,
@@ -653,10 +749,28 @@
                      "url":  "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar"
                  },
                  {
+                     "file":  "PuzzlesLib-v8.1.36-1.20.1-Forge.jar",
+                     "sha1":  "d2e79bc84f0f2e75e3212ab236af08528117b213",
+                     "size":  1790007,
+                     "url":  "https://cdn.modrinth.com/data/QAGBst4M/versions/hOfDHA4g/PuzzlesLib-v8.1.36-1.20.1-Forge.jar"
+                 },
+                 {
+                     "file":  "Quark-4.0-462.jar",
+                     "sha1":  "9b0fb82995622a0070c00827c698c43b49d9d14b",
+                     "size":  14935230,
+                     "url":  "https://cdn.modrinth.com/data/qnQsVE2z/versions/DijQLauD/Quark-4.0-462.jar"
+                 },
+                 {
                      "file":  "ragdollified-forge-1.20.1-1.2.2.jar",
                      "sha1":  "55801075412bbe120fcb664d6c790e276db40879",
                      "size":  1452348,
                      "url":  "https://edge.forgecdn.net/files/9437/444/ragdollified-forge-1.20.1-1.2.2.jar"
+                 },
+                 {
+                     "file":  "repurposed_structures-7.1.25+1.20.1-forge.jar",
+                     "sha1":  "a1534373cf9bcd237d5c444ebdfdbd9a04584006",
+                     "size":  8236925,
+                     "url":  "https://cdn.modrinth.com/data/QDNS5oAT/versions/GgUh2Zx7/repurposed_structures-7.1.25%2B1.20.1-forge.jar"
                  },
                  {
                      "file":  "resourcefullib-forge-1.20.1-2.1.29.jar",
@@ -737,6 +851,12 @@
                      "url":  "https://cdn.modrinth.com/data/oLS8HdJ1/versions/u6OCuSKK/StreamsReflowing-1.20.1-forge-2.17.5.jar"
                  },
                  {
+                     "file":  "Structory_1.20.x_v1.3.5.jar",
+                     "sha1":  "4196a2fa68f755b46616f4071e84c72ec4d6dacc",
+                     "size":  1286462,
+                     "url":  "https://cdn.modrinth.com/data/aKCwCJlY/versions/FkaSuQb0/Structory_1.20.x_v1.3.5.jar"
+                 },
+                 {
                      "file":  "studious-keybinds-forge-1.20.1-1.0.10-beta.1.jar",
                      "sha1":  "eaf3b7a9e6d133cdfa180ae66f25fcc092ad4d2c",
                      "size":  51948,
@@ -767,6 +887,12 @@
                      "url":  "https://cdn.modrinth.com/data/8oi3bsk5/versions/WeYhEb5d/Terralith_1.20.x_v2.5.4.jar"
                  },
                  {
+                     "file":  "tidal-towns-2.0.jar",
+                     "sha1":  "f48816fb1b0759350b60e96cd595512fe2b24baf",
+                     "size":  586133,
+                     "url":  "https://cdn.modrinth.com/data/EEIwvQVo/versions/ahvrY85Y/tidal-towns-2.0.jar"
+                 },
+                 {
                      "file":  "Tips-Forge-1.20.1-12.1.9.jar",
                      "sha1":  "033d62395ecf7939f82e5a69ef53cf62ad1afb7f",
                      "size":  127186,
@@ -779,6 +905,12 @@
                      "url":  "https://cdn.modrinth.com/data/T8Fpxcl7/versions/wlh6wjOS/toomanypaintings-26.08.16-1.20-forge.jar"
                  },
                  {
+                     "file":  "totw_modded-forge-1.20.1-1.0.9.jar",
+                     "sha1":  "d284993fe3a921d606bcb9699afb3b5d78ed7d8b",
+                     "size":  294698,
+                     "url":  "https://cdn.modrinth.com/data/54eqfZSC/versions/miiEOeso/totw_modded-forge-1.20.1-1.0.9.jar"
+                 },
+                 {
                      "file":  "Towns-and-Towers-1.12-Fabric+Forge.jar",
                      "sha1":  "5a28ec56457cf1bf154e993cf73dba0428a7921b",
                      "size":  2864275,
@@ -789,6 +921,24 @@
                      "sha1":  "704711f8abebf051945dca2ae2a1eba9c3405c57",
                      "size":  2766476,
                      "url":  "https://cdn.modrinth.com/data/RG50cUrX/versions/lDSfygeN/Twigs-1.20.1-3.1.1.jar"
+                 },
+                 {
+                     "file":  "valhelsia_core-forge-1.20.1-1.1.2.jar",
+                     "sha1":  "5e88feef805d15ffbe3c0918f53d6ed213a7dc6a",
+                     "size":  203313,
+                     "url":  "https://cdn.modrinth.com/data/HsdNFinx/versions/eP3L8E7C/valhelsia_core-forge-1.20.1-1.1.2.jar"
+                 },
+                 {
+                     "file":  "valhelsia_structures-forge-1.20.1-1.1.2.jar",
+                     "sha1":  "60e859d58b6ee8db01ea7a08e0dd6cbad761befb",
+                     "size":  2569623,
+                     "url":  "https://cdn.modrinth.com/data/T21szC0a/versions/9bGpLPl7/valhelsia_structures-forge-1.20.1-1.1.2.jar"
+                 },
+                 {
+                     "file":  "villagertradingplus-forge-mc1.20.1-1.1.1.jar",
+                     "sha1":  "e5ff2f088cc2b8a257bd6cb496ce577bfe3634db",
+                     "size":  255445,
+                     "url":  "https://cdn.modrinth.com/data/DhOXUfnP/versions/TGuBx5Qt/villagertradingplus-forge-mc1.20.1-1.1.1.jar"
                  },
                  {
                      "file":  "vminus-3.3.2.jar",
@@ -845,10 +995,82 @@
                      "url":  "https://cdn.modrinth.com/data/1eAoo2KR/versions/sCWgXDYQ/yet_another_config_lib_v3-3.6.6%2B1.20.1-forge.jar"
                  },
                  {
+                     "file":  "YungsApi-1.20-Forge-4.0.6.jar",
+                     "sha1":  "af584b690f5646c6032002b58abc4591beed3833",
+                     "size":  370524,
+                     "url":  "https://cdn.modrinth.com/data/Ua7DFN59/versions/PJOYAmAs/YungsApi-1.20-Forge-4.0.6.jar"
+                 },
+                 {
+                     "file":  "YungsBetterDesertTemples-1.20-Forge-3.0.3.jar",
+                     "sha1":  "31b386b2dbaa4933e0a10ccdfb25f56da16931a6",
+                     "size":  918012,
+                     "url":  "https://cdn.modrinth.com/data/XNlO7sBv/versions/lRK2ZA9U/YungsBetterDesertTemples-1.20-Forge-3.0.3.jar"
+                 },
+                 {
+                     "file":  "YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+                     "sha1":  "67a9e1c2ff126ab54cea8e0709d178915243039e",
+                     "size":  792381,
+                     "url":  "https://cdn.modrinth.com/data/o1C1Dkj5/versions/kPiQ6v4q/YungsBetterDungeons-1.20-Forge-4.0.4.jar"
+                 },
+                 {
+                     "file":  "YungsBetterJungleTemples-1.20-Forge-2.0.5.jar",
+                     "sha1":  "0b3c8556983895fea980247bb4d437ca535e7259",
+                     "size":  806652,
+                     "url":  "https://cdn.modrinth.com/data/z9Ve58Ih/versions/CXQc6EnZ/YungsBetterJungleTemples-1.20-Forge-2.0.5.jar"
+                 },
+                 {
+                     "file":  "YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+                     "sha1":  "e2cbc574807a994bb9610184eb4bbfe29a6c0774",
+                     "size":  492998,
+                     "url":  "https://cdn.modrinth.com/data/HjmxVlSr/versions/kVO57zxB/YungsBetterMineshafts-1.20-Forge-4.0.4.jar"
+                 },
+                 {
+                     "file":  "YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar",
+                     "sha1":  "889cd16a93764d1d6af2e2dda5bbc286a2683e7a",
+                     "size":  619255,
+                     "url":  "https://cdn.modrinth.com/data/Z2mXHnxP/versions/2nUEz0zq/YungsBetterNetherFortresses-1.20-Forge-2.0.6.jar"
+                 },
+                 {
+                     "file":  "YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar",
+                     "sha1":  "d8e74ed19903752a97ed0e1d2b1a8bf378bc252f",
+                     "size":  1033262,
+                     "url":  "https://cdn.modrinth.com/data/3dT9sgt4/versions/SN4iZ7wf/YungsBetterOceanMonuments-1.20-Forge-3.0.4.jar"
+                 },
+                 {
+                     "file":  "YungsBetterStrongholds-1.20-Forge-4.0.3.jar",
+                     "sha1":  "3730238c56edca4bb5b2238e1314aec572ced385",
+                     "size":  473564,
+                     "url":  "https://cdn.modrinth.com/data/kidLKymU/versions/rwiShgsc/YungsBetterStrongholds-1.20-Forge-4.0.3.jar"
+                 },
+                 {
+                     "file":  "YungsBetterWitchHuts-1.20-Forge-3.0.3.jar",
+                     "sha1":  "71fee574f920c6b05004f100ba07e9b8d5844169",
+                     "size":  179190,
+                     "url":  "https://cdn.modrinth.com/data/t5FRdP87/versions/mwlYB7rq/YungsBetterWitchHuts-1.20-Forge-3.0.3.jar"
+                 },
+                 {
+                     "file":  "YungsBridges-1.20-Forge-4.0.3.jar",
+                     "sha1":  "88467fe87b95e6cf7a432822033cf74dd8586254",
+                     "size":  136236,
+                     "url":  "https://cdn.modrinth.com/data/Ht4BfYp6/versions/KgO1gfM2/YungsBridges-1.20-Forge-4.0.3.jar"
+                 },
+                 {
+                     "file":  "YungsExtras-1.20-Forge-4.0.3.jar",
+                     "sha1":  "4b2e632353a95c16a080c2e64c426480a139fbd6",
+                     "size":  200341,
+                     "url":  "https://cdn.modrinth.com/data/ZYgyPyfq/versions/h4m8J7w8/YungsExtras-1.20-Forge-4.0.3.jar"
+                 },
+                 {
                      "file":  "zarith-forge-1.20.1-0.4.0.jar",
                      "sha1":  "a0f913ada582c41cc686ae4d8e3398423b83208c",
                      "size":  12099151,
                      "url":  "https://edge.forgecdn.net/files/10047/891/zarith-forge-1.20.1-0.4.0.jar"
+                 },
+                 {
+                     "file":  "Zeta-1.0-31.jar",
+                     "sha1":  "8c4a8ef0444b53ff408d5b89126285031081d92f",
+                     "size":  1006518,
+                     "url":  "https://cdn.modrinth.com/data/MVARlG2f/versions/mSER3jBI/Zeta-1.0-31.jar"
                  }
              ],
     "overrides":  [
@@ -864,7 +1086,7 @@
                       },
                       {
                           "path":  "config/alexsmobs.toml",
-                          "sha1":  "36ca9d04900eb44d382360308d6ca622901da82c",
+                          "sha1":  "2eca9711dee2e9a82578e6ca4c6aab214564912e",
                           "init_only":  false
                       },
                       {
@@ -1244,7 +1466,7 @@
                       },
                       {
                           "path":  "config/naturalist.json",
-                          "sha1":  "e59fb24d560e46418c7de392f42ea2aff1c7452f",
+                          "sha1":  "1354ab9db1f54b444f2b6c571b2db04d128bb12a",
                           "init_only":  false
                       },
                       {
@@ -1285,6 +1507,11 @@
                       {
                           "path":  "config/power_config.json5",
                           "sha1":  "db91d726ef9e12661016bd060d9a9a1473672076",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/quark-common.toml",
+                          "sha1":  "c66d8b022bf4d7ef0cd139e4938e0462c43ee5e8",
                           "init_only":  false
                       },
                       {
@@ -3840,6 +4067,11 @@
                       {
                           "path":  "resourcepacks/Patch\u0027s Snow Layers v1.0.zip",
                           "sha1":  "af6b38249e47563096c939a25e8d1342ecc4bf99",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "resourcepacks/RP-Traduction-FR.zip",
+                          "sha1":  "3d85193ff546b0f9a7bd654cf11a1b31e0dad50f",
                           "init_only":  false
                       },
                       {
