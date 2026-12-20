@@ -83,7 +83,8 @@ foreach ($m in $manifest.mods) {
     $dst = Join-Path $Mods $m.file
     if ((Test-Path -LiteralPath $dst) -and ((Get-Sha1 $dst) -eq $m.sha1)) { continue }
     Write-Host ("  + [{0}/{1}] {2}" -f $n, $total, $m.file) -ForegroundColor Green
-    $t = Join-Path $tmp $m.file
+    # Nom temporaire sans caracteres speciaux : -OutFile prend [ ] pour des jokers
+    $t = Join-Path $tmp ("mod_{0}.tmp" -f $n)
     try {
         Invoke-WebRequest -Uri $m.url -OutFile $t -UserAgent $Ua -UseBasicParsing
         if ((Get-Sha1 $t) -ne $m.sha1) { throw "fichier corrompu" }
