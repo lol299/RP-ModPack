@@ -1,8 +1,8 @@
 {
-    "version":  "13",
+    "version":  "14",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-20 17:25",
+    "date":  "2026-12-21 16:00",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -347,6 +347,12 @@
                      "url":  "https://edge.forgecdn.net/files/8641/553/fabric-api-0.92.6%2b1.11.15%2b1.20.1.jar"
                  },
                  {
+                     "file":  "FallingTree-1.20.1-4.3.6.jar",
+                     "sha1":  "0d02a649a1a7713ae5d88a4408e3f389d40a6031",
+                     "size":  401913,
+                     "url":  "https://cdn.modrinth.com/data/Fb4jn8m6/versions/SLGqTNx5/FallingTree-1.20.1-4.3.6.jar"
+                 },
+                 {
                      "file":  "fancymenu_forge_3.11.1_MC_1.20.1.jar",
                      "sha1":  "844c908fe88ad88fc320c146a5d474612f72ee6f",
                      "size":  38096861,
@@ -581,10 +587,10 @@
                      "url":  "https://cdn.modrinth.com/data/XaDC71GB/versions/Uqt1Zm1l/lithostitched-forge-1.20.1-1.4.12.jar"
                  },
                  {
-                     "file":  "lootr-forge-1.20-0.7.35.94.jar",
-                     "sha1":  "1ec77a7df8adbf3290a296bf25b8f99f37a60020",
-                     "size":  463485,
-                     "url":  "https://cdn.modrinth.com/data/EltpO5cN/versions/mWTXC1ZX/lootr-forge-1.20-0.7.35.94.jar"
+                     "file":  "lootr-forge-1.20-0.7.36.95.jar",
+                     "sha1":  "027865c6f6dd203dcdf60db92fda9668f6be08e7",
+                     "size":  466912,
+                     "url":  "https://edge.forgecdn.net/files/10492/581/lootr-forge-1.20-0.7.36.95.jar"
                  },
                  {
                      "file":  "mcw-holidays-1.1.2-mc1.20.1forge.jar",
@@ -653,10 +659,10 @@
                      "url":  "https://cdn.modrinth.com/data/OQAgZMH1/versions/SDoFSlpx/MoogsVoyagerStructures-universal-1.20-5.2.0.jar"
                  },
                  {
-                     "file":  "moonlight-1.20-2.16.39-forge.jar",
-                     "sha1":  "12405de298c0d6c8ba53effdc5c8f28edee3aadc",
-                     "size":  1423451,
-                     "url":  "https://cdn.modrinth.com/data/twkfQtEc/versions/rF6052yd/moonlight-1.20-2.16.39-forge.jar"
+                     "file":  "moonlight-1.20-2.16.40-forge.jar",
+                     "sha1":  "4d136d57ce5f7903eba6b4d8e7cd21bf20e00962",
+                     "size":  1426982,
+                     "url":  "https://cdn.modrinth.com/data/twkfQtEc/versions/1564o9VP/moonlight-1.20-2.16.40-forge.jar"
                  },
                  {
                      "file":  "moredelight-26.05.20-1.20-forge.jar",
@@ -717,6 +723,12 @@
                      "sha1":  "79ebc5e66a5ee3ce92afb340e693d506e97361a0",
                      "size":  188661,
                      "url":  "https://cdn.modrinth.com/data/c7m1mi73/versions/9F4NGhGR/packetfixer-3.3.2-1.18-1.20.4-merged.jar"
+                 },
+                 {
+                     "file":  "ParCool-1.20.1-4.0.2.0.jar",
+                     "sha1":  "41c6c1942042076368661fdae8aa6a64641563f5",
+                     "size":  1286966,
+                     "url":  "https://cdn.modrinth.com/data/Fsvx2bdR/versions/MaD724Ko/ParCool-1.20.1-4.0.2.0.jar"
                  },
                  {
                      "file":  "Patchouli-1.20.1-85-FORGE.jar",
@@ -953,10 +965,10 @@
                      "url":  "https://edge.forgecdn.net/files/8601/186/voicechat-forge-1.20.1-2.6.22.jar"
                  },
                  {
-                     "file":  "voice-physics-forge-neoforge-2.13.0-mc1.16.5-26.x.jar",
-                     "sha1":  "2ddf504a699ea277c22bdea035a0fd3e43871e72",
-                     "size":  4871400,
-                     "url":  "https://edge.forgecdn.net/files/10278/783/voice-physics-forge-neoforge-2.13.0-mc1.16.5-26.x.jar"
+                     "file":  "voice-physics-forge-neoforge-2.13.1-mc1.16.5-26.x.jar",
+                     "sha1":  "dc6669b16801d881fd7d5b0579eb03005ce6a388",
+                     "size":  5255768,
+                     "url":  "https://edge.forgecdn.net/files/10502/73/voice-physics-forge-neoforge-2.13.1-mc1.16.5-26.x.jar"
                  },
                  {
                      "file":  "watut-forge-1.20.1-1.2.3.jar",
@@ -1297,6 +1309,11 @@
                       {
                           "path":  "config/exposure-common.toml",
                           "sha1":  "f66d4a5b98fe865912630ad254a860861e798576",
+                          "init_only":  false
+                      },
+                      {
+                          "path":  "config/fallingtree.json",
+                          "sha1":  "aa90e3716be51220d85e375cfa098e1a3dc46b8f",
                           "init_only":  false
                       },
                       {

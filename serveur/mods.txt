@@ -49,6 +49,7 @@ https://cdn.modrinth.com/data/zi3Fnfmc/versions/k1G15lhE/etched-3.0.4.jar
 https://cdn.modrinth.com/data/HSfsxuTo/versions/oyrAnNG8/Explorify%20v1.6.6.mod.jar
 https://cdn.modrinth.com/data/hB899VmG/versions/vPrmURi1/exposure-forge-1.20.1-1.9.24.jar
 https://edge.forgecdn.net/files/8641/553/fabric-api-0.92.6%2b1.11.15%2b1.20.1.jar
+https://cdn.modrinth.com/data/Fb4jn8m6/versions/SLGqTNx5/FallingTree-1.20.1-4.3.6.jar
 https://cdn.modrinth.com/data/QWfaJXEc/versions/kA7X98r6/farmers-cutting-biomes-o-plenty-1.0.0.jar
 https://cdn.modrinth.com/data/R2OftAxM/versions/SiIpcZzM/FarmersDelight-1.20.1-1.3.4.jar
 https://cdn.modrinth.com/data/iYGRt6QB/versions/z7GZWiak/FarmersStructures-1.0.4-1.20.jar
@@ -84,7 +85,7 @@ https://cdn.modrinth.com/data/4TTDxtOx/versions/am5K7Gy8/letsdo-nethervinery-for
 https://cdn.modrinth.com/data/1DWmBJVA/versions/2I4cH49O/letsdo-vinery-forge-1.4.41.jar
 https://cdn.modrinth.com/data/DOB2l4oJ/versions/wl68oCTb/libraryferret-forge-1.20.1-4.0.0.jar
 https://cdn.modrinth.com/data/XaDC71GB/versions/Uqt1Zm1l/lithostitched-forge-1.20.1-1.4.12.jar
-https://cdn.modrinth.com/data/EltpO5cN/versions/mWTXC1ZX/lootr-forge-1.20-0.7.35.94.jar
+https://edge.forgecdn.net/files/10492/581/lootr-forge-1.20-0.7.36.95.jar
 https://cdn.modrinth.com/data/rH20L2Lp/versions/InkaO81N/mcw-holidays-1.1.2-mc1.20.1forge.jar
 https://cdn.modrinth.com/data/w4an97C2/versions/H1a9Tx4h/mcw-lights-1.1.5-mc1.20.1forge.jar
 https://cdn.modrinth.com/data/GmwLse2I/versions/HnyfcyJ9/mcw-mcwfences-1.2.1-mc1.20.1forge.jar
@@ -95,7 +96,7 @@ https://cdn.modrinth.com/data/7tEfOcA7/versions/Jwr2EwNV/mezz_config-1.20.1-forg
 https://cdn.modrinth.com/data/nmDcB62a/versions/LIS9Aj7N/modernfix-forge-5.28.14%2Bmc1.20.1.jar
 https://cdn.modrinth.com/data/1oUDhxuy/versions/ihlvUitE/MoogsStructureLib-forge-1.20-4.1.2.jar
 https://cdn.modrinth.com/data/OQAgZMH1/versions/SDoFSlpx/MoogsVoyagerStructures-universal-1.20-5.2.0.jar
-https://cdn.modrinth.com/data/twkfQtEc/versions/rF6052yd/moonlight-1.20-2.16.39-forge.jar
+https://cdn.modrinth.com/data/twkfQtEc/versions/1564o9VP/moonlight-1.20-2.16.40-forge.jar
 https://cdn.modrinth.com/data/znHQQtuU/versions/GrLDJ8lO/moredelight-26.05.20-1.20-forge.jar
 https://cdn.modrinth.com/data/BFbX9xcm/versions/acYEfsJa/mowziesmobs-1.8.2.jar
 https://cdn.modrinth.com/data/F8BQNPWX/versions/LbtmTtvK/naturalist-5.0pre2%2Bforge-1.20.1.jar
@@ -104,6 +105,7 @@ https://cdn.modrinth.com/data/NTi7d3Xc/versions/XVIwgA4K/Oh-The-Biomes-Weve-Gone
 https://cdn.modrinth.com/data/g8NOG5OR/versions/rs8XaUUr/Oh-The-Trees-Youll-Grow-forge-1.20.1-1.7.4.jar
 https://cdn.modrinth.com/data/gF3BGWvG/versions/guurXl3W/open-parties-and-claims-forge-1.20.1-0.34.1.jar
 https://cdn.modrinth.com/data/c7m1mi73/versions/9F4NGhGR/packetfixer-3.3.2-1.18-1.20.4-merged.jar
+https://cdn.modrinth.com/data/Fsvx2bdR/versions/MaD724Ko/ParCool-1.20.1-4.0.2.0.jar
 https://cdn.modrinth.com/data/nU0bVIaL/versions/94dtOLgZ/Patchouli-1.20.1-85-FORGE.jar
 https://cdn.modrinth.com/data/KdJhOYVV/versions/cXI1Sofu/PhilipsRuins1.20.1-5.7.jar
 https://cdn.modrinth.com/data/tCkE8p2N/versions/6SkuAGoz/Placebo-1.20.1-8.6.3.jar
