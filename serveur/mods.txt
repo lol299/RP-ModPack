@@ -171,3 +171,4 @@ https://cdn.modrinth.com/data/rkN8aqci/versions/Eip0qUwF/async-locator-forge-1.2
 https://cdn.modrinth.com/data/DSVgwcji/versions/eJihmpNQ/AI-Improvements-1.20-0.5.2.jar
 https://cdn.modrinth.com/data/l6YH9Als/versions/4FXHDE9F/spark-1.10.53-forge.jar
 https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/compteurmorts-1.0.0.jar
+https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/detecteur-1.0.0.jar
