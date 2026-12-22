@@ -1,0 +1,49 @@
+package fr.rp.epeeflottante.client;
+
+import fr.rp.epeeflottante.Competence;
+import fr.rp.epeeflottante.ReglagesClient;
+import net.minecraft.client.AttackIndicatorStatus;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.client.gui.overlay.ForgeGui;
+
+/** Recharge de la magie, a droite de la barre d'objets. */
+final class Jauge {
+    static void dessiner(ForgeGui gui, GuiGraphics g, float pt, int largeur, int hauteur) {
+        Minecraft mc = Minecraft.getInstance();
+        int magie = Client.donnees.magie;
+        if (magie < 1 || magie > 3 || !Client.equipe || !ReglagesClient.AFFICHER.get() || mc.options.hideGui || mc.player == null || mc.player.isSpectator()) return;
+        int x = largeur / 2 + 96 + ReglagesClient.DECALAGE_X.get(), y = hauteur - 21 + ReglagesClient.DECALAGE_Y.get();
+        // Laisse la place a l'indicateur d'attaque et a la main secondaire des gauchers
+        if (mc.options.attackIndicator().get() == AttackIndicatorStatus.HOTBAR) x += 22;
+        if (mc.player.getMainArm() == HumanoidArm.LEFT) x += 26;
+        boolean prete = Client.recharge <= 0;
+        g.fill(x, y, x + 20, y + 20, prete ? 0xFFE0B354 : 0xFF3B3446);
+        g.fill(x + 1, y + 1, x + 19, y + 19, 0xE00E0C13);
+        float reste = prete ? 0 : Mth.clamp((Client.recharge - pt) / Math.max(1, Client.rechargeTotale), 0, 1);
+        int limite = y + 1 + Math.round(18 * reste);
+        // La case se remplit de violet par le bas
+        g.fill(x + 1, limite, x + 19, y + 19, 0xFF6A45B0);
+        // Crocs en ligne droite : une fleche en coin, seulement quand l'epee est en main
+        g.renderItem(new ItemStack(EcranEpee.ICONES[Competence.ECLAIR.ordinal() + magie - 1]), x + 2, y + 2);
+        if (Client.enMain() && magie == 2) {
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 260);
+            g.drawString(mc.font, Client.donnees.forme == 1 ? "\u2191" : "\u25CB", x + 13, y + 1, 0xFFE0B354);
+            g.pose().popPose();
+        }
+        if (prete) return;
+        g.fill(RenderType.guiOverlay(), x + 1, y + 1, x + 19, limite, 0x900E0C13);
+        String s = String.valueOf(EcranEpee.secondes());
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 250);
+        g.drawString(mc.font, s, x + 10 - mc.font.width(s) / 2, y + 6, 0xFFFFFFFF);
+        g.pose().popPose();
+    }
+
+    private Jauge() {}
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" A ", "LPL", " A "],
+  "key": {
+    "A": {"item": "minecraft:amethyst_shard"},
+    "L": {"item": "minecraft:ghast_tear"},
+    "P": {"item": "minecraft:ender_eye"}
+  },
+  "result": {"item": "epeeflottante:orbe_oubli"}
+}

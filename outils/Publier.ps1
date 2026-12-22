@@ -61,17 +61,23 @@ if (Test-Path $ci) {
         if ($f -and $f.downloadUrl) { $cfUrl[$f.fileNameOnDisk] = $f.downloadUrl }
     }
 }
+# Mods maison : le .jar est dans le dossier mods-maison du depot, telecharge depuis GitHub
+$maison = Join-Path $Repo "mods-maison"
 $mods = @(); $introuvables = @()
 foreach ($j in $jars) {
     $h = $hash[$j.Name]
     $url = $null
-    if ($mrUrl.ContainsKey($h)) { $url = $mrUrl[$h] }
+    $local = Join-Path $maison $j.Name
+    if ((Test-Path -LiteralPath $local) -and ((Get-Sha1 $local) -eq $h)) {
+        $url = "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/" + [Uri]::EscapeDataString($j.Name)
+    }
+    elseif ($mrUrl.ContainsKey($h)) { $url = $mrUrl[$h] }
     elseif ($cfUrl.ContainsKey($j.Name)) { $url = $cfUrl[$j.Name] }
     if (-not $url) { $introuvables += $j.Name; continue }
     $mods += [ordered]@{ file = $j.Name; sha1 = $h; size = $j.Length; url = $url }
 }
 if ($introuvables.Count) {
-    Write-Host "Ces mods n'ont aucun lien de telechargement (ajoute-les via CurseForge ou Modrinth) :" -ForegroundColor Red
+    Write-Host "Ces mods n'ont aucun lien de telechargement (ajoute-les via CurseForge ou Modrinth, ou copie un mod maison a jour dans mods-maison) :" -ForegroundColor Red
     $introuvables | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
     throw "Publication annulee."
 }

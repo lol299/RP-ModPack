@@ -1,9 +1,15 @@
 {
-    "version":  "14",
+    "version":  "15",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-21 16:00",
+    "date":  "2026-12-22 03:30",
     "mods":  [
+                 {
+                     "file":  "epeeflottante-1.5.0.jar",
+                     "sha1":  "23c5514a50468a32cf12114c2311fa16a5492283",
+                     "size":  105263,
+                     "url":  "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-1.5.0.jar"
+                 },
                  {
                      "file":  "alexsmobs-1.22.9.jar",
                      "sha1":  "dbf93d2f1da19e16739e91e8ea0fc6f4bc2f228f",

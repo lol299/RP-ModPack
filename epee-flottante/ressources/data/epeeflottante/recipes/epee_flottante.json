@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["APA", "DSD", "APA"],
+  "key": {
+    "A": {"item": "minecraft:amethyst_shard"},
+    "P": {"item": "minecraft:ender_pearl"},
+    "D": {"item": "minecraft:diamond"},
+    "S": {"item": "minecraft:diamond_sword"}
+  },
+  "result": {"item": "epeeflottante:epee_flottante"}
+}

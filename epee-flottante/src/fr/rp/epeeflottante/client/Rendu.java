@@ -1,0 +1,265 @@
+package fr.rp.epeeflottante.client;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import fr.rp.epeeflottante.EpeeFlottante;
+import fr.rp.epeeflottante.Reseau;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import org.joml.Matrix3f;
+import org.joml.Matrix4f;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
+
+/** Dessine les lames dans le monde : repos dans le dos, vol vers la cible, foudre. */
+@Mod.EventBusSubscriber(modid = EpeeFlottante.ID, value = Dist.CLIENT)
+final class Rendu {
+    private static final int ALLER = 6, FRAPPE = 11, FIN = 15;
+    private static final Vec3 HAUT = new Vec3(0, 1, 0);
+
+    static final class Vol {
+        final Entity cible;
+        final byte type;
+        final int debut, duree;
+        /** Ricochet : la lame part de la ou elle etait. */
+        final Place depart;
+        Vec3 dernier;
+
+        Vol(Entity cible, byte type, int debut, int duree, Place depart) {
+            this.duree = duree;
+            this.depart = depart;
+            this.cible = cible;
+            this.type = type;
+            this.debut = debut;
+            this.dernier = cible.getBoundingBox().getCenter();
+        }
+
+        int fin() { return type == Reseau.RICOCHET ? duree + 8 : FIN; }
+
+        Vec3 centre(float pt) {
+            if (!cible.isRemoved()) dernier = cible.getPosition(pt).add(0, cible.getBbHeight() * 0.55, 0);
+            return dernier;
+        }
+    }
+
+    private record Place(Vec3 pos, Quaternionf sens) {}
+
+    private record Foudre(Vec3 pos, int debut, long graine) {}
+
+    private static final List<Foudre> FOUDRES = new ArrayList<>();
+
+    static void foudre(Vec3 pos) { FOUDRES.add(new Foudre(pos, Client.ticks, pos.hashCode() * 31L + Client.ticks)); }
+
+    /** Rotation qui pointe la lame (axe Y) vers d, son plat tourne vers n. */
+    private static Quaternionf orienter(Vec3 d, Vec3 n) {
+        d = d.normalize();
+        n = n.subtract(d.scale(n.dot(d)));
+        if (n.lengthSqr() < 1e-6) n = Math.abs(d.y) < 0.9 ? d.cross(HAUT) : d.cross(new Vec3(1, 0, 0));
+        n = n.normalize();
+        Vec3 x = d.cross(n);
+        return new Quaternionf().setFromNormalized(new Matrix3f(x.toVector3f(), d.toVector3f(), n.toVector3f()));
+    }
+
+    private static Place repos(AbstractClientPlayer j, Client.Lame l, int i, float pt) {
+        float lacet = Mth.rotLerp(pt, j.yBodyRotO, j.yBodyRot) * Mth.DEG_TO_RAD, t = Client.ticks + pt;
+        Vec3 avant = new Vec3(-Mth.sin(lacet), 0, Mth.cos(lacet)), droite = new Vec3(-avant.z, 0, avant.x);
+        double cote = l.seconde ? (i == 0 ? 0.3 : -0.3) : 0, penche = i == 0 ? -0.45 : 0.45;
+        double hauteur = (j.isCrouching() ? 0.95 : 1.15) * j.getBbHeight() / (j.isCrouching() ? 1.5 : 1.8);
+        // A plat (nage, elytres) : la lame plane au-dessus du joueur
+        if (j.isFallFlying() || j.isVisuallySwimming()) {
+            Vec3 p = j.getPosition(pt).add(0, 0.9 + 0.05 * Mth.sin(t * 0.1f + i * 2), 0).add(droite.scale(cote));
+            return new Place(p, orienter(avant, HAUT));
+        }
+        Vec3 p = j.getPosition(pt).add(0, hauteur + 0.05 * Mth.sin(t * 0.1f + i * 2), 0).add(avant.scale(-0.55 - 0.06 * i)).add(droite.scale(cote));
+        return new Place(p, orienter(droite.scale(penche).add(0, -1, 0), avant.scale(-1)));
+    }
+
+    static Vol vol(Entity joueur, Client.Lame l, int i, Entity cible, byte type, int duree) {
+        Place depart = type == Reseau.RICOCHET && joueur instanceof AbstractClientPlayer j ? placer(j, l, i, 0) : null;
+        return new Vol(cible, depart == null && type == Reseau.RICOCHET ? 0 : type, Client.ticks, duree, depart);
+    }
+
+    /** Fonce sur la cible en arc, la traverse, puis tourne autour en attendant le bond suivant. */
+    private static Place ricochet(Place repos, Vol v, int i, float u, Vec3 but) {
+        Vec3 d = but.subtract(v.depart.pos), plat = d.multiply(1, 0, 1);
+        d = d.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : d.normalize();
+        plat = plat.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : plat.normalize();
+        double cote = ((v.debut + i) % 2 == 0 ? 1 : -1) * Math.min(1.2, but.distanceTo(v.depart.pos) * 0.2);
+        if (u < ALLER) {
+            float s = u / ALLER;
+            Vec3 p = v.depart.pos.lerp(but, s).add(new Vec3(-plat.z, 0, plat.x).scale(cote * Mth.sin(s * Mth.PI)));
+            return new Place(p, new Quaternionf(v.depart.sens).slerp(orienter(d, d.cross(HAUT)), doux(u / 2)));
+        }
+        float w = Math.min(u, v.duree + 3);
+        double angle = Math.atan2(plat.z, plat.x) + Math.max(0, w - 9) * 0.45 * Math.signum(cote == 0 ? 1 : cote);
+        Vec3 rayon = new Vec3(Math.cos(angle), 0, Math.sin(angle));
+        Place loin = new Place(but.add(rayon.scale(1.3 * Math.min(1, (w - ALLER) / 3))), orienter(rayon, HAUT));
+        if (u <= v.duree + 3) return u < 8 ? new Place(loin.pos, orienter(d, d.cross(HAUT)).slerp(loin.sens, (u - ALLER) / 2)) : loin;
+        float s = doux((u - v.duree - 3) / 5);
+        return new Place(loin.pos.lerp(repos.pos, s), new Quaternionf(loin.sens).slerp(repos.sens, s));
+    }
+
+    private static float doux(float x) { x = Mth.clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+
+    private static Place placer(AbstractClientPlayer j, Client.Lame l, int i, float pt) {
+        Place r = repos(j, l, i, pt);
+        Vol v = l.vols[i];
+        if (v == null) return r;
+        float u = Client.ticks + pt - v.debut;
+        if (u >= v.fin() || u < 0) return r;
+        if (v.type == Reseau.RICOCHET) return ricochet(r, v, i, u, v.centre(pt));
+        Vec3 but = v.centre(pt), depart = v.type == 1 ? r.pos.add(0, 0.9, 0) : r.pos;
+        Vec3 d = but.subtract(depart);
+        d = d.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : d.normalize();
+        Quaternionf vise = orienter(d, d.cross(HAUT));
+        if (v.type == 1) {
+            float s = u < 3 ? doux(u / 3) : u > 11 ? doux((FIN - u) / 4) : 1;
+            return new Place(r.pos.lerp(depart, s), new Quaternionf(r.sens).slerp(vise, s));
+        }
+        Vec3 loin;
+        Quaternionf sensLoin;
+        if (v.type == 2) {
+            float a = Math.max(0, Math.min(u, FRAPPE) - ALLER) / (FRAPPE - ALLER) * Mth.TWO_PI * 1.5f + (float) Math.atan2(-d.z, -d.x);
+            Vec3 rayon = new Vec3(Mth.cos(a), 0, Mth.sin(a));
+            loin = but.add(rayon.scale(1.3));
+            sensLoin = orienter(rayon, HAUT);
+            if (u < ALLER) sensLoin = vise;
+        } else {
+            loin = but.add(d.scale(-0.5 + 1.2 * Mth.clamp((u - ALLER) / 3, 0, 1)));
+            sensLoin = vise;
+        }
+        if (u < ALLER) return new Place(r.pos.lerp(loin, doux(u / ALLER)), new Quaternionf(r.sens).slerp(sensLoin, doux(u / 2.5f)));
+        if (u < FRAPPE) return new Place(loin, sensLoin);
+        float s = doux((u - FRAPPE) / (FIN - FRAPPE));
+        return new Place(loin.lerp(r.pos, s), new Quaternionf(sensLoin).slerp(r.sens, s));
+    }
+
+    /** La copie de la lame lancee par l'attaque a distance, null hors du tir. */
+    private static Place projectile(Place lame, Vol v, float pt) {
+        float u = Client.ticks + pt - v.debut;
+        if (v.type != 1 || u < 1.5f || u > ALLER) return null;
+        Vec3 but = v.centre(pt), d = but.subtract(lame.pos);
+        return new Place(lame.pos.lerp(but, (u - 1.5f) / (ALLER - 1.5f)), orienter(d, d.cross(HAUT)));
+    }
+
+    private static boolean visible(AbstractClientPlayer j, Client.Lame l) {
+        return l != null && l.equipe && j.isAlive() && !j.isSpectator() && !j.isInvisible();
+    }
+
+    static void tick(Minecraft mc) {
+        FOUDRES.removeIf(f -> Client.ticks - f.debut > 8);
+        for (AbstractClientPlayer j : mc.level.players()) {
+            Client.Lame l = Client.LAMES.get(j.getUUID());
+            if (!visible(j, l)) continue;
+            for (int i = l.enMain ? 1 : 0; i < (l.seconde ? 2 : 1); i++) {
+                Vol v = l.vols[i];
+                if (v == null) continue;
+                if (Client.ticks - v.debut >= v.fin()) {
+                    l.vols[i] = null;
+                    continue;
+                }
+                Place p = placer(j, l, i, 0), tir = projectile(p, v, 0);
+                Vec3 ou = tir == null ? p.pos : tir.pos;
+                if (v.type == 1 && tir == null) continue;
+                int c = Mth.hsvToRgb((Client.ticks * 13 % 100) / 100f, 0.55f, 1);
+                Vector3f couleur = new Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f);
+                for (int k = 0; k < 2; k++)
+                    mc.level.addParticle(new DustParticleOptions(couleur, 0.8f), ou.x + mc.level.random.nextGaussian() * 0.12,
+                            ou.y + mc.level.random.nextGaussian() * 0.12, ou.z + mc.level.random.nextGaussian() * 0.12, 0, 0, 0);
+            }
+        }
+    }
+
+    @SubscribeEvent
+    public static void monde(RenderLevelStageEvent ev) {
+        if (ev.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        Vec3 camera = ev.getCamera().getPosition();
+        PoseStack pile = ev.getPoseStack();
+        MultiBufferSource.BufferSource tampon = mc.renderBuffers().bufferSource();
+        boolean dessine = false;
+        for (AbstractClientPlayer j : mc.level.players()) {
+            Client.Lame l = Client.LAMES.get(j.getUUID());
+            if (!visible(j, l) || j.distanceToSqr(camera) > 96 * 96) continue;
+            float pt = ev.getPartialTick();
+            // En vue a la premiere personne, la lame au repos serait dans la camera quand on nage
+            boolean moi = j == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
+            for (int i = l.enMain ? 1 : 0; i < (l.seconde ? 2 : 1); i++) {
+                if (moi && l.vols[i] == null) continue;
+                Place p = placer(j, l, i, pt);
+                dessiner(mc, pile, tampon, camera, p, l.skin, 0.95f);
+                Place tir = l.vols[i] == null ? null : projectile(p, l.vols[i], pt);
+                if (tir != null) dessiner(mc, pile, tampon, camera, tir, l.skin, 0.65f);
+                dessine = true;
+            }
+        }
+        for (Foudre f : FOUDRES) {
+            eclair(pile, tampon.getBuffer(RenderType.lightning()), camera, f, ev.getPartialTick());
+            dessine = true;
+        }
+        if (dessine) tampon.endBatch();
+    }
+
+    private static void dessiner(Minecraft mc, PoseStack pile, MultiBufferSource tampon, Vec3 camera, Place p, ItemStack skin, float taille) {
+        int lumiere = skin.is(EpeeFlottante.EPEE.get()) ? LightTexture.FULL_BRIGHT : LevelRenderer.getLightColor(mc.level, BlockPos.containing(p.pos));
+        pile.pushPose();
+        pile.translate(p.pos.x - camera.x, p.pos.y - camera.y, p.pos.z - camera.z);
+        pile.mulPose(p.sens);
+        // Une epee est dessinee en diagonale : on la redresse
+        pile.mulPose(Axis.ZP.rotationDegrees(-45));
+        pile.scale(taille, taille, taille);
+        mc.getItemRenderer().renderStatic(skin, ItemDisplayContext.FIXED, lumiere, OverlayTexture.NO_OVERLAY, pile, tampon, mc.level, 0);
+        pile.popPose();
+    }
+
+    private static void eclair(PoseStack pile, VertexConsumer c, Vec3 camera, Foudre f, float pt) {
+        float vie = (Client.ticks + pt - f.debut) / 8;
+        if (vie >= 1) return;
+        Random h = new Random(f.graine + (Client.ticks - f.debut) / 3);
+        pile.pushPose();
+        pile.translate(f.pos.x - camera.x, f.pos.y - camera.y, f.pos.z - camera.z);
+        Matrix4f m = pile.last().pose();
+        float x = 0, z = 0;
+        for (int k = 0; k < 10; k++) {
+            float nx = x + (h.nextFloat() - 0.5f) * 1.6f, nz = z + (h.nextFloat() - 0.5f) * 1.6f, y = k * 1.6f, ny = y + 1.6f;
+            for (float l : new float[]{0.05f, 0.14f}) {
+                float a = (1 - vie) * (l < 0.1f ? 0.9f : 0.35f);
+                ruban(m, c, x, y, z, nx, ny, nz, l, 0, a);
+                ruban(m, c, x, y, z, nx, ny, nz, 0, l, a);
+            }
+            x = nx;
+            z = nz;
+        }
+        pile.popPose();
+    }
+
+    /** Bande visible des deux cotes. */
+    private static void ruban(Matrix4f m, VertexConsumer c, float x, float y, float z, float nx, float ny, float nz, float lx, float lz, float a) {
+        float[][] p = {{x - lx, y, z - lz}, {x + lx, y, z + lz}, {nx + lx, ny, nz + lz}, {nx - lx, ny, nz - lz}};
+        for (int i = 0; i < 4; i++) c.vertex(m, p[i][0], p[i][1], p[i][2]).color(0.65f, 0.75f, 1, a).endVertex();
+        for (int i = 3; i >= 0; i--) c.vertex(m, p[i][0], p[i][1], p[i][2]).color(0.65f, 0.75f, 1, a).endVertex();
+    }
+
+    private Rendu() {}
+}

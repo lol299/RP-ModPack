@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": ["ALA", "BDB", "ALA"],
+  "key": {
+    "A": {"item": "minecraft:amethyst_shard"},
+    "L": {"item": "minecraft:lapis_block"},
+    "B": {"item": "minecraft:blaze_powder"},
+    "D": {"item": "minecraft:diamond"}
+  },
+  "result": {"item": "epeeflottante:rune_eveil"}
+}
