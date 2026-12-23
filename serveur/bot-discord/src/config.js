@@ -5,6 +5,7 @@ const MODELE = () => ({
   token: '',
   port: 8765,
   ecoute: '0.0.0.0',
+  photo: 'skin',
   serveurs: [{ id: 'rp', nom: 'RP', salon: '', cle: randomBytes(24).toString('hex') }],
 });
 
@@ -20,12 +21,13 @@ export function chargerConfig(fichier) {
   } catch (e) {
     throw new Error(`config.json n'est pas un JSON valide : ${e.message}`);
   }
-  return verifierConfig({ port: 8765, ecoute: '0.0.0.0', ...c, token: process.env.DISCORD_TOKEN || c.token });
+  return verifierConfig({ port: 8765, ecoute: '0.0.0.0', photo: 'skin', ...c, token: process.env.DISCORD_TOKEN || c.token });
 }
 
 export function verifierConfig(c) {
   const erreurs = [];
   if (!c.token) erreurs.push('"token" est vide');
+  if (!['skin', 'discord', undefined].includes(c.photo)) erreurs.push('"photo" doit etre "skin" ou "discord"');
   if (!Array.isArray(c.serveurs) || !c.serveurs.length) erreurs.push('aucun serveur dans "serveurs"');
   const vus = { id: new Set(), cle: new Set(), salon: new Set() };
   for (const s of c.serveurs ?? []) {

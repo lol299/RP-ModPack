@@ -1,6 +1,6 @@
 import { AttachmentBuilder, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
 import { DUREE_CODE_MIN } from './liens.js';
-import { extension, imagesDuMessage, trouverImage } from './images.js';
+import { extension, imagesDuMessage, telechargerPhoto, trouverImage } from './images.js';
 
 export const COMMANDES = [
   new SlashCommandBuilder().setName('link').setDescription('Lie ton compte Minecraft à ton compte Discord')
@@ -18,8 +18,10 @@ export const textePourMinecraft = (t) => t.replace(/<a?:(\w+):\d+>/g, ':$1:').re
   .replace(/§/g, '').replace(/\s*\n\s*/g, ' ').trim().slice(0, 500);
 
 export class Relais {
-  constructor({ client, pont, liens, serveurs, attenteApercu = 1500, trouver = trouverImage }) {
-    Object.assign(this, { client, pont, liens, serveurs, attenteApercu, trouver });
+  constructor({ client, pont, liens, serveurs, attenteApercu = 1500, trouver = trouverImage, telecharger = telechargerPhoto, photo = 'skin' }) {
+    Object.assign(this, { client, pont, liens, serveurs, attenteApercu, trouver, telecharger, photo });
+    this.skins = new Map(); // uuid -> dernier skin vu
+    this.photos = new Map(); // adresse -> photo deja telechargee
     this.webhooks = new Map();
     this.files = new Map(); // une file par salon et par sens : l'ordre des messages est garde
     pont.on('message', (s, d) => this.depuisMinecraft(s, d));
@@ -47,20 +49,41 @@ export class Relais {
 
   info(serveur, uuid, texte) { this.pont.envoyer(serveur, { type: 'info', uuid, texte }); }
 
+  /** Tete du skin ; celle de Steve pour un joueur sans skin. */
+  static tete(skin, taille) {
+    return `https://mc-heads.net/avatar/${/^[0-9a-f]{32,64}$/.test(skin ?? '') ? skin : 'MHF_Steve'}/${taille}`;
+  }
+
   async identite(serveur, d) {
+    const skin = Relais.tete(d.skin, 128);
     const id = this.liens.discordDe(d.uuid);
     if (id) {
       try {
         const salon = await this.client.channels.fetch(serveur.salon);
         const membre = await salon.guild.members.fetch(id);
-        return { username: nomWebhook(membre.displayName), avatarURL: membre.displayAvatarURL({ extension: 'png', size: 256 }) };
+        return { username: nomWebhook(membre.displayName), avatarURL: this.photo === 'discord' ? membre.displayAvatarURL({ extension: 'png', size: 256 }) : skin };
       } catch { /* a quitte le serveur Discord : on retombe sur le pseudo Minecraft */ }
     }
-    const skin = /^[0-9a-f]{32,64}$/.test(d.skin ?? '') ? `https://mc-heads.net/avatar/${d.skin}/128` : undefined;
     return { username: nomWebhook(d.nom), avatarURL: skin };
   }
 
+  /** Photo montree en jeu : celle de Discord, sinon la tete du skin du compte lie. */
+  async photoEnJeu(message) {
+    const pp = (message.member ?? message.author).displayAvatarURL?.({ extension: 'png', forceStatic: true, size: 16 });
+    const uuid = this.liens.uuidDe(message.author.id);
+    for (const url of [pp, uuid && Relais.tete(this.skins.get(uuid), 16)]) {
+      if (!url) continue;
+      const photo = this.photos.get(url) ?? await this.telecharger(url);
+      if (!photo) continue;
+      if (this.photos.size >= 500) this.photos.clear();
+      this.photos.set(url, photo);
+      return photo;
+    }
+    return null;
+  }
+
   async poster(serveur, d) {
+    if (d.skin) this.skins.set(d.uuid, d.skin);
     let texte = d.texte;
     const files = [];
     let place = TAILLE_MAX_DISCORD;
@@ -116,7 +139,7 @@ export class Relais {
       texte = textePourMinecraft(texte);
       if (!texte && !liens.length && !fichiers.length) return;
       this.pont.envoyer(serveur.id, {
-        type: 'chat', auteur: textePourMinecraft(message.member?.displayName ?? message.author.displayName), texte, images: liens, fichiers,
+        type: 'chat', photo: await this.photoEnJeu(message), auteur: textePourMinecraft(message.member?.displayName ?? message.author.displayName), texte, images: liens, fichiers,
       });
     });
   }

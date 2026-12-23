@@ -25,7 +25,7 @@ class ChatImage {
     private static final Pattern BALISE = Pattern.compile("\\[\\[CICode,(.*?)\\]\\]|file:///\\S*\\.(?:bmp|png|jpe?g|gif|ico)");
     private static final Pattern EXTENSION = Pattern.compile("\\.(?=(?:bmp|png|jpe?g|gif|ico))", Pattern.CASE_INSENSITIVE);
     private static final int TAILLE_MAX = 14 * 1024 * 1024; // en base64, soit la limite de 10 Mo de Discord
-    private static final String VIDE = "\u200c"; // caractere invisible, de largeur nulle dans Minecraft
+    static final String VIDE = "\u200c"; // caractere invisible, de largeur nulle dans Minecraft
 
     private final Logger log;
     private boolean actif = ModList.get().isLoaded("chatimage");

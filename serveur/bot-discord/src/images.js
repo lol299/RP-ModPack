@@ -3,7 +3,7 @@ export const TAILLE_MAX = 8 * MO;
 const COTE_MAX = 1024;
 
 // Seuls ces sites sont contactes : un lien poste sur Discord ne peut pas faire visiter ton reseau local au bot.
-const AUTORISES = ['discordapp.com', 'discordapp.net', 'tenor.com', 'giphy.com', 'klipy.com'];
+const AUTORISES = ['discordapp.com', 'discordapp.net', 'tenor.com', 'giphy.com', 'klipy.com', 'mc-heads.net'];
 export const autorise = (url) => {
   try {
     const u = new URL(url);
@@ -72,6 +72,12 @@ async function telecharger(url, max, fetcher) {
     morceaux.push(m);
   }
   return Buffer.concat(morceaux);
+}
+
+/** Petite photo de profil en base64, null si elle n'est pas disponible. */
+export async function telechargerPhoto(url, fetcher = fetch) {
+  const b = await telecharger(url, 200 * 1024, fetcher).catch(() => null);
+  return b && estPng(b) ? b.toString('base64') : null;
 }
 
 export const estPng = (b) => b.length > 8 && b.readUInt32BE(0) === 0x89504e47;

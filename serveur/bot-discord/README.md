@@ -1,7 +1,7 @@
 # Pont Minecraft <-> Discord
 
 - `serveur/bot-discord/` : le bot. Il tourne seul et peut servir plusieurs serveurs Minecraft.
-- `serveur/pont-discord/` : le mod Forge 1.20.1 (serveur uniquement, rien à installer chez les joueurs).
+- `serveur/pont-discord/` : le mod Forge 1.20.1. Tout se passe sur le serveur ; chez les joueurs, il sert seulement à afficher les photos Discord dans le chat.
 
 ## 1. Créer le bot
 
@@ -51,7 +51,8 @@ Sans Docker, avec le bot sur la même machine : `ws://127.0.0.1:8765`, et `"ecou
 ## Utilisation
 
 - En jeu, `/link` donne un code valable 5 minutes ; sur Discord, `/link CODE`. `/unlink` marche des deux côtés.
-- Joueur lié : pseudo et photo Discord. Joueur non lié : pseudo et tête du skin (image fournie par mc-heads.net).
+- Sur Discord : la tête du skin (image fournie par mc-heads.net), avec le pseudo Discord si le compte est lié. Pour la photo Discord des joueurs liés à la place : `"photo": "discord"` dans `config.json`.
+- En jeu : la photo Discord de celui qui écrit.
 
 ## Autre serveur Minecraft
 

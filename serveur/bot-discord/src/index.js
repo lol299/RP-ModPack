@@ -14,7 +14,7 @@ try {
   });
   const pont = new Pont(config.serveurs, config);
   await pont.pret;
-  const relais = new Relais({ client, pont, liens: new Liens(chemin('donnees/liens.json')), serveurs: config.serveurs });
+  const relais = new Relais({ client, pont, liens: new Liens(chemin('donnees/liens.json')), serveurs: config.serveurs, photo: config.photo });
 
   client.once(Events.ClientReady, () => {
     console.log(`Bot connecte : ${client.user.tag}, en attente des serveurs Minecraft sur le port ${config.port}`);

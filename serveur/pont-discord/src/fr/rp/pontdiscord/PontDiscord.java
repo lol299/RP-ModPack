@@ -31,7 +31,7 @@ import org.slf4j.Logger;
 
 /**
  * Pont Discord : envoie le chat au bot (dossier serveur/bot-discord) et affiche les messages de Discord.
- * Cote serveur uniquement. Compile directement avec les noms SRG (m_..., f_...) : voir compiler.sh.
+ * Tout se passe sur le serveur ; chez les joueurs, le mod n'apporte que la police des photos (Photo). Compile directement avec les noms SRG (m_..., f_...) : voir compiler.sh.
  */
 @Mod("pontdiscord")
 public class PontDiscord {
@@ -45,6 +45,7 @@ public class PontDiscord {
 
     public PontDiscord() {
         MinecraftForge.EVENT_BUS.register(this);
+        Photo.preparer();
     }
 
     // --- Demarrage et arret --------------------------------------------------
@@ -101,6 +102,7 @@ public class PontDiscord {
 
     @SubscribeEvent
     public void commandes(RegisterCommandsEvent e) {
+        if (!e.getCommandSelection().name().equals("DEDICATED")) return; // rien a faire en solo
         e.getDispatcher().register(Commands.m_82127_("link").executes(c -> demander(c.getSource(), "lier")));
         e.getDispatcher().register(Commands.m_82127_("unlink").executes(c -> demander(c.getSource(), "delier")));
         e.getDispatcher().register(Commands.m_82127_("pontdiscord").requires(s -> s.m_6761_(3))
@@ -227,14 +229,28 @@ public class PontDiscord {
         });
     }
 
-    private static MutableComponent debut(String auteur) {
-        return Component.m_237113_("[Discord] ").m_130940_(ChatFormatting.BLUE)
-            .m_7220_(Component.m_237113_("<" + ChatImage.neutre(auteur) + "> ").m_130940_(ChatFormatting.WHITE));
+    private static MutableComponent debut(String auteur, Component photo) {
+        MutableComponent d = Component.m_237113_("[Discord] ").m_130940_(ChatFormatting.BLUE);
+        String nom = ChatImage.neutre(auteur);
+        if (photo == null) return d.m_7220_(Component.m_237113_("<" + nom + "> ").m_130940_(ChatFormatting.WHITE));
+        // Pseudo coupe par un caractere invisible : si un joueur porte le meme, Chat Heads ajouterait une 2e tete.
+        if (nom.length() > 1) nom = new StringBuilder(nom).insert(nom.offsetByCodePoints(0, 1), ChatImage.VIDE).toString();
+        return d.m_7220_(Component.m_237113_("<").m_130940_(ChatFormatting.WHITE)).m_7220_(photo)
+            .m_7220_(Component.m_237113_(nom + "> ").m_130940_(ChatFormatting.WHITE));
     }
 
     private void chatDiscord(MinecraftServer s, JsonObject o) {
+        Component photo = Photo.dessiner(o.get("photo"));
+        List<Component> simples = lignes(o, null), completes = photo == null ? simples : lignes(o, photo);
+        s.execute(() -> {
+            simples.forEach(s::m_213846_); // console
+            for (ServerPlayer j : s.m_6846_().m_11314_()) (Photo.visiblePar(j) ? completes : simples).forEach(j::m_213846_);
+        });
+    }
+
+    private List<Component> lignes(JsonObject o, Component photo) {
         String auteur = o.get("auteur").getAsString(), texte = o.get("texte").getAsString();
-        MutableComponent ligne = debut(auteur);
+        MutableComponent ligne = debut(auteur, photo);
         boolean aDuTexte = !texte.isEmpty();
         ajouterTexte(ligne, texte);
         for (JsonElement f : o.getAsJsonArray("fichiers")) {
@@ -247,7 +263,7 @@ public class PontDiscord {
             JsonObject i = e.getAsJsonObject();
             JsonElement url = i.get("url");
             if (chatImage.actif() && url != null && !url.isJsonNull()) {
-                lignes.add(debut(auteur).m_7220_(Component.m_237113_(ChatImage.balise(url.getAsString(), i.get("spoiler").getAsBoolean()))
+                lignes.add(debut(auteur, photo).m_7220_(Component.m_237113_(ChatImage.balise(url.getAsString(), i.get("spoiler").getAsBoolean()))
                     .m_130940_(ChatFormatting.WHITE)));
             } else {
                 ajouterLien(ligne, i);
@@ -255,7 +271,7 @@ public class PontDiscord {
             }
         }
         if (aDuTexte) lignes.add(0, ligne);
-        s.execute(() -> lignes.forEach(l -> s.m_6846_().m_240416_(l, false)));
+        return lignes;
     }
 
     private static void ajouterTexte(MutableComponent ligne, String texte) {

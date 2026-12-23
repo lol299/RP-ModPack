@@ -46,6 +46,11 @@ export class Liens {
 
   discordDe(uuid) { return this.liens.get(uuid)?.discord ?? null; }
 
+  uuidDe(discordId) {
+    for (const [uuid, l] of this.liens) if (l.discord === discordId) return uuid;
+    return null;
+  }
+
   delierUuid(uuid) {
     const ok = this.liens.delete(uuid);
     if (ok) this.#enregistrer();

@@ -56,7 +56,7 @@ test('pont : cle verifiee, messages dans les deux sens', async () => {
   await p.fermer();
 });
 
-function faux() {
+function faux(options) {
   const envoyes = [], recus = [];
   let crees = 0;
   const membre = { displayName: 'Zoé du salon', displayAvatarURL: () => 'https://cdn.discordapp.com/a.png' };
@@ -68,12 +68,28 @@ function faux() {
   const pont = { on() {}, envoyer: (id, d) => { recus.push(d); return true; } };
   const client = { application: { id: 'app' }, channels: { fetch: async () => salon } };
   const liens = new Liens(join(dossier(), 'liens.json'));
-  const relais = new Relais({ client, pont, liens, serveurs: [serveur], attenteApercu: 1, trouver: async (i) => i.sources[0] });
+  const relais = new Relais({ client, pont, liens, serveurs: [serveur], attenteApercu: 1, trouver: async (i) => i.sources[0], telecharger: async (u) => (/panne/.test(u) ? null : `photo:${u}`), ...options });
   return { relais, liens, envoyes, recus, hook, crees: () => crees };
 }
 
-test('Minecraft -> Discord : pp du compte lie, tete du skin sinon, aucune mention', async () => {
+test('photos : skin sur Discord (ou pp au choix), pp Discord en jeu, skin en secours', async () => {
+  const dire = (f, skin) => f.relais.depuisMinecraft(serveur, { type: 'chat', uuid: UUID, nom: 'Bob', skin, texte: 'x', images: [] });
   const f = faux();
+  f.liens.utiliserCode(f.liens.creerCode(UUID, 'Bob', 'rp'), '42');
+  await dire(f);
+  assert.match(f.envoyes[0].avatarURL, /MHF_Steve/);
+  await dire(f, 'b'.repeat(64));
+  assert.match(f.envoyes[1].avatarURL, /avatar\/b{64}\/128/);
+  assert.equal(f.envoyes[1].username, 'Zoé du salon');
+  const m = (pp) => message({ cleanContent: 'yo', author: { id: '42', bot: false, displayName: 'Zoé' }, member: { displayName: 'Zoé', displayAvatarURL: () => pp } });
+  await f.relais.depuisDiscord(m('https://cdn.discordapp.com/a.png'));
+  assert.equal(f.recus[0].photo, 'photo:https://cdn.discordapp.com/a.png');
+  await f.relais.depuisDiscord(m('https://cdn.discordapp.com/panne.png'));
+  assert.match(f.recus[1].photo, /avatar\/b{64}\/16/);
+});
+
+test('Minecraft -> Discord : pp du compte lie, tete du skin sinon, aucune mention', async () => {
+  const f = faux({ photo: 'discord' });
   await f.relais.depuisMinecraft(serveur, { type: 'chat', uuid: UUID, nom: 'Bob', skin: 'a'.repeat(64), texte: '@everyone', images: [] });
   assert.equal(f.envoyes[0].username, 'Bob');
   assert.match(f.envoyes[0].avatarURL, /mc-heads\.net\/avatar\/a{64}/);
