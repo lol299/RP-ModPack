@@ -4,7 +4,7 @@ license = "All rights reserved"
 
 [[mods]]
 modId = "epeeflottante"
-version = "1.5.0"
+version = "1.9.1"
 displayName = "Epee flottante"
 description = "Une epee qui flotte dans le dos, combat seule et progresse grace a un tableau de competences."
 

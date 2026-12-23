@@ -22,3 +22,5 @@ https://cdn.modrinth.com/data/l6YH9Als/versions/4FXHDE9F/spark-1.10.53-forge.jar
 https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/compteurmorts-1.0.0.jar
 # Detecteur - objet qui fait briller entites, coffres et spawners, commande /detecteur (source : serveur/detecteur)
 https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/detecteur-1.0.0.jar
+# Pont Discord - relie le chat a Discord avec le bot (source : serveur/pont-discord)
+https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/pontdiscord-1.0.0.jar

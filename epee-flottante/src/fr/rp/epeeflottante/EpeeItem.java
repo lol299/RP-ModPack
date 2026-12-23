@@ -24,11 +24,22 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 /** Dans le dos elle combat seule ; en main c'est une epee, et le clic droit lance le sort choisi. Les attributs sont poses par Combat. */
 public final class EpeeItem extends Item implements ICurioItem {
-    private static final String SKIN = "Skin";
+    private static final String SKIN = "Skin", NOMMEE = "NomAme";
 
     EpeeItem() { super(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()); }
 
-    static void habiller(ItemStack pile, String skin) {
+    /** Skin et nom suivent le porteur : ils sont remis a jour si l'epee change de mains. */
+    static void habiller(ItemStack pile, String skin, String nom) {
+        boolean nommee = pile.getTag() != null && pile.getTag().getBoolean(NOMMEE);
+        if (nom.isEmpty() ? nommee : !nommee || !pile.getHoverName().getString().equals(nom)) {
+            if (nom.isEmpty()) {
+                pile.resetHoverName();
+                pile.removeTagKey(NOMMEE);
+            } else {
+                pile.setHoverName(Component.literal(nom).withStyle(s -> s.withItalic(false).withColor(ChatFormatting.LIGHT_PURPLE)));
+                pile.getOrCreateTag().putBoolean(NOMMEE, true);
+            }
+        }
         if (skin(pile).equals(skin)) return;
         if (skin.isEmpty()) pile.removeTagKey(SKIN);
         else pile.getOrCreateTag().putString(SKIN, skin);

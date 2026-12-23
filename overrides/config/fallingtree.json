@@ -181,6 +181,12 @@
   "player": {
     "allowedTags": []
   },
+  "enchantment": {
+    "registerEnchant": false,
+    "registerSpecificEnchant": false,
+    "hideEnchant": false,
+    "requireEnchantment": false
+  },
   "sneakMode": "SNEAK_DISABLE",
   "breakInCreative": false,
   "lootInCreative": true,

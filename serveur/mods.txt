@@ -1,5 +1,4 @@
 # Mods du serveur RP - genere par Publier.ps1, ne pas modifier a la main
-https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-1.5.0.jar
 https://cdn.modrinth.com/data/2cMuAZAp/versions/XoIASRVU/alexsmobs-1.22.9.jar
 https://cdn.modrinth.com/data/6iTJugQR/versions/nJORWvdh/amendments-1.20-2.2.6.jar
 https://cdn.modrinth.com/data/ulloLmqG/versions/S9tNKT5R/another_furniture-forge-1.20.1-3.0.4.jar
@@ -16,8 +15,10 @@ https://cdn.modrinth.com/data/6YfOmC9t/versions/eSRqVGis/butchery-5.3.1-forge-1.
 https://cdn.modrinth.com/data/40FYwb4z/versions/mRry0DgY/caelus-forge-3.2.0%2B1.20.1.jar
 https://cdn.modrinth.com/data/h9XxzZxe/versions/RBmuDEPI/camps_castles_carriages-2.3.4.jar
 https://cdn.modrinth.com/data/pvcsfne4/versions/2xW9d8wE/chefs-delight-1.0.5-forge-1.20.1.jar
+https://cdn.modrinth.com/data/SgvyZjmJ/versions/B8hb1KuR/chimage-1.20.1-forge-1.3.1.jar
 https://cdn.modrinth.com/data/fALzjamp/versions/4FTDk9wv/Chunky-1.3.146.jar
 https://cdn.modrinth.com/data/jJfV67b1/versions/lTAAe4sZ/citadel-2.6.3-1.20.1.jar
+https://cdn.modrinth.com/data/9s6osm5g/versions/XDxq18VI/cloth-config-11.1.165-forge.jar
 https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar
 https://cdn.modrinth.com/data/SaCpeal4/versions/gBDsc134/comforts-forge-6.4.0%2B1.20.1.jar
 https://edge.forgecdn.net/files/8367/974/Connector-1.0.0-beta.49%2b1.20.1.jar
@@ -41,11 +42,13 @@ https://cdn.modrinth.com/data/q0rRg4lH/versions/MJrfb4gi/Dungeon%20Crawl-1.20.1-
 https://cdn.modrinth.com/data/tpehi7ww/versions/ojHpWOrz/dungeons-and-taverns-3.0.3.f.jar
 https://cdn.modrinth.com/data/8DfbfASn/versions/6hQpx5Tc/DungeonsArise-1.20.x-2.1.58-release.jar
 https://cdn.modrinth.com/data/KgFOuaiZ/versions/s8JOGf4d/DustyDecorations_1.20.1Forge_V1.13.jar
-https://edge.forgecdn.net/files/10426/468/easy_npc_bundle-forge-1.20.1-7.23.0.jar
-https://edge.forgecdn.net/files/10426/456/easy_npc_config_ui-forge-1.20.1-7.23.0.jar
-https://edge.forgecdn.net/files/10426/437/easy_npc-forge-1.20.1-7.23.0.jar
+https://edge.forgecdn.net/files/10506/642/easy_npc_bundle-forge-1.20.1-7.24.0.jar
+https://edge.forgecdn.net/files/10506/614/easy_npc_config_ui-forge-1.20.1-7.24.0.jar
+https://edge.forgecdn.net/files/10506/590/easy_npc-forge-1.20.1-7.24.0.jar
 https://cdn.modrinth.com/data/pZ2wrerK/versions/2f5mEUPY/emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar
+https://cdn.modrinth.com/data/dxNvj4GU/versions/8UpnBHv1/enigmaticaddons-1.2.7.jar
 https://cdn.modrinth.com/data/IpUWAlqM/versions/yUuDfmnk/EnigmaticLegacy-2.30.1.jar
+https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-1.9.1.jar
 https://cdn.modrinth.com/data/zi3Fnfmc/versions/k1G15lhE/etched-3.0.4.jar
 https://cdn.modrinth.com/data/HSfsxuTo/versions/oyrAnNG8/Explorify%20v1.6.6.mod.jar
 https://cdn.modrinth.com/data/hB899VmG/versions/vPrmURi1/exposure-forge-1.20.1-1.9.24.jar
@@ -94,7 +97,7 @@ https://cdn.modrinth.com/data/C7I0BCni/versions/SSIlzrPf/mcw-mcwwindows-2.4.2-mc
 https://cdn.modrinth.com/data/sc9lpPiU/versions/lZ65XLzB/medieval_buildings-1.20.1-1.1.3-forge.jar
 https://cdn.modrinth.com/data/NRjRiSSD/versions/3w0IxNtk/memoryleakfix-forge-1.17%2B-1.1.5.jar
 https://cdn.modrinth.com/data/7tEfOcA7/versions/Jwr2EwNV/mezz_config-1.20.1-forge-0.7.6.jar
-https://cdn.modrinth.com/data/nmDcB62a/versions/LIS9Aj7N/modernfix-forge-5.28.14%2Bmc1.20.1.jar
+https://cdn.modrinth.com/data/nmDcB62a/versions/cq7nn3oH/modernfix-forge-5.29.0%2Bmc1.20.1.jar
 https://cdn.modrinth.com/data/1oUDhxuy/versions/ihlvUitE/MoogsStructureLib-forge-1.20-4.1.2.jar
 https://cdn.modrinth.com/data/OQAgZMH1/versions/SDoFSlpx/MoogsVoyagerStructures-universal-1.20-5.2.0.jar
 https://cdn.modrinth.com/data/twkfQtEc/versions/1564o9VP/moonlight-1.20-2.16.40-forge.jar
@@ -173,3 +176,4 @@ https://cdn.modrinth.com/data/DSVgwcji/versions/eJihmpNQ/AI-Improvements-1.20-0.
 https://cdn.modrinth.com/data/l6YH9Als/versions/4FXHDE9F/spark-1.10.53-forge.jar
 https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/compteurmorts-1.0.0.jar
 https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/detecteur-1.0.0.jar
+https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/pontdiscord-1.0.0.jar

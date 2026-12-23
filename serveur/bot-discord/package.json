@@ -1,0 +1,19 @@
+{
+  "name": "bot-pont-minecraft",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Relie le chat de plusieurs serveurs Minecraft a Discord",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "ws": "^8.23.4"
+  }
+}

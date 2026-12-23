@@ -2,11 +2,11 @@ package fr.rp.epeeflottante;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
-/** Le tableau des runes : trois ameliorations par magie, payees en runes d'eveil et non en points. */
+/** Les noeuds a runes de l'arbre : trois ameliorations par magie, payees en runes d'eveil et non en points. */
 public enum Amelioration {
     ECLAIR_RECHARGE("eclair_recharge", Competence.ECLAIR, 3, 1, "Orage vif", "L'éclair se recharge plus vite."),
     ECLAIR_PUISSANCE("eclair_puissance", Competence.ECLAIR, 3, 1, "Haute tension", "L'éclair fait plus de dégâts."),
-    ECLAIR_NOMBRE("eclair_nombre", Competence.ECLAIR, 2, 2, "Foudre en chaîne", "L'éclair frappe aussi les ennemis proches de la cible."),
+    ECLAIR_NOMBRE("eclair_nombre", Competence.ECLAIR, 2, 2, "Foudre en chaîne", "Un coup de foudre de plus par éclair."),
     CROCS_RECHARGE("crocs_recharge", Competence.CROCS, 3, 1, "Faim", "Les crocs se rechargent plus vite."),
     CROCS_PUISSANCE("crocs_puissance", Competence.CROCS, 3, 1, "Morsure", "Chaque croc fait plus de dégâts."),
     CROCS_NOMBRE("crocs_nombre", Competence.CROCS, 2, 2, "Mâchoires", "La zone de crocs est plus grande."),
@@ -16,12 +16,16 @@ public enum Amelioration {
 
     public final String cle, nom, description;
     public final Competence magie;
+    /** Place dans l'arbre : un eventail au bout de la branche Magie. */
+    public final float x, y;
     public final int rangMax;
     private final int coutDefaut;
     private ForgeConfigSpec.IntValue cout;
 
     Amelioration(String cle, Competence magie, int rangMax, int cout, String nom, String description) {
         this.cle = cle;
+        this.x = Competence.placeX(3, 172, (ordinal() - 4) * 43);
+        this.y = Competence.placeY(3, 172, (ordinal() - 4) * 43);
         this.magie = magie;
         this.rangMax = rangMax;
         this.coutDefaut = cout;

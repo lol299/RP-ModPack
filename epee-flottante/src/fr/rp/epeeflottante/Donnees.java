@@ -6,12 +6,21 @@ import net.minecraft.world.entity.player.Player;
 /** Progression et choix d'un joueur. Garde a la mort (PERSISTED_NBT_TAG). */
 public final class Donnees {
     public static final int AUTO = 0, ASSISTANCE = 1, DEFENSE = 2, REPOS = 3;
-    public static final int NB_FILTRES = 7, F_ANIMAUX = 6;
-    /** Tout sauf les animaux. */
-    private static final int FILTRES_DEFAUT = (1 << F_ANIMAUX) - 1;
+    public static final int NB_FILTRES = 9, F_PASSIFS = 6, F_NEUTRES = 7, F_JOUEURS = 8;
+    /** Tous les monstres hostiles, rien d'autre. */
+    private static final int FILTRES_DEFAUT = (1 << F_PASSIFS) - 1;
 
-    public int niveau, xp, kills, runes, attaque, magie, forme, mode, filtres = FILTRES_DEFAUT;
+    public int niveau, xp, kills, runes, attaque, magie, forme, element, eveil, mode, filtres = FILTRES_DEFAUT;
     public String skin = "";
+    /** Un bit par relique : acquise, puis coupee par le joueur. */
+    public int reliques, reliquesCoupees;
+    public final Ame ame = new Ame();
+
+    public boolean a(Relique r) { return (reliques & 1 << r.ordinal()) != 0; }
+
+    public boolean active(Relique r) { return a(r) && (reliquesCoupees & 1 << r.ordinal()) == 0; }
+
+    public boolean reliquesOuvertes() { return niveau >= Reglages.NIVEAU_RELIQUES.get() && a(Competence.EVEIL); }
     public final int[] rangs = new int[Competence.values().length];
 
     public final int[] ameliorations = new int[Amelioration.values().length];
@@ -24,11 +33,12 @@ public final class Donnees {
         // Les points sont repartis pour que le niveau maximum permette de tout avoir
         int p = Math.min(niveau, Reglages.NIVEAU_MAX.get()) * Competence.total() / Reglages.NIVEAU_MAX.get();
         for (Competence c : Competence.values()) p -= rang(c) * c.cout();
-        return p;
+        // Un joueur qui a deja depense plus (ancien bareme) garde tout et attend de rattraper son retard
+        return Math.max(0, p);
     }
 
     public boolean achetable(Competence c) {
-        return rang(c) < c.rangMax && niveau >= c.niveauRequis() && pointsLibres() >= c.cout();
+        return rang(c) < c.rangMax && niveau >= c.niveauRequis() && (c.parent() == null || a(c.parent())) && pointsLibres() >= c.cout();
     }
 
     public int rang(Amelioration a) { return ameliorations[a.ordinal()]; }
@@ -55,22 +65,34 @@ public final class Donnees {
     /** Rayon de la zone de crocs, en blocs. */
     public double rayonCrocs() { return 6.5 + 1.5 * rangMagie(2, 2); }
 
-    /** Cibles de l'eclair, rang + 1 des crocs ou nombre de vex. */
+    /** Coups de foudre par eclair. */
+    public int coupsEclair() { return Reglages.FRAPPES_ECLAIR.get() + rangMagie(1, 2); }
+
+    /** Rang + 1 des crocs ou nombre de vex. */
     public int nombre(int magie) { return (magie == 3 ? 2 : 1) + rangMagie(magie, 2); }
 
-    public int xpRequise() { return (niveau + 1) * Reglages.XP_PAR_NIVEAU.get(); }
+    /** 1 = feu, 2 = glace, 3 = poison. */
+    public Competence competenceElement(int e) { return Competence.values()[Competence.FEU.ordinal() + e - 1]; }
 
-    public boolean auMax() { return niveau >= Reglages.NIVEAU_MAX.get(); }
+    public int rangElement(int e) { return rang(Competence.values()[Competence.FEU_PLUS.ordinal() + e - 1]); }
+
+    /** Ticks pendant lesquels l'element agit. */
+    public int dureeElement(int e) { return (int) (Reglages.DUREE_ELEMENT.get() * 20) + (e == 1 ? 40 * rangElement(1) : 0); }
+
+    public boolean eveilPret() { return a(Competence.EVEIL) && eveil >= Reglages.EVEIL_REQUIS.get(); }
+
+    public int dureeEveil() { return (Reglages.EVEIL_DUREE.get() + Reglages.EVEIL_PAR_RANG.get() * rang(Competence.EVEIL_PLUS)) * 20; }
+
+    public int xpRequise() { return (niveau + 1) * Reglages.XP_PAR_NIVEAU.get(); }
 
     /** @return le nombre de niveaux gagnes */
     int gagner(int montant) {
         int avant = niveau;
-        if (!auMax()) xp += montant;
-        while (!auMax() && xp >= xpRequise()) {
+        xp += montant;
+        while (xp >= xpRequise()) {
             xp -= xpRequise();
             niveau++;
         }
-        if (auMax()) xp = 0;
         return niveau - avant;
     }
 
@@ -78,21 +100,49 @@ public final class Donnees {
         java.util.Arrays.fill(rangs, 0);
         java.util.Arrays.fill(ameliorations, 0);
         attaque = 0;
+        element = 0;
         magie = 0;
     }
 
     public boolean filtre(int i) { return (filtres & 1 << i) != 0; }
 
-    public double degats() { return Reglages.DEGATS_BASE.get() + rang(Competence.DEGATS) * Reglages.DEGATS_PAR_RANG.get(); }
+    /** Chaque niveau au-dela de celui qui debloque tout renforce l'epee. */
+    public double bonusNiveau() { return 1 + Math.max(0, niveau - Reglages.NIVEAU_MAX.get()) * Reglages.BONUS_NIVEAU.get(); }
+
+    public double degats() { return (Reglages.DEGATS_BASE.get() + rang(Competence.DEGATS) * Reglages.DEGATS_PAR_RANG.get()) * bonusNiveau(); }
+
+    public double chanceCritique() { return rang(Competence.CRIT_CHANCE) * Reglages.CRIT_PAR_RANG.get(); }
+
+    public double degatsCritiques() { return Reglages.CRIT_BASE.get() + rang(Competence.CRIT_DEGATS) * Reglages.CRIT_DEGATS_PAR_RANG.get(); }
+
+    public double butin() { return rang(Competence.BUTIN) * Reglages.BUTIN_PAR_RANG.get(); }
+
+    /** Orientation des deux lames au repos : x, y, z en centimetres puis rotations en degres. */
+    public static final int[] POSE_MIN = {-60, -40, -25, -180, -180, -180}, POSE_MAX = {60, 60, 60, 180, 180, 180};
+    public final int[] pose = new int[12];
+    /** La lame 2 suit la lame 1, en miroir. */
+    public boolean miroir = true;
+
+    void regler(int i, int valeur) { pose[i] = Math.max(POSE_MIN[i % 6], Math.min(POSE_MAX[i % 6], valeur)); }
+
+    /** Reglage effectif des deux lames, miroir compris. */
+    public java.util.List<Integer> poses() {
+        java.util.List<Integer> l = new java.util.ArrayList<>();
+        for (int i = 0; i < 12; i++) {
+            int k = i % 6;
+            l.add(i >= 6 && miroir ? (k == 0 || k >= 4 ? -pose[k] : pose[k]) : pose[i]);
+        }
+        return java.util.List.copyOf(l);
+    }
 
     public int delai() {
         int base = Reglages.DELAI_BASE.get(), min = Math.min(base, Reglages.DELAI_MIN.get());
         return base - (base - min) * rang(Competence.CADENCE) / Competence.CADENCE.rangMax;
     }
 
-    /** Sorts du mode en main, dans l'ordre de Maj + molette : magie * 2 + forme (crocs : 0 = zone, 1 = ligne). */
+    /** Sorts du mode en main, dans l'ordre de Maj + molette : magie * 2 + forme (crocs : 0 = zone, 1 = eventail). */
     public static final int[] SORTS = {2, 4, 5, 6};
-    public static final String[] NOMS_SORTS = {"Éclair", "Crocs : zone", "Crocs : ligne droite", "Vex alliés"};
+    public static final String[] NOMS_SORTS = {"Éclair", "Crocs : zone", "Crocs : éventail", "Vex alliés"};
 
     /** Position du sort choisi dans SORTS, -1 si aucun. */
     public int sort() {
@@ -107,7 +157,7 @@ public final class Donnees {
         if (magie == 2) forme = SORTS[i] % 2;
     }
 
-    public double degatsMain() { return Reglages.DEGATS_MAIN.get() + rang(Competence.DEGATS) * Reglages.DEGATS_PAR_RANG.get(); }
+    public double degatsMain() { return (Reglages.DEGATS_MAIN.get() + rang(Competence.DEGATS) * Reglages.DEGATS_PAR_RANG.get()) * bonusNiveau(); }
 
     public double vitesseMain() {
         double base = Reglages.VITESSE_MAIN.get();
@@ -131,8 +181,14 @@ public final class Donnees {
 
     public double vitesse() { return rang(Competence.VITESSE) * Reglages.VITESSE_PAR_RANG.get(); }
 
-    public CompoundTag ecrire() {
+    public CompoundTag ecrire() { return ecrire(true); }
+
+    /** Sans le journal, trop long a renvoyer a chaque monstre tue. */
+    CompoundTag ecrire(boolean complet) {
         CompoundTag t = new CompoundTag();
+        t.putInt("reliques", reliques);
+        t.putInt("reliquesCoupees", reliquesCoupees);
+        t.put("ame", ame.ecrire(complet));
         t.putInt("niveau", niveau);
         t.putInt("xp", xp);
         t.putInt("kills", kills);
@@ -140,12 +196,16 @@ public final class Donnees {
         t.putInt("magie", magie);
         t.putInt("mode", mode);
         t.putInt("forme", forme);
+        t.putInt("element", element);
+        t.putInt("eveil", eveil);
         t.putInt("filtres", filtres);
         t.putString("skin", skin);
         CompoundTag r = new CompoundTag();
         for (Competence c : Competence.values()) r.putInt(c.cle, rang(c));
         t.put("rangs", r);
         t.putInt("runes", runes);
+        t.putIntArray("pose", pose.clone());
+        t.putBoolean("deuxLibres", !miroir);
         CompoundTag am = new CompoundTag();
         for (Amelioration a : Amelioration.values()) am.putInt(a.cle, rang(a));
         t.put("ameliorations", am);
@@ -161,11 +221,19 @@ public final class Donnees {
         d.magie = t.getInt("magie");
         d.mode = t.getInt("mode");
         d.forme = t.getInt("forme");
+        d.element = t.getInt("element");
+        d.eveil = t.getInt("eveil");
         if (t.contains("filtres")) d.filtres = t.getInt("filtres");
         d.skin = t.getString("skin");
         CompoundTag r = t.getCompound("rangs");
         for (Competence c : Competence.values()) d.rangs[c.ordinal()] = Math.max(0, Math.min(c.rangMax, r.getInt(c.cle)));
         d.runes = t.getInt("runes");
+        d.reliques = t.getInt("reliques");
+        d.reliquesCoupees = t.getInt("reliquesCoupees");
+        d.ame.lire(t.getCompound("ame"));
+        int[] p = t.getIntArray("pose");
+        for (int i = 0; i < 12 && i < p.length; i++) d.regler(i, p[i]);
+        d.miroir = !t.getBoolean("deuxLibres");
         CompoundTag am = t.getCompound("ameliorations");
         for (Amelioration a : Amelioration.values()) d.ameliorations[a.ordinal()] = Math.max(0, Math.min(a.rangMax, am.getInt(a.cle)));
         return d;

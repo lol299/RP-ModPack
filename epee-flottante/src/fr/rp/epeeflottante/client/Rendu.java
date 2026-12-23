@@ -3,6 +3,9 @@ package fr.rp.epeeflottante.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import fr.rp.epeeflottante.Combat;
+import fr.rp.epeeflottante.Competence;
+import fr.rp.epeeflottante.Donnees;
 import fr.rp.epeeflottante.EpeeFlottante;
 import fr.rp.epeeflottante.Reseau;
 import java.util.ArrayList;
@@ -80,18 +83,67 @@ final class Rendu {
         return new Quaternionf().setFromNormalized(new Matrix3f(x.toVector3f(), d.toVector3f(), n.toVector3f()));
     }
 
-    private static Place repos(AbstractClientPlayer j, Client.Lame l, int i, float pt) {
-        float lacet = Mth.rotLerp(pt, j.yBodyRotO, j.yBodyRot) * Mth.DEG_TO_RAD, t = Client.ticks + pt;
+    /** Taille des lames de l'Eveil : elles jaillissent puis s'effacent. */
+    private static float eclosion(Client.Lame l, float pt) {
+        float t = Client.ticks + pt;
+        return doux((t - l.debutEveil) / 12) * doux((l.finEveil - t) / 10);
+    }
+
+    /**
+     * Une des 9 lames en couronne autour du joueur, pointe vers le haut et l'exterieur.
+     * Les lames 0 et 1 sont celles du dos : elles rejoignent la couronne puis reviennent a leur place.
+     */
+    private static Place couronne(AbstractClientPlayer j, Client.Lame l, int i, float pt) {
+        float t = Client.ticks + pt, e = eclosion(l, pt);
+        double a = Math.PI * 2 * i / Combat.LAMES_EVEIL + t * 0.09;
+        boolean vraie = vraie(l, i);
+        if (!vraie) a += (1 - e) * 4;
+        Vec3 rayon = new Vec3(Math.cos(a), 0, Math.sin(a));
+        Vec3 p = j.getPosition(pt).add(rayon.scale(vraie ? 1.7 : 0.3 + 1.4 * e)).add(0, 1.15 + 0.08 * Mth.sin(t * 0.15f + i * 1.4f), 0);
+        Place ronde = new Place(p, orienter(rayon.scale(0.45).add(0, 1, 0), rayon));
+        if (!vraie || e >= 1) return ronde;
+        Place dos = repos(j, l, i, pt);
+        return new Place(dos.pos.lerp(ronde.pos, e), new Quaternionf(dos.sens).slerp(ronde.sens, e));
+    }
+
+    private static boolean vraie(Client.Lame l, int i) { return i == 0 && !l.enMain || i == 1 && l.seconde; }
+
+    /** Place au repos dans le repere du joueur : x a droite, y en haut, z derriere lui. Le reglage est borne pour rester entre sol et tete. */
+    private static Place local(java.util.List<Integer> r, int i, boolean seconde, double hauteur, double cote2) {
+        int k = i * 6;
+        double cote = seconde ? (i == 0 ? 0.3 : -0.3) : 0, penche = i == 0 ? -0.45 : 0.45;
+        Vec3 p = new Vec3(cote + r.get(k) / 100.0, Mth.clamp(hauteur + r.get(k + 1) / 100.0, 0.72, 1.8) + cote2, 0.55 + 0.06 * i + r.get(k + 2) / 100.0);
+        Quaternionf q = new Quaternionf().rotateZ(r.get(k + 5) * Mth.DEG_TO_RAD).rotateY(r.get(k + 4) * Mth.DEG_TO_RAD).rotateX(r.get(k + 3) * Mth.DEG_TO_RAD);
+        return new Place(p, q.mul(orienter(new Vec3(penche, -1, 0), new Vec3(0, 0, 1))));
+    }
+
+    /** Passe du repere du joueur, tourne de lacet radians, a celui du monde (sans sa position). */
+    private static Place tourner(Place l, float lacet) {
         Vec3 avant = new Vec3(-Mth.sin(lacet), 0, Mth.cos(lacet)), droite = new Vec3(-avant.z, 0, avant.x);
-        double cote = l.seconde ? (i == 0 ? 0.3 : -0.3) : 0, penche = i == 0 ? -0.45 : 0.45;
-        double hauteur = (j.isCrouching() ? 0.95 : 1.15) * j.getBbHeight() / (j.isCrouching() ? 1.5 : 1.8);
+        Quaternionf q = new Quaternionf().setFromNormalized(new Matrix3f(droite.toVector3f(), HAUT.toVector3f(), avant.scale(-1).toVector3f()));
+        return new Place(droite.scale(l.pos.x).add(0, l.pos.y, 0).add(avant.scale(-l.pos.z)), q.mul(l.sens));
+    }
+
+    private static Place repos(AbstractClientPlayer j, Client.Lame l, int i, float pt) {
+        if (i >= 2) return couronne(j, l, i - 2, pt);
+        float lacet = Mth.rotLerp(pt, j.yBodyRotO, j.yBodyRot) * Mth.DEG_TO_RAD, t = Client.ticks + pt;
         // A plat (nage, elytres) : la lame plane au-dessus du joueur
         if (j.isFallFlying() || j.isVisuallySwimming()) {
-            Vec3 p = j.getPosition(pt).add(0, 0.9 + 0.05 * Mth.sin(t * 0.1f + i * 2), 0).add(droite.scale(cote));
+            Vec3 avant = new Vec3(-Mth.sin(lacet), 0, Mth.cos(lacet)), droite = new Vec3(-avant.z, 0, avant.x);
+            Vec3 p = j.getPosition(pt).add(0, 0.9 + 0.05 * Mth.sin(t * 0.1f + i * 2), 0).add(droite.scale(l.seconde ? (i == 0 ? 0.3 : -0.3) : 0));
             return new Place(p, orienter(avant, HAUT));
         }
-        Vec3 p = j.getPosition(pt).add(0, hauteur + 0.05 * Mth.sin(t * 0.1f + i * 2), 0).add(avant.scale(-0.55 - 0.06 * i)).add(droite.scale(cote));
-        return new Place(p, orienter(droite.scale(penche).add(0, -1, 0), avant.scale(-1)));
+        double hauteur = (j.isCrouching() ? 0.95 : 1.15) * j.getBbHeight() / (j.isCrouching() ? 1.5 : 1.8);
+        Place p = tourner(local(l.poses, i, l.seconde, hauteur, 0.05 * Mth.sin(t * 0.1f + i * 2)), lacet);
+        return new Place(j.getPosition(pt).add(p.pos), p.sens);
+    }
+
+    /** Lames au repos pour l'apercu du menu ; la pile est deja placee aux pieds du joueur. */
+    static void apercu(PoseStack pile, MultiBufferSource tampon, Donnees d, float lacet) {
+        boolean deux = d.a(Competence.SECONDE);
+        ItemStack skin = Client.apparence(d.skin);
+        for (int i = 0; i < (deux ? 2 : 1); i++)
+            dessiner(Minecraft.getInstance(), pile, tampon, Vec3.ZERO, tourner(local(d.poses(), i, deux, 1.15, 0), lacet * Mth.DEG_TO_RAD), skin, 0.95f, LightTexture.FULL_BRIGHT);
     }
 
     static Vol vol(Entity joueur, Client.Lame l, int i, Entity cible, byte type, int duree) {
@@ -171,7 +223,7 @@ final class Rendu {
         for (AbstractClientPlayer j : mc.level.players()) {
             Client.Lame l = Client.LAMES.get(j.getUUID());
             if (!visible(j, l)) continue;
-            for (int i = l.enMain ? 1 : 0; i < (l.seconde ? 2 : 1); i++) {
+            for (int i = l.premiere(); i < l.derniere(); i++) {
                 Vol v = l.vols[i];
                 if (v == null) continue;
                 if (Client.ticks - v.debut >= v.fin()) {
@@ -181,7 +233,7 @@ final class Rendu {
                 Place p = placer(j, l, i, 0), tir = projectile(p, v, 0);
                 Vec3 ou = tir == null ? p.pos : tir.pos;
                 if (v.type == 1 && tir == null) continue;
-                int c = Mth.hsvToRgb((Client.ticks * 13 % 100) / 100f, 0.55f, 1);
+                int c = l.element == 0 ? Mth.hsvToRgb((Client.ticks * 13 % 100) / 100f, 0.55f, 1) : EcranEpee.COULEURS_ELEMENTS[l.element];
                 Vector3f couleur = new Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f);
                 for (int k = 0; k < 2; k++)
                     mc.level.addParticle(new DustParticleOptions(couleur, 0.8f), ou.x + mc.level.random.nextGaussian() * 0.12,
@@ -205,10 +257,10 @@ final class Rendu {
             float pt = ev.getPartialTick();
             // En vue a la premiere personne, la lame au repos serait dans la camera quand on nage
             boolean moi = j == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson();
-            for (int i = l.enMain ? 1 : 0; i < (l.seconde ? 2 : 1); i++) {
-                if (moi && l.vols[i] == null) continue;
+            for (int i = l.premiere(); i < l.derniere(); i++) {
+                if (moi && l.vols[i] == null && i < 2) continue;
                 Place p = placer(j, l, i, pt);
-                dessiner(mc, pile, tampon, camera, p, l.skin, 0.95f);
+                dessiner(mc, pile, tampon, camera, p, l.skin, i < 2 || vraie(l, i - 2) ? 0.95f : 0.95f * Math.max(0.01f, eclosion(l, pt)));
                 Place tir = l.vols[i] == null ? null : projectile(p, l.vols[i], pt);
                 if (tir != null) dessiner(mc, pile, tampon, camera, tir, l.skin, 0.65f);
                 dessine = true;
@@ -222,7 +274,11 @@ final class Rendu {
     }
 
     private static void dessiner(Minecraft mc, PoseStack pile, MultiBufferSource tampon, Vec3 camera, Place p, ItemStack skin, float taille) {
-        int lumiere = skin.is(EpeeFlottante.EPEE.get()) ? LightTexture.FULL_BRIGHT : LevelRenderer.getLightColor(mc.level, BlockPos.containing(p.pos));
+        dessiner(mc, pile, tampon, camera, p, skin, taille,
+                skin.is(EpeeFlottante.EPEE.get()) ? LightTexture.FULL_BRIGHT : LevelRenderer.getLightColor(mc.level, BlockPos.containing(p.pos)));
+    }
+
+    private static void dessiner(Minecraft mc, PoseStack pile, MultiBufferSource tampon, Vec3 camera, Place p, ItemStack skin, float taille, int lumiere) {
         pile.pushPose();
         pile.translate(p.pos.x - camera.x, p.pos.y - camera.y, p.pos.z - camera.z);
         pile.mulPose(p.sens);

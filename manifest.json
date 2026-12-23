@@ -1,15 +1,9 @@
 {
-    "version":  "15",
+    "version":  "16",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-22 03:30",
+    "date":  "2026-12-23 01:36",
     "mods":  [
-                 {
-                     "file":  "epeeflottante-1.5.0.jar",
-                     "sha1":  "23c5514a50468a32cf12114c2311fa16a5492283",
-                     "size":  105263,
-                     "url":  "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-1.5.0.jar"
-                 },
                  {
                      "file":  "alexsmobs-1.22.9.jar",
                      "sha1":  "dbf93d2f1da19e16739e91e8ea0fc6f4bc2f228f",
@@ -125,6 +119,12 @@
                      "url":  "https://cdn.modrinth.com/data/pvcsfne4/versions/2xW9d8wE/chefs-delight-1.0.5-forge-1.20.1.jar"
                  },
                  {
+                     "file":  "chimage-1.20.1-forge-1.3.1.jar",
+                     "sha1":  "421b1b86a8474aade98c90c6839eea9f04e32364",
+                     "size":  1501735,
+                     "url":  "https://cdn.modrinth.com/data/SgvyZjmJ/versions/B8hb1KuR/chimage-1.20.1-forge-1.3.1.jar"
+                 },
+                 {
                      "file":  "Chunky-1.3.146.jar",
                      "sha1":  "0b782d12b4ac3b03a94c28f32e9b2d5587d1dd50",
                      "size":  341451,
@@ -141,6 +141,12 @@
                      "sha1":  "fb0b1fa96ce28e4be77b38ad95d83c3da7ec8316",
                      "size":  3185275,
                      "url":  "https://cdn.modrinth.com/data/jJfV67b1/versions/lTAAe4sZ/citadel-2.6.3-1.20.1.jar"
+                 },
+                 {
+                     "file":  "cloth-config-11.1.165-forge.jar",
+                     "sha1":  "9649282f21d2c8c5a9b7be819b42a68f16fb4194",
+                     "size":  1182234,
+                     "url":  "https://cdn.modrinth.com/data/9s6osm5g/versions/XDxq18VI/cloth-config-11.1.165-forge.jar"
                  },
                  {
                      "file":  "Clumps-forge-1.20.1-12.0.0.4.jar",
@@ -287,22 +293,22 @@
                      "url":  "https://cdn.modrinth.com/data/LQ3K71Q1/versions/EjdIWWqG/dynamic-fps-3.11.4%2Bminecraft-1.20.0-forge.jar"
                  },
                  {
-                     "file":  "easy_npc_bundle-forge-1.20.1-7.23.0.jar",
-                     "sha1":  "d6f0d927691bec920955759fcb19e51f931da093",
+                     "file":  "easy_npc_bundle-forge-1.20.1-7.24.0.jar",
+                     "sha1":  "03634b25bf24424356c74104925f4c36520fd720",
                      "size":  24115,
-                     "url":  "https://edge.forgecdn.net/files/10426/468/easy_npc_bundle-forge-1.20.1-7.23.0.jar"
+                     "url":  "https://edge.forgecdn.net/files/10506/642/easy_npc_bundle-forge-1.20.1-7.24.0.jar"
                  },
                  {
-                     "file":  "easy_npc_config_ui-forge-1.20.1-7.23.0.jar",
-                     "sha1":  "cc9e241d1c9b056a4a59bf0a822b37f919437978",
-                     "size":  992850,
-                     "url":  "https://edge.forgecdn.net/files/10426/456/easy_npc_config_ui-forge-1.20.1-7.23.0.jar"
+                     "file":  "easy_npc_config_ui-forge-1.20.1-7.24.0.jar",
+                     "sha1":  "8b7a0036a8e7713325dd1457d904eec1bb421419",
+                     "size":  895713,
+                     "url":  "https://edge.forgecdn.net/files/10506/614/easy_npc_config_ui-forge-1.20.1-7.24.0.jar"
                  },
                  {
-                     "file":  "easy_npc-forge-1.20.1-7.23.0.jar",
-                     "sha1":  "3bfc58d450ef5eb81964aa90d5b0f89bc9a27363",
-                     "size":  3044261,
-                     "url":  "https://edge.forgecdn.net/files/10426/437/easy_npc-forge-1.20.1-7.23.0.jar"
+                     "file":  "easy_npc-forge-1.20.1-7.24.0.jar",
+                     "sha1":  "5fb84450b60493ab313b72a92e10976e43bcd168",
+                     "size":  2767027,
+                     "url":  "https://edge.forgecdn.net/files/10506/590/easy_npc-forge-1.20.1-7.24.0.jar"
                  },
                  {
                      "file":  "embeddium-0.3.31+mc1.20.1.jar",
@@ -317,6 +323,12 @@
                      "url":  "https://cdn.modrinth.com/data/pZ2wrerK/versions/2f5mEUPY/emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar"
                  },
                  {
+                     "file":  "enigmaticaddons-1.2.7.jar",
+                     "sha1":  "033ac0a328a4bac1463da1b259900d4f81724b86",
+                     "size":  1125412,
+                     "url":  "https://cdn.modrinth.com/data/dxNvj4GU/versions/8UpnBHv1/enigmaticaddons-1.2.7.jar"
+                 },
+                 {
                      "file":  "EnigmaticLegacy-2.30.1.jar",
                      "sha1":  "8aa671114aee6d8ec1e3aac5c13dab84224bf2bb",
                      "size":  7276807,
@@ -327,6 +339,12 @@
                      "sha1":  "07642eb0a0ad168c1299bf33ca41a8f044d9f42e",
                      "size":  1532642,
                      "url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar"
+                 },
+                 {
+                     "file":  "epeeflottante-1.9.1.jar",
+                     "sha1":  "6ae714906b30d9161f6853ae4f21d401972e249d",
+                     "size":  147510,
+                     "url":  "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-1.9.1.jar"
                  },
                  {
                      "file":  "etched-3.0.4.jar",
@@ -647,10 +665,10 @@
                      "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/Jwr2EwNV/mezz_config-1.20.1-forge-0.7.6.jar"
                  },
                  {
-                     "file":  "modernfix-forge-5.28.14-mc1.20.1.jar",
-                     "sha1":  "569a4145486bb76048b1035cafadda3ef13a05a6",
-                     "size":  1060906,
-                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/LIS9Aj7N/modernfix-forge-5.28.14%2Bmc1.20.1.jar"
+                     "file":  "modernfix-forge-5.29.0-mc1.20.1.jar",
+                     "sha1":  "121ed29b11e2bdf08f3e588acd9bd5f6e4b965eb",
+                     "size":  1047309,
+                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/cq7nn3oH/modernfix-forge-5.29.0%2Bmc1.20.1.jar"
                  },
                  {
                      "file":  "MoogsStructureLib-forge-1.20-4.1.2.jar",
@@ -1319,7 +1337,7 @@
                       },
                       {
                           "path":  "config/fallingtree.json",
-                          "sha1":  "aa90e3716be51220d85e375cfa098e1a3dc46b8f",
+                          "sha1":  "4045529cbfcf3a74bc52b73275c6ca0cb48c3de7",
                           "init_only":  false
                       },
                       {

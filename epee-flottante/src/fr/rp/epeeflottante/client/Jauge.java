@@ -1,6 +1,8 @@
 package fr.rp.epeeflottante.client;
 
 import fr.rp.epeeflottante.Competence;
+import fr.rp.epeeflottante.EpeeFlottante;
+import fr.rp.epeeflottante.Reglages;
 import fr.rp.epeeflottante.ReglagesClient;
 import net.minecraft.client.AttackIndicatorStatus;
 import net.minecraft.client.Minecraft;
@@ -15,12 +17,14 @@ import net.minecraftforge.client.gui.overlay.ForgeGui;
 final class Jauge {
     static void dessiner(ForgeGui gui, GuiGraphics g, float pt, int largeur, int hauteur) {
         Minecraft mc = Minecraft.getInstance();
-        int magie = Client.donnees.magie;
-        if (magie < 1 || magie > 3 || !Client.equipe || !ReglagesClient.AFFICHER.get() || mc.options.hideGui || mc.player == null || mc.player.isSpectator()) return;
+        if (!Client.equipe || !Client.iconesVisibles() || !ReglagesClient.AFFICHER.get() || mc.options.hideGui || mc.player == null || mc.player.isSpectator()) return;
         int x = largeur / 2 + 96 + ReglagesClient.DECALAGE_X.get(), y = hauteur - 21 + ReglagesClient.DECALAGE_Y.get();
         // Laisse la place a l'indicateur d'attaque et a la main secondaire des gauchers
         if (mc.options.attackIndicator().get() == AttackIndicatorStatus.HOTBAR) x += 22;
         if (mc.player.getMainArm() == HumanoidArm.LEFT) x += 26;
+        if (Client.donnees.a(Competence.EVEIL)) x += eveil(mc, g, pt, x, y);
+        int magie = Client.donnees.magie;
+        if (magie < 1 || magie > 3) return;
         boolean prete = Client.recharge <= 0;
         g.fill(x, y, x + 20, y + 20, prete ? 0xFFE0B354 : 0xFF3B3446);
         g.fill(x + 1, y + 1, x + 19, y + 19, 0xE00E0C13);
@@ -43,6 +47,21 @@ final class Jauge {
         g.pose().translate(0, 0, 250);
         g.drawString(mc.font, s, x + 10 - mc.font.width(s) / 2, y + 6, 0xFFFFFFFF);
         g.pose().popPose();
+    }
+
+    /** Jauge d'Eveil : se remplit d'or, puis se vide pendant l'Eveil. @return la place prise */
+    private static int eveil(Minecraft mc, GuiGraphics g, float pt, int x, int y) {
+        Client.Lame l = Client.LAMES.get(mc.player.getUUID());
+        boolean actif = l != null && l.eveille(), pret = Client.donnees.eveilPret();
+        float part = actif ? (l.finEveil - Client.ticks - pt) / Math.max(1, l.finEveil - l.debutEveil)
+                : Client.donnees.eveil / (float) Reglages.EVEIL_REQUIS.get();
+        int limite = y + 19 - Math.round(18 * Mth.clamp(part, 0, 1));
+        boolean flash = pret && Client.ticks / 6 % 2 == 0;
+        g.fill(x, y, x + 20, y + 20, actif || flash ? 0xFFFFF2B8 : pret ? 0xFFE0B354 : 0xFF3B3446);
+        g.fill(x + 1, y + 1, x + 19, y + 19, 0xE00E0C13);
+        g.fill(x + 1, limite, x + 19, y + 19, actif ? 0xFFFFD75E : 0xFFA9791F);
+        g.renderItem(l == null || l.skin.isEmpty() ? new ItemStack(EpeeFlottante.EPEE.get()) : l.skin, x + 2, y + 2);
+        return 23;
     }
 
     private Jauge() {}
