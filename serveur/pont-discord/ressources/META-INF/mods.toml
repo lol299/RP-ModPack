@@ -4,7 +4,7 @@ license = "All rights reserved"
 
 [[mods]]
 modId = "pontdiscord"
-version = "1.2.0"
+version = "1.3.0"
 displayName = "Pont Discord"
 displayTest = "IGNORE_ALL_VERSION"
 description = "Relie le chat du serveur a Discord par un bot separe (chez les joueurs, il sert seulement a afficher les photos de profil). Compatible ChatImage."

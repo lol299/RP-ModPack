@@ -85,7 +85,7 @@ test('photos : skin sur Discord (ou pp au choix), pp Discord en jeu, skin en sec
   await f.relais.depuisDiscord(m('https://cdn.discordapp.com/a.png'));
   assert.equal(f.recus[0].photo, 'photo:https://cdn.discordapp.com/a.png');
   await f.relais.depuisDiscord(m('https://cdn.discordapp.com/panne.png'));
-  assert.match(f.recus[1].photo, /avatar\/b{64}\/16/);
+  assert.match(f.recus[1].photo, /avatar\/b{64}\/32/);
 });
 
 test('Minecraft -> Discord : pp du compte lie, tete du skin sinon, aucune mention', async () => {

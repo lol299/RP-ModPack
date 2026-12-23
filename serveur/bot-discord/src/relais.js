@@ -69,9 +69,9 @@ export class Relais {
 
   /** Photo montree en jeu : celle de Discord, sinon la tete du skin du compte lie. */
   async photoEnJeu(message) {
-    const pp = (message.member ?? message.author).displayAvatarURL?.({ extension: 'png', forceStatic: true, size: 16 });
+    const pp = (message.member ?? message.author).displayAvatarURL?.({ extension: 'png', forceStatic: true, size: 64 });
     const uuid = this.liens.uuidDe(message.author.id);
-    for (const url of [pp, uuid && Relais.tete(this.skins.get(uuid), 16)]) {
+    for (const url of [pp, uuid && Relais.tete(this.skins.get(uuid), 32)]) {
       if (!url) continue;
       const photo = this.photos.get(url) ?? await this.telecharger(url);
       if (!photo) continue;
