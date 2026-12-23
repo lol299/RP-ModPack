@@ -13,6 +13,9 @@ const TAILLE_MAX_DISCORD = 10 * 1024 * 1024;
 /** Pseudo accepte par les webhooks (Discord interdit "discord" et "clyde"). */
 export const nomWebhook = (n) => (n.replace(/discord/gi, (x) => x[0] + '\u200b' + x.slice(1)).replace(/clyde/gi, (x) => x[0] + '\u200b' + x.slice(1)).trim() || 'Joueur').slice(0, 80);
 
+/** Coupe @everyone, @here et les mentions <@123> par un caractere invisible : elles restent du simple texte. */
+export const sansMention = (t) => t.replace(/@(?=everyone|here)/gi, '@\u200b').replace(/<(?=@[!&]?\d+>)/g, '<\u200b');
+
 /** Texte Discord -> texte simple pour Minecraft. */
 export const textePourMinecraft = (t) => t.replace(/<a?:(\w+):\d+>/g, ':$1:').replace(/<\/([^:>]+):\d+>/g, '/$1')
   .replace(/§/g, '').replace(/\s*\n\s*/g, ' ').trim().slice(0, 500);
@@ -84,7 +87,7 @@ export class Relais {
 
   async poster(serveur, d) {
     if (d.skin) this.skins.set(d.uuid, d.skin);
-    let texte = d.texte;
+    let texte = sansMention(d.texte);
     const files = [];
     let place = TAILLE_MAX_DISCORD;
     for (const i of d.images) {

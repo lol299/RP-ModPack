@@ -5,10 +5,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { once } from 'node:events';
 import WebSocket from 'ws';
+import { WebhookClient } from 'discord.js';
 import { chargerConfig, verifierConfig } from '../src/config.js';
 import { Liens } from '../src/liens.js';
 import { Pont } from '../src/pont.js';
-import { COMMANDES, Relais, nomWebhook, textePourMinecraft } from '../src/relais.js';
+import { COMMANDES, Relais, nomWebhook, sansMention, textePourMinecraft } from '../src/relais.js';
 import { autorise, enPng, extension, gifsDepuis, imagesDuMessage, trouverImage } from '../src/images.js';
 
 const UUID = '11111111-2222-3333-4444-555555555555';
@@ -94,6 +95,7 @@ test('Minecraft -> Discord : pp du compte lie, tete du skin sinon, aucune mentio
   assert.equal(f.envoyes[0].username, 'Bob');
   assert.match(f.envoyes[0].avatarURL, /mc-heads\.net\/avatar\/a{64}/);
   assert.deepEqual(f.envoyes[0].allowedMentions, { parse: [] });
+  assert.equal(f.envoyes[0].content, '@\u200beveryone');
   f.liens.utiliserCode(f.liens.creerCode(UUID, 'Bob', 'rp'), '42');
   await f.relais.depuisMinecraft(serveur, { type: 'chat', uuid: UUID, nom: 'Bob', texte: 'x', images: [{ donnees: PNG.toString('base64'), spoiler: true }, {}] });
   assert.equal(f.envoyes[1].username, 'Zoé du salon');
@@ -155,6 +157,24 @@ test('images : adresses et sites autorises', async () => {
   assert.equal(extension(Buffer.from([0xff, 0xd8, 0xff, 0xe0])), 'jpg');
   assert.equal(extension(Buffer.from('MZ executable')), null);
   assert.equal(imagesDuMessage(message({ embeds: [{ data: { type: 'article' } }] })).images.length, 0);
+});
+
+test('mentions : rien ne notifie, meme dans ce qui part vraiment vers Discord', async () => {
+  assert.doesNotMatch(sansMention('@here @EVERYONE <@123> <@!123> <@&123>'), /@(here|everyone)|<@/i);
+  assert.equal(sansMention('moi@exemple.fr @Bob'), 'moi@exemple.fr @Bob');
+  const corps = [];
+  const w = new WebhookClient({ id: '123456789012345678', token: 'faux' }, { rest: { makeRequest: async (u, o) => {
+    corps.push(typeof o.body === 'string' ? o.body : o.body.get('payload_json'));
+    return new Response('{"id":"1","channel_id":"2"}', { headers: { 'content-type': 'application/json' } });
+  } } });
+  const f = faux();
+  f.hook.send = (m) => w.send(m);
+  for (const images of [[], [{ donnees: PNG.toString('base64') }]]) await f.relais.depuisMinecraft(serveur, { type: 'chat', uuid: UUID, nom: 'Bob', texte: 'yo @here', images });
+  assert.equal(corps.length, 2);
+  for (const c of corps) {
+    assert.deepEqual(JSON.parse(c).allowed_mentions.parse, []);
+    assert.equal(JSON.parse(c).content, 'yo @\u200bhere');
+  }
 });
 
 test('commandes et textes', async () => {
