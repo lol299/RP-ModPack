@@ -77,8 +77,18 @@ async function telecharger(url, max, fetcher) {
 export const estPng = (b) => b.length > 8 && b.readUInt32BE(0) === 0x89504e47;
 export const estGif = (b) => /^GIF8[79]a/.test(b.subarray(0, 6).toString('latin1'));
 
-/** Telecharge la premiere source utilisable (PNG ou GIF). null si rien ne convient. */
-export async function recupererImage(image, max = TAILLE_MAX, fetcher = fetch) {
+/** Extension d'apres le contenu, null si ce n'est pas une image connue. */
+export function extension(b) {
+  if (estGif(b)) return 'gif';
+  if (estPng(b)) return 'png';
+  if (b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
+  if (b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP') return 'webp';
+  if (b.subarray(0, 2).toString('latin1') === 'BM') return 'bmp';
+  return null;
+}
+
+/** Adresse de la premiere source qui rend vraiment un PNG ou un GIF (les joueurs la telechargent). null sinon. */
+export async function trouverImage(image, max = TAILLE_MAX, fetcher = fetch) {
   const sources = [...image.sources];
   while (sources.length) {
     const s = sources.shift();
@@ -90,7 +100,7 @@ export async function recupererImage(image, max = TAILLE_MAX, fetcher = fetch) {
         continue;
       }
       const b = await telecharger(s, max, fetcher);
-      if (b && (estPng(b) || estGif(b))) return b;
+      if (b && (estPng(b) || estGif(b))) return s;
     } catch (e) {
       console.warn('Image non recuperee :', e.message);
     }

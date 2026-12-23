@@ -4,10 +4,10 @@ license = "All rights reserved"
 
 [[mods]]
 modId = "pontdiscord"
-version = "1.0.0"
+version = "1.1.0"
 displayName = "Pont Discord"
 displayTest = "IGNORE_SERVER_VERSION"
-description = "Relie le chat du serveur a Discord par un bot separe (serveur uniquement). Compatible Chimage."
+description = "Relie le chat du serveur a Discord par un bot separe (serveur uniquement). Compatible ChatImage."
 
 [[dependencies.pontdiscord]]
 modId = "minecraft"
@@ -17,8 +17,8 @@ ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.pontdiscord]]
-modId = "chimage"
+modId = "chatimage"
 mandatory = false
-versionRange = "[1.3,)"
+versionRange = "[1.4,)"
 ordering = "AFTER"
 side = "BOTH"

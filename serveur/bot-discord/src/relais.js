@@ -1,6 +1,6 @@
 import { AttachmentBuilder, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
 import { DUREE_CODE_MIN } from './liens.js';
-import { estGif, imagesDuMessage, recupererImage } from './images.js';
+import { extension, imagesDuMessage, trouverImage } from './images.js';
 
 export const COMMANDES = [
   new SlashCommandBuilder().setName('link').setDescription('Lie ton compte Minecraft à ton compte Discord')
@@ -18,8 +18,8 @@ export const textePourMinecraft = (t) => t.replace(/<a?:(\w+):\d+>/g, ':$1:').re
   .replace(/§/g, '').replace(/\s*\n\s*/g, ' ').trim().slice(0, 500);
 
 export class Relais {
-  constructor({ client, pont, liens, serveurs, attenteApercu = 1500, recuperer = recupererImage }) {
-    Object.assign(this, { client, pont, liens, serveurs, attenteApercu, recuperer });
+  constructor({ client, pont, liens, serveurs, attenteApercu = 1500, trouver = trouverImage }) {
+    Object.assign(this, { client, pont, liens, serveurs, attenteApercu, trouver });
     this.webhooks = new Map();
     this.files = new Map(); // une file par salon et par sens : l'ordre des messages est garde
     pont.on('message', (s, d) => this.depuisMinecraft(s, d));
@@ -66,9 +66,10 @@ export class Relais {
     let place = TAILLE_MAX_DISCORD;
     for (const i of d.images) {
       const b = typeof i.donnees === 'string' ? Buffer.from(i.donnees, 'base64') : Buffer.alloc(0);
-      if (!b.length || b.length > place) { texte += b.length ? '\n*(image trop lourde pour Discord)*' : '\n*(image indisponible)*'; continue; }
+      const ext = extension(b);
+      if (!ext || b.length > place) { texte += ext ? '\n*(image trop lourde pour Discord)*' : '\n*(image indisponible)*'; continue; }
       place -= b.length;
-      const nom = `image${files.length + 1}.${estGif(b) ? 'gif' : 'png'}`;
+      const nom = `image${files.length + 1}.${ext}`;
       files.push(new AttachmentBuilder(b, { name: i.spoiler ? `SPOILER_${nom}` : nom }));
     }
     texte = texte.trim().slice(0, 2000);
@@ -109,13 +110,13 @@ export class Relais {
       let texte = message.cleanContent;
       for (const i of images) if (i.page) texte = texte.replace(i.page, '');
       for (const s of message.stickers?.values() ?? []) texte += ` [autocollant ${s.name}]`;
-      const donnees = await Promise.all(images.map(async (i) => ({
-        nom: i.nom, lien: i.lien, spoiler: i.spoiler, donnees: (await this.recuperer(i))?.toString('base64') ?? null,
+      const liens = await Promise.all(images.map(async (i) => ({
+        nom: i.nom, lien: i.lien, spoiler: i.spoiler, url: await this.trouver(i),
       })));
       texte = textePourMinecraft(texte);
-      if (!texte && !donnees.length && !fichiers.length) return;
+      if (!texte && !liens.length && !fichiers.length) return;
       this.pont.envoyer(serveur.id, {
-        type: 'chat', auteur: textePourMinecraft(message.member?.displayName ?? message.author.displayName), texte, images: donnees, fichiers,
+        type: 'chat', auteur: textePourMinecraft(message.member?.displayName ?? message.author.displayName), texte, images: liens, fichiers,
       });
     });
   }

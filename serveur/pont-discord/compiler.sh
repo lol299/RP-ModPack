@@ -1,6 +1,6 @@
 #!/bin/bash
 # Compile le mod sans Gradle, avec les fichiers Forge installes par CurseForge.
-# Usage (Git Bash) : ./compiler.sh  ->  ../pontdiscord-1.0.0.jar
+# Usage (Git Bash) : ./compiler.sh  ->  ../pontdiscord-1.1.0.jar
 set -e
 cd "$(dirname "$0")"
 L="${LIBS:-E:/Jeux/curseforge/Install/libraries}"
@@ -14,5 +14,5 @@ for j in $(find "$L/net/minecraftforge/eventbus/6.0.5" "$L/net/minecraftforge/fo
   "$L/io/netty/netty-buffer" "$L/io/netty/netty-common" "$L/com/google/guava/guava" "$L/net/minecraftforge/fmlloader/$F" -name '*.jar'); do CP="$CP;$j"; done
 B=$(mktemp -d)
 "$JDK/javac" --release 17 -encoding UTF-8 -proc:none -nowarn -cp "$CP" -d "$B" $(find src -name '*.java')
-"$JDK/jar" --create --file ../pontdiscord-1.0.0.jar -C "$B" . -C ressources .
+"$JDK/jar" --create --file ../pontdiscord-1.1.0.jar -C "$B" . -C ressources .
 rm -r "$B"

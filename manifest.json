@@ -1,8 +1,8 @@
 {
-    "version":  "16",
+    "version":  "17",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-23 01:36",
+    "date":  "2026-12-23 02:10",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -113,16 +113,16 @@
                      "url":  "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/UJALMfLK/chat_heads-0.15.7-forge-1.20.jar"
                  },
                  {
+                     "file":  "ChatImage-1.4.7+1.20.1+forge.jar",
+                     "sha1":  "2e39399c9b2220b615e2f67997931b01b79050ea",
+                     "size":  702462,
+                     "url":  "https://cdn.modrinth.com/data/zhVN1dvW/versions/C4U6NF0q/ChatImage-1.4.7%2B1.20.1%2Bforge.jar"
+                 },
+                 {
                      "file":  "chefs-delight-1.0.5-forge-1.20.1.jar",
                      "sha1":  "4123040047a6ce1dda13dc02cf3e4295b3bc99aa",
                      "size":  104288,
                      "url":  "https://cdn.modrinth.com/data/pvcsfne4/versions/2xW9d8wE/chefs-delight-1.0.5-forge-1.20.1.jar"
-                 },
-                 {
-                     "file":  "chimage-1.20.1-forge-1.3.1.jar",
-                     "sha1":  "421b1b86a8474aade98c90c6839eea9f04e32364",
-                     "size":  1501735,
-                     "url":  "https://cdn.modrinth.com/data/SgvyZjmJ/versions/B8hb1KuR/chimage-1.20.1-forge-1.3.1.jar"
                  },
                  {
                      "file":  "Chunky-1.3.146.jar",

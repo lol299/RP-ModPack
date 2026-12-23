@@ -41,7 +41,7 @@ public class PontDiscord {
     private MinecraftServer serveur;
     private ScheduledExecutorService fil;
     private Connexion connexion;
-    private Chimage chimage;
+    private ChatImage chatImage;
 
     public PontDiscord() {
         MinecraftForge.EVENT_BUS.register(this);
@@ -53,7 +53,7 @@ public class PontDiscord {
     public void demarre(ServerStartedEvent e) {
         if (!(e.getServer() instanceof DedicatedServer)) return; // rien a faire en solo
         serveur = e.getServer();
-        chimage = new Chimage(LOG);
+        chatImage = new ChatImage(LOG);
         connecter();
     }
 
@@ -155,20 +155,8 @@ public class PontDiscord {
         String skin = skin(e.getPlayer().m_36316_());
         if (skin != null) o.addProperty("skin", skin);
 
-        String brut = e.getRawText();
-        Matcher m = Chimage.BALISE.matcher(brut);
-        Map<UUID, Boolean> images = new LinkedHashMap<>();
-        if (chimage.actif()) {
-            while (m.find()) {
-                try {
-                    images.put(UUID.fromString(m.group(1)), m.group(2) != null);
-                } catch (IllegalArgumentException ex) {
-                    // faux identifiant tape a la main
-                }
-            }
-            brut = m.replaceAll("").trim();
-        }
-        o.addProperty("texte", brut);
+        List<ChatImage.Image> images = new ArrayList<>();
+        o.addProperty("texte", ChatImage.extraire(e.getRawText(), images));
         if (images.isEmpty()) {
             c.envoyer(o);
             return;
@@ -180,14 +168,14 @@ public class PontDiscord {
         }
     }
 
-    private void avecImages(Connexion c, JsonObject o, Map<UUID, Boolean> images) {
+    private void avecImages(Connexion c, JsonObject o, List<ChatImage.Image> images) {
         try {
             JsonArray liste = new JsonArray();
-            for (Map.Entry<UUID, Boolean> i : images.entrySet()) {
-                byte[] b = chimage.lire(i.getKey());
+            for (ChatImage.Image i : images) {
+                String donnees = chatImage.lire(i);
                 JsonObject io = new JsonObject();
-                io.addProperty("spoiler", i.getValue());
-                if (b != null) io.addProperty("donnees", Base64.getEncoder().encodeToString(b));
+                io.addProperty("spoiler", i.spoiler());
+                if (donnees != null) io.addProperty("donnees", donnees);
                 liste.add(io);
             }
             o.add("images", liste);
@@ -239,50 +227,46 @@ public class PontDiscord {
         });
     }
 
+    private static MutableComponent debut(String auteur) {
+        return Component.m_237113_("[Discord] ").m_130940_(ChatFormatting.BLUE)
+            .m_7220_(Component.m_237113_("<" + ChatImage.neutre(auteur) + "> ").m_130940_(ChatFormatting.WHITE));
+    }
+
     private void chatDiscord(MinecraftServer s, JsonObject o) {
-        String auteur = o.get("auteur").getAsString().replace("[Chimage:", "[chimage "), texte = o.get("texte").getAsString();
-        MutableComponent ligne = Component.m_237113_("[Discord] ").m_130940_(ChatFormatting.BLUE)
-            .m_7220_(Component.m_237113_("<" + auteur + "> ").m_130940_(ChatFormatting.WHITE));
+        String auteur = o.get("auteur").getAsString(), texte = o.get("texte").getAsString();
+        MutableComponent ligne = debut(auteur);
         boolean aDuTexte = !texte.isEmpty();
-        // Sans cela, un membre de Discord pourrait ecrire lui-meme une balise d'image.
-        ajouterTexte(ligne, texte.replace("[Chimage:", "[chimage "));
+        ajouterTexte(ligne, texte);
         for (JsonElement f : o.getAsJsonArray("fichiers")) {
             ajouterLien(ligne, f.getAsJsonObject());
             aDuTexte = true;
         }
-        Map<UUID, String> images = new LinkedHashMap<>();
+        // Une ligne par image : ChatImage refait toute ligne qui en contient une, et les liens cliquables y seraient perdus.
+        List<Component> lignes = new ArrayList<>();
         for (JsonElement e : o.getAsJsonArray("images")) {
             JsonObject i = e.getAsJsonObject();
-            JsonElement d = i.get("donnees");
-            UUID id = d == null || d.isJsonNull() ? null : chimage.deposer(Base64.getDecoder().decode(d.getAsString()), fil);
-            if (id != null) {
-                images.put(id, "[Chimage:" + id + (i.get("spoiler").getAsBoolean() ? ":SPOILER" : "") + "]");
+            JsonElement url = i.get("url");
+            if (chatImage.actif() && url != null && !url.isJsonNull()) {
+                lignes.add(debut(auteur).m_7220_(Component.m_237113_(ChatImage.balise(url.getAsString(), i.get("spoiler").getAsBoolean()))
+                    .m_130940_(ChatFormatting.WHITE)));
             } else {
                 ajouterLien(ligne, i);
                 aDuTexte = true;
             }
         }
-        boolean avecLigne = aDuTexte;
-        s.execute(() -> {
-            if (avecLigne) s.m_6846_().m_240416_(ligne, false);
-            // Chimage reconstruit la ligne en texte brut : les couleurs passent par des codes \u00a7, une image par ligne.
-            images.forEach((id, balise) -> {
-                if (chimage.annoncer(s, id)) {
-                    s.m_6846_().m_240416_(Component.m_237113_("\u00a79[Discord] \u00a7f<" + auteur + "> " + balise), false);
-                }
-            });
-        });
+        if (aDuTexte) lignes.add(0, ligne);
+        s.execute(() -> lignes.forEach(l -> s.m_6846_().m_240416_(l, false)));
     }
 
     private static void ajouterTexte(MutableComponent ligne, String texte) {
         Matcher m = URL.matcher(texte);
         int fin = 0;
         while (m.find()) {
-            ligne.m_7220_(Component.m_237113_(texte.substring(fin, m.start())).m_130940_(ChatFormatting.WHITE));
+            ligne.m_7220_(Component.m_237113_(ChatImage.neutre(texte.substring(fin, m.start()))).m_130940_(ChatFormatting.WHITE));
             ligne.m_7220_(lien(m.group(), m.group()));
             fin = m.end();
         }
-        ligne.m_7220_(Component.m_237113_(texte.substring(fin)).m_130940_(ChatFormatting.WHITE));
+        ligne.m_7220_(Component.m_237113_(ChatImage.neutre(texte.substring(fin))).m_130940_(ChatFormatting.WHITE));
     }
 
     private static void ajouterLien(MutableComponent ligne, JsonObject f) {
@@ -290,7 +274,7 @@ public class PontDiscord {
     }
 
     private static Component lien(String texte, String url) {
-        return Component.m_237113_(texte).m_130938_(s -> s.m_131152_(ChatFormatting.AQUA, ChatFormatting.UNDERLINE)
+        return Component.m_237113_(ChatImage.neutre(texte)).m_130938_(s -> s.m_131152_(ChatFormatting.AQUA, ChatFormatting.UNDERLINE)
             .m_131142_(new ClickEvent(ClickEvent.Action.OPEN_URL, url)));
     }
 }

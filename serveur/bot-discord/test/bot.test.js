@@ -9,7 +9,7 @@ import { chargerConfig, verifierConfig } from '../src/config.js';
 import { Liens } from '../src/liens.js';
 import { Pont } from '../src/pont.js';
 import { COMMANDES, Relais, nomWebhook, textePourMinecraft } from '../src/relais.js';
-import { autorise, enPng, gifsDepuis, imagesDuMessage, recupererImage } from '../src/images.js';
+import { autorise, enPng, extension, gifsDepuis, imagesDuMessage, trouverImage } from '../src/images.js';
 
 const UUID = '11111111-2222-3333-4444-555555555555';
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
@@ -68,7 +68,7 @@ function faux() {
   const pont = { on() {}, envoyer: (id, d) => { recus.push(d); return true; } };
   const client = { application: { id: 'app' }, channels: { fetch: async () => salon } };
   const liens = new Liens(join(dossier(), 'liens.json'));
-  const relais = new Relais({ client, pont, liens, serveurs: [serveur], attenteApercu: 1, recuperer: async () => PNG });
+  const relais = new Relais({ client, pont, liens, serveurs: [serveur], attenteApercu: 1, trouver: async (i) => i.sources[0] });
   return { relais, liens, envoyes, recus, hook, crees: () => crees };
 }
 
@@ -112,7 +112,7 @@ test('Discord -> Minecraft : images, fichiers, et ni bots ni webhooks (pas de bo
   }));
   assert.equal(f.recus[0].texte, 'coucou :lol: 4rouge');
   assert.equal(f.recus[0].images[0].spoiler, true);
-  assert.equal(f.recus[0].images[0].donnees, PNG.toString('base64'));
+  assert.match(f.recus[0].images[0].url, /^https:\/\/media\.discordapp\.net\/a\.jpg\?ex=1&format=png/);
   assert.equal(f.recus[0].fichiers[0].nom, 'b.pdf');
 });
 
@@ -131,9 +131,13 @@ test('images : adresses et sites autorises', async () => {
   assert.match(enPng('https://media.discordapp.net/a.jpg?ex=1', 4000, 2000), /ex=1&format=png&width=1024&height=512/);
   for (const u of ['http://127.0.0.1/a.gif', 'https://192.168.1.1/', 'https://eviltenor.com/', 'https://tenor.com.evil.fr/', 'file:///etc/passwd']) assert.equal(autorise(u), false, u);
   let appels = 0;
-  assert.equal(await recupererImage({ sources: ['https://192.168.1.1/a.png'] }, 1e6, () => { appels++; }), null);
+  assert.equal(await trouverImage({ sources: ['https://192.168.1.1/a.png'] }, 1e6, () => { appels++; }), null);
   assert.equal(appels, 0);
-  assert.equal(await recupererImage({ sources: ['https://tenor.com/a.gif'] }, 10, async () => new Response(PNG)), null);
+  assert.equal(await trouverImage({ sources: ['https://tenor.com/a.gif'] }, 10, async () => new Response(PNG)), null);
+  const g = { sources: ['https://tenor.com/a.gif', 'https://tenor.com/b.png'] };
+  assert.equal(await trouverImage(g, 1e6, async (u) => new Response(u.endsWith('b.png') ? PNG : 'page html')), 'https://tenor.com/b.png');
+  assert.equal(extension(Buffer.from([0xff, 0xd8, 0xff, 0xe0])), 'jpg');
+  assert.equal(extension(Buffer.from('MZ executable')), null);
   assert.equal(imagesDuMessage(message({ embeds: [{ data: { type: 'article' } }] })).images.length, 0);
 });
 
