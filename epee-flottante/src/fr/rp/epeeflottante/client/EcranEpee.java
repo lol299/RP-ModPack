@@ -40,7 +40,7 @@ final class EcranEpee extends Screen {
     static final ItemLike[] ICONES = {Items.IRON_SWORD, Items.CLOCK, Items.DIAMOND_SWORD, Items.FEATHER, Items.SPYGLASS,
             Items.ARROW, Items.NAUTILUS_SHELL, Items.SLIME_BALL, Items.LIGHTNING_ROD, Items.BONE, Items.TOTEM_OF_UNDYING,
             Items.BLAZE_POWDER, Items.PACKED_ICE, Items.SPIDER_EYE, Items.FIRE_CHARGE, Items.BLUE_ICE, Items.FERMENTED_SPIDER_EYE, Items.NETHER_STAR, Items.GLOWSTONE_DUST, Items.TARGET, Items.DIAMOND_AXE, Items.CHEST, Items.SHIELD, Items.LEAD};
-    private static final ItemLike[] ICONES_ULTIMES = {Items.TNT, Items.TRIDENT};
+    static final ItemLike[] ICONES_ULTIMES = {Items.TNT, Items.TRIDENT};
     private static final ItemLike[] ICONES_RUNES = {Items.SUGAR, Items.REDSTONE, Items.AMETHYST_SHARD};
     private static final int RUNE = 0xFFB07CF0;
     /** Une couleur par branche : lame, vent, attaques, magie, elements. */
@@ -389,13 +389,13 @@ final class EcranEpee extends Screen {
             String[] infos = u == fr.rp.epeeflottante.Ultime.EXPLOSION
                     ? new String[]{nb(Reglages.CHANCE_EXPLOSION.get() * 100) + " % de chance par coup", "Jusqu'à " + vu + (vu > 1 ? " explosions" : " explosion") + " de suite",
                     nb(Math.round(d.degatsUltime(u) * 10) / 10.0) + " dégâts, rayon " + nb(Reglages.RAYON_EXPLOSION.get()) + " blocs", "Attente : " + nb(Reglages.DELAI_EXPLOSION.get()) + " s"}
-                    : new String[]{"Jusqu'à " + vu * Reglages.CIBLES_FOUDRE.get() + " cibles", "Sauts de " + nb(Reglages.SAUT_FOUDRE.get()) + " blocs maximum",
-                    nb(Math.round(d.degatsUltime(u) * 10) / 10.0) + " dégâts par cible", "Attente : " + nb(Reglages.DELAI_FOUDRE.get()) + " s"};
+                    : new String[]{"Jusqu'à " + vu * Reglages.CIBLES_FOUDRE.get() + " coups en tout", "Sauts de " + nb(Reglages.SAUT_FOUDRE.get()) + " blocs maximum",
+                    nb(Math.round(d.degatsUltime(u) * 10) / 10.0) + " dégâts par coup", "Attente : " + nb(Reglages.DELAI_FOUDRE.get()) + " s"};
             for (String s : infos) {
                 petit(g, "- " + s, x + 6, ly, 0.75f, 0xFF7FD6E8);
                 ly += 9;
             }
-            if (!plein) petit(g, u == fr.rp.epeeflottante.Ultime.EXPLOSION ? "Par rang : +1 explosion" : "Par rang : +" + Reglages.CIBLES_FOUDRE.get() + " cibles", x + 6, ly + 2, 0.75f, GRIS);
+            if (!plein) petit(g, u == fr.rp.epeeflottante.Ultime.EXPLOSION ? "Par rang : +1 explosion" : "Par rang : +" + Reglages.CIBLES_FOUDRE.get() + " coups", x + 6, ly + 2, 0.75f, GRIS);
             bouton(g, x + 5, y + 126, rang > 0 ? 88 : l - 10, 15, plein ? "Au maximum" : rang == 0 ? "Débloquer (1 point)" : "Améliorer (1 point)", achat, achat, () -> envoyer(Reseau.ULTIME, n),
                     t(plein ? "Tous les rangs sont débloqués." : achat ? "Clique pour dépenser un point ultime." : "Gagne un niveau pour avoir un nouveau point ultime.", achat ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
             if (rang > 0) bouton(g, x + 96, y + 126, l - 101, 15, actif ? "Actif" : "Coupé", actif, true, () -> envoyer(Reseau.ULTIME_COUPER, n), t(actif ? "Clique pour le couper." : "Clique pour le réactiver."));

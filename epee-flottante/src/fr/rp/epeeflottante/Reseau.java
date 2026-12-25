@@ -15,7 +15,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Reseau {
-    private static final String VERSION = "10";
+    private static final String VERSION = "11";
     private static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(EpeeFlottante.ID, "principal"), () -> VERSION, VERSION::equals, VERSION::equals);
 
@@ -41,6 +41,9 @@ public final class Reseau {
 
     /** Le joueur choisit l'ami de son lien, null pour personne. */
     public record Ami(UUID ami) {}
+
+    /** Attente restante des pouvoirs ultimes, en ticks. */
+    public record Attentes(int explosion, int foudre) {}
 
     /** Un arc electrique entre deux points. */
     public record Arc(net.minecraft.world.phys.Vec3 de, net.minecraft.world.phys.Vec3 a) {}
@@ -88,6 +91,8 @@ public final class Reseau {
         CANAL.registerMessage(9, Arc.class, (m, b) -> { for (var v : new net.minecraft.world.phys.Vec3[]{m.de, m.a}) { b.writeDouble(v.x); b.writeDouble(v.y); b.writeDouble(v.z); } },
                 b -> new Arc(new net.minecraft.world.phys.Vec3(b.readDouble(), b.readDouble(), b.readDouble()), new net.minecraft.world.phys.Vec3(b.readDouble(), b.readDouble(), b.readDouble())),
                 (m, c) -> chezClient(c, () -> () -> fr.rp.epeeflottante.client.Client.arc(m)), client);
+        CANAL.registerMessage(10, Attentes.class, (m, b) -> { b.writeVarInt(m.explosion); b.writeVarInt(m.foudre); }, b -> new Attentes(b.readVarInt(), b.readVarInt()),
+                (m, c) -> chezClient(c, () -> () -> fr.rp.epeeflottante.client.Client.attentes(m)), client);
         CANAL.registerMessage(4, Foudre.class, (m, b) -> { b.writeDouble(m.x); b.writeDouble(m.y); b.writeDouble(m.z); },
                 b -> new Foudre(b.readDouble(), b.readDouble(), b.readDouble()),
                 (m, c) -> chezClient(c, () -> () -> fr.rp.epeeflottante.client.Client.foudre(m)), client);

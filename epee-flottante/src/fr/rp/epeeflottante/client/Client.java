@@ -51,6 +51,8 @@ public final class Client {
     static int ticks;
     /** Recharge de la magie, en ticks. */
     static int recharge, rechargeTotale;
+    /** Attente de chaque pouvoir ultime, en ticks. */
+    static final int[] ATTENTES = new int[fr.rp.epeeflottante.Ultime.values().length];
     /** L'ami du lien est a cote. */
     static boolean lie;
     private static final int COMBAT = 60;
@@ -104,6 +106,11 @@ public final class Client {
         recharge = m.recharge();
         rechargeTotale = m.rechargeTotale();
         lie = m.lie();
+    }
+
+    public static void attentes(Reseau.Attentes m) {
+        ATTENTES[fr.rp.epeeflottante.Ultime.EXPLOSION.ordinal()] = m.explosion();
+        ATTENTES[fr.rp.epeeflottante.Ultime.FOUDRE.ordinal()] = m.foudre();
     }
 
     public static void journal(Reseau.Journal m) {
@@ -206,6 +213,7 @@ public final class Client {
         if (!mc.isPaused()) {
             ticks++;
             if (recharge > 0) recharge--;
+            for (int i = 0; i < ATTENTES.length; i++) if (ATTENTES[i] > 0) ATTENTES[i]--;
             Rendu.tick(mc);
         }
         while (DEGAINER.consumeClick()) Reseau.demander(Screen.hasShiftDown() ? Reseau.EVEIL : Reseau.DEGAINER, 0);

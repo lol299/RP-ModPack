@@ -1,8 +1,8 @@
 {
-    "version":  "20",
+    "version":  "21",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-25 01:39",
+    "date":  "2026-12-25 03:21",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -341,10 +341,10 @@
                      "url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar"
                  },
                  {
-                     "file":  "epeeflottante-2.0.0.jar",
-                     "sha1":  "0d3e4394e9c1dde6066416cb8ffe0e669a7ee6e5",
-                     "size":  166824,
-                     "url":  "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-2.0.0.jar"
+                     "file":  "epeeflottante-2.1.0.jar",
+                     "sha1":  "fb2dddea1cdb203afff28f711ed76679402ded0d",
+                     "size":  168941,
+                     "url":  "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-2.1.0.jar"
                  },
                  {
                      "file":  "etched-3.0.4.jar",

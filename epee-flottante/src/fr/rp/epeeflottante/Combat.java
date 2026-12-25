@@ -95,8 +95,8 @@ public final class Combat {
     /** Nuage de souffle du dragon pose au sol. */
     private record Souffle(Vec3 pos, int fin) {}
 
-    /** Pouvoir ultime en cours de propagation : creatures deja prises, et etapes restantes celle-ci comprise. */
-    private record Suite(int tick, Ultime type, LivingEntity cible, Vec3 de, java.util.Set<Integer> prises, int reste) {}
+    /** Pouvoir ultime en cours de propagation : nombre de passages par creature, et etapes restantes celle-ci comprise. */
+    private record Suite(int tick, Ultime type, LivingEntity cible, Vec3 de, Map<Integer, Integer> prises, int reste) {}
 
     private static final class Etat {
         final List<Suite> suites = new ArrayList<>();
@@ -362,20 +362,30 @@ public final class Combat {
     private static void ultimes(ServerPlayer j, Etat s, LivingEntity e) {
         if (s.d.actif(Ultime.EXPLOSION) && j.tickCount >= s.prochaineExplosion && j.getRandom().nextDouble() < Reglages.CHANCE_EXPLOSION.get()) {
             s.prochaineExplosion = j.tickCount + (int) (Reglages.DELAI_EXPLOSION.get() * 20);
-            s.suites.add(new Suite(j.tickCount + 1, Ultime.EXPLOSION, e, e.getBoundingBox().getCenter(), new java.util.HashSet<>(), s.d.rang(Ultime.EXPLOSION)));
+            s.suites.add(new Suite(j.tickCount + 1, Ultime.EXPLOSION, e, e.getBoundingBox().getCenter(), new HashMap<>(), s.d.rang(Ultime.EXPLOSION)));
+            Reseau.a(j, attentes(j, s));
         }
         if (s.d.actif(Ultime.FOUDRE) && j.tickCount >= s.prochaineFoudre) {
             s.prochaineFoudre = j.tickCount + (int) (Reglages.DELAI_FOUDRE.get() * 20);
-            s.suites.add(new Suite(j.tickCount + 1, Ultime.FOUDRE, e, j.position().add(0, 1.5, 0), new java.util.HashSet<>(), s.d.rang(Ultime.FOUDRE) * Reglages.CIBLES_FOUDRE.get()));
+            s.suites.add(new Suite(j.tickCount + 1, Ultime.FOUDRE, e, j.position().add(0, 1.5, 0), new HashMap<>(), s.d.rang(Ultime.FOUDRE) * Reglages.CIBLES_FOUDRE.get()));
+            Reseau.a(j, attentes(j, s));
         }
     }
 
-    /** Passe a la creature la plus proche pas encore prise et visible depuis ce point. */
+    /** Attente restante de chaque pouvoir ultime, en ticks. */
+    private static Reseau.Attentes attentes(ServerPlayer j, Etat s) {
+        return new Reseau.Attentes(Math.max(0, s.prochaineExplosion - j.tickCount), Math.max(0, s.prochaineFoudre - j.tickCount));
+    }
+
+    /**
+     * Passe a la creature visible la plus proche de ce point. L'explosion ne reprend jamais la meme ;
+     * l'arc prefere les nouvelles cibles, puis fait des allers-retours entre celles qu'il a le moins touchees.
+     */
     private static void propager(ServerPlayer j, Etat s, Suite x, Vec3 de, double distance, int delai) {
         if (x.reste <= 1) return;
         j.level().getEntitiesOfClass(LivingEntity.class, new AABB(de, de).inflate(distance),
-                        e -> !x.prises.contains(e.getId()) && e.getBoundingBox().getCenter().distanceToSqr(de) <= distance * distance && ciblable(j, s, e))
-                .stream().sorted(Comparator.comparingDouble(e -> e.getBoundingBox().getCenter().distanceToSqr(de)))
+                        e -> e != x.cible && (x.type == Ultime.FOUDRE || !x.prises.containsKey(e.getId())) && e.getBoundingBox().getCenter().distanceToSqr(de) <= distance * distance && ciblable(j, s, e))
+                .stream().sorted(Comparator.<LivingEntity>comparingInt(e -> x.prises.getOrDefault(e.getId(), 0)).thenComparingDouble(e -> e.getBoundingBox().getCenter().distanceToSqr(de)))
                 .filter(e -> j.level().clip(new ClipContext(de, e.getBoundingBox().getCenter(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, j)).getType() == net.minecraft.world.phys.HitResult.Type.MISS)
                 .findFirst().ifPresent(e -> s.suites.add(new Suite(j.tickCount + delai, x.type, e, de, x.prises, x.reste - 1)));
     }
@@ -385,7 +395,7 @@ public final class Combat {
         if (!j.isAlive() || x.cible.level() != j.level()) return;
         Vec3 c = x.cible.getBoundingBox().getCenter();
         double r = Reglages.RAYON_EXPLOSION.get();
-        x.prises.add(x.cible.getId());
+        x.prises.merge(x.cible.getId(), 1, Integer::sum);
         ServerLevel monde = j.serverLevel();
         monde.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 4, r / 4, r / 6, r / 4, 0);
         monde.sendParticles(ParticleTypes.FLAME, c.x, c.y, c.z, 24, 0.3, 0.3, 0.3, 0.12);
@@ -398,7 +408,7 @@ public final class Combat {
     private static void arc(ServerPlayer j, Etat s, Suite x) {
         if (!j.isAlive() || x.cible.level() != j.level()) return;
         Vec3 c = x.cible.getBoundingBox().getCenter();
-        x.prises.add(x.cible.getId());
+        x.prises.merge(x.cible.getId(), 1, Integer::sum);
         Reseau.autour(j, new Reseau.Arc(x.de, c));
         j.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 10, 0.3, 0.4, 0.3, 0.2);
         son(j, x.cible, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.3f, 1.8f);
@@ -1012,6 +1022,7 @@ public final class Combat {
             } else Reseau.a(j, new Reseau.Journal(s.d.ame.journalNbt()));
         }
         if (v.equals(s.visuel)) return;
+        if (s.visuel == null) Reseau.a(j, attentes(j, s));
         s.visuel = v;
         s.equipe = equipe;
         Reseau.autour(j, v);
