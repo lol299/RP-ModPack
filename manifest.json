@@ -1,8 +1,8 @@
 {
-    "version":  "19",
+    "version":  "20",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-23 03:08",
+    "date":  "2026-12-25 01:39",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -245,10 +245,10 @@
                      "url":  "https://cdn.modrinth.com/data/rmDY6fYt/versions/1lt5savO/delightlib-26.05.18-1.20-forge.jar"
                  },
                  {
-                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.28.jar",
-                     "sha1":  "801a914a4317feb701e25588c4954fdf6b744da3",
-                     "size":  2098140,
-                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/9hg0AXIL/diegesis-forge-1.20.1-1.0.0-beta.28.jar"
+                     "file":  "diegesis-forge-1.20.1-1.0.0-beta.29.jar",
+                     "sha1":  "9a535e00706d7649a5cce8a60bd30546daaf8cf1",
+                     "size":  2220670,
+                     "url":  "https://cdn.modrinth.com/data/pyljrXOa/versions/akpZMFls/diegesis-forge-1.20.1-1.0.0-beta.29.jar"
                  },
                  {
                      "file":  "displaydelight-1.7.0.jar",
@@ -293,22 +293,22 @@
                      "url":  "https://cdn.modrinth.com/data/LQ3K71Q1/versions/EjdIWWqG/dynamic-fps-3.11.4%2Bminecraft-1.20.0-forge.jar"
                  },
                  {
-                     "file":  "easy_npc_bundle-forge-1.20.1-7.24.0.jar",
-                     "sha1":  "03634b25bf24424356c74104925f4c36520fd720",
+                     "file":  "easy_npc_bundle-forge-1.20.1-7.25.0.jar",
+                     "sha1":  "cb7ced2eb7e200c363dd2b01dac19b96e8445d91",
                      "size":  24115,
-                     "url":  "https://edge.forgecdn.net/files/10506/642/easy_npc_bundle-forge-1.20.1-7.24.0.jar"
+                     "url":  "https://edge.forgecdn.net/files/10589/726/easy_npc_bundle-forge-1.20.1-7.25.0.jar"
                  },
                  {
-                     "file":  "easy_npc_config_ui-forge-1.20.1-7.24.0.jar",
-                     "sha1":  "8b7a0036a8e7713325dd1457d904eec1bb421419",
-                     "size":  895713,
-                     "url":  "https://edge.forgecdn.net/files/10506/614/easy_npc_config_ui-forge-1.20.1-7.24.0.jar"
+                     "file":  "easy_npc_config_ui-forge-1.20.1-7.25.0.jar",
+                     "sha1":  "75a55def9d2c801c6cb4b691f32bef2acb800cb4",
+                     "size":  895955,
+                     "url":  "https://edge.forgecdn.net/files/10589/713/easy_npc_config_ui-forge-1.20.1-7.25.0.jar"
                  },
                  {
-                     "file":  "easy_npc-forge-1.20.1-7.24.0.jar",
-                     "sha1":  "5fb84450b60493ab313b72a92e10976e43bcd168",
-                     "size":  2767027,
-                     "url":  "https://edge.forgecdn.net/files/10506/590/easy_npc-forge-1.20.1-7.24.0.jar"
+                     "file":  "easy_npc-forge-1.20.1-7.25.0.jar",
+                     "sha1":  "aec5ff68c5fceb820ce1d8268ec31b385a3c4acf",
+                     "size":  2771649,
+                     "url":  "https://edge.forgecdn.net/files/10589/703/easy_npc-forge-1.20.1-7.25.0.jar"
                  },
                  {
                      "file":  "embeddium-0.3.31+mc1.20.1.jar",
@@ -341,10 +341,10 @@
                      "url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar"
                  },
                  {
-                     "file":  "epeeflottante-1.9.1.jar",
-                     "sha1":  "6ae714906b30d9161f6853ae4f21d401972e249d",
-                     "size":  147510,
-                     "url":  "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-1.9.1.jar"
+                     "file":  "epeeflottante-2.0.0.jar",
+                     "sha1":  "0d3e4394e9c1dde6066416cb8ffe0e669a7ee6e5",
+                     "size":  166824,
+                     "url":  "https://raw.githubusercontent.com/lol299/RP-ModPack/main/mods-maison/epeeflottante-2.0.0.jar"
                  },
                  {
                      "file":  "etched-3.0.4.jar",
@@ -461,10 +461,10 @@
                      "url":  "https://cdn.modrinth.com/data/pJmCFF0p/versions/N7wZwOFy/handcrafted-forge-1.20.1-3.0.6.jar"
                  },
                  {
-                     "file":  "handson_delight-forge-1.20.1-1.9.1.jar",
-                     "sha1":  "3035032945be6abf8094d54a34c8cbd6dca90bd6",
-                     "size":  1751663,
-                     "url":  "https://cdn.modrinth.com/data/akw8BJFr/versions/aO56WaxY/handson_delight-forge-1.20.1-1.9.1.jar"
+                     "file":  "handson_delight-forge-1.20.1-1.9.2.jar",
+                     "sha1":  "a9097bda6e5a982186d634622043f24b4feee75d",
+                     "size":  1759997,
+                     "url":  "https://cdn.modrinth.com/data/akw8BJFr/versions/8TFTSABE/handson_delight-forge-1.20.1-1.9.2.jar"
                  },
                  {
                      "file":  "HatsRenewed-20.1.3-mc1.20.1-forge.jar",
@@ -509,10 +509,10 @@
                      "url":  "https://cdn.modrinth.com/data/eE2Db4YU/versions/dTMWVRD0/immersive_armors-1.7.3%2B1.20.1-forge.jar"
                  },
                  {
-                     "file":  "immersive_paintings-0.6.13+1.20.1-forge.jar",
-                     "sha1":  "3f2a668f2235a6a908fde545d140013456b5412f",
-                     "size":  4856103,
-                     "url":  "https://cdn.modrinth.com/data/6txNkua3/versions/DYpJU8lA/immersive_paintings-0.6.13%2B1.20.1-forge.jar"
+                     "file":  "immersive_paintings-0.6.14-1.20.1-forge.jar",
+                     "sha1":  "e5669de2588e79f5e334ea421e5f239e1dc9e556",
+                     "size":  4858580,
+                     "url":  "https://cdn.modrinth.com/data/6txNkua3/versions/XlT97fzD/immersive_paintings-0.6.14%2B1.20.1-forge.jar"
                  },
                  {
                      "file":  "integrated_api-forge-1.20.1-1.10.1.jar",
@@ -665,10 +665,10 @@
                      "url":  "https://cdn.modrinth.com/data/7tEfOcA7/versions/Jwr2EwNV/mezz_config-1.20.1-forge-0.7.6.jar"
                  },
                  {
-                     "file":  "modernfix-forge-5.29.0-mc1.20.1.jar",
-                     "sha1":  "121ed29b11e2bdf08f3e588acd9bd5f6e4b965eb",
-                     "size":  1047309,
-                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/cq7nn3oH/modernfix-forge-5.29.0%2Bmc1.20.1.jar"
+                     "file":  "modernfix-forge-5.29.1-mc1.20.1.jar",
+                     "sha1":  "9e838f94428f055c6ffa312d0639c34ab71ee527",
+                     "size":  1047385,
+                     "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/3tOhOJc4/modernfix-forge-5.29.1%2Bmc1.20.1.jar"
                  },
                  {
                      "file":  "MoogsStructureLib-forge-1.20-4.1.2.jar",

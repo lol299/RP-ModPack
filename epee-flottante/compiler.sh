@@ -7,7 +7,7 @@ cd "$(dirname "$0")"
 L="${LIBS:-E:/Jeux/curseforge/Install/libraries}"
 JDK="${JDK:-C:/Program Files/Java/jdk-21/bin}"
 MODS="${MODS:-E:/Jeux/curseforge/Instances/RP/mods}"
-V=1.9.1
+V=2.0.0
 F=1.20.1-47.4.28
 M=1.20.1-20230612.114412
 FART="$L/net/minecraftforge/ForgeAutoRenamingTool/0.1.22/ForgeAutoRenamingTool-0.1.22-all.jar"

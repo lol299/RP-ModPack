@@ -8,9 +8,9 @@ public final class Reglages {
     static final ForgeConfigSpec SPEC;
     public static final ForgeConfigSpec.BooleanValue JOUEURS;
     public static final ForgeConfigSpec.IntValue NIVEAU_MAX, XP_PAR_NIVEAU, XP_MAX_PAR_KILL, DIVISEUR_SPAWNER,
-            DELAI_BASE, DELAI_MIN, REDUCTION_RECHARGE, NIVEAU_RELIQUES, DELAI_SOUFFLE, DELAI_ONDE, EVEIL_REQUIS, EVEIL_DUREE, EVEIL_PAR_RANG, FRAPPES_ECLAIR, RECHARGE_ECLAIR, RECHARGE_CROCS, RECHARGE_VEX, DUREE_VEX;
+            DELAI_BASE, DELAI_MIN, REDUCTION_RECHARGE, NIVEAU_RELIQUES, DELAI_SOUFFLE, DELAI_ONDE, NIVEAU_ULTIME, CIBLES_FOUDRE, EVEIL_REQUIS, EVEIL_DUREE, EVEIL_PAR_RANG, FRAPPES_ECLAIR, RECHARGE_ECLAIR, RECHARGE_CROCS, RECHARGE_VEX, DUREE_VEX;
     public static final ForgeConfigSpec.DoubleValue XP_MULTIPLICATEUR, DEGATS_BASE, DEGATS_PAR_RANG, PORTEE_BASE, PORTEE_MAX,
-            VITESSE_PAR_RANG, DEGATS_MAIN, VITESSE_MAIN, VITESSE_MAIN_MAX, ALLONGE_PAR_RANG, SURBRILLANCE, EVEIL_DEGATS, CHANCE_WITHER, SOIN_WITHER, DEGATS_SOUFFLE, DEGATS_ONDE, BONUS_NIVEAU, CRIT_PAR_RANG, CRIT_BASE, CRIT_DEGATS_PAR_RANG, BUTIN_PAR_RANG, DUREE_ELEMENT, DEGATS_ECLAIR, DEGATS_CROCS, PUISSANCE_PAR_RANG;
+            VITESSE_PAR_RANG, DEGATS_MAIN, VITESSE_MAIN, VITESSE_MAIN_MAX, ALLONGE_PAR_RANG, SURBRILLANCE, EVEIL_DEGATS, CHANCE_WITHER, SOIN_WITHER, PARADE_PAR_RANG, DELAI_PARADE, LIEN_PAR_RANG, LIEN_DISTANCE, CHANCE_EXPLOSION, DEGATS_EXPLOSION, RAYON_EXPLOSION, DELAI_EXPLOSION, DEGATS_FOUDRE, SAUT_FOUDRE, DELAI_FOUDRE, DEGATS_SOUFFLE, DEGATS_ONDE, BONUS_NIVEAU, CRIT_PAR_RANG, CRIT_BASE, CRIT_DEGATS_PAR_RANG, BUTIN_PAR_RANG, DUREE_ELEMENT, DEGATS_ECLAIR, DEGATS_CROCS, PUISSANCE_PAR_RANG;
     static final ForgeConfigSpec.ConfigValue<List<? extends String>> PROTEGES;
 
     static {
@@ -46,6 +46,21 @@ public final class Reglages {
         DEGATS_ONDE = b.comment("Cri du Gardien : degats, puis delai en secondes").defineInRange("gardienDegats", 12.0, 0, 1000);
         DELAI_ONDE = b.defineInRange("gardienDelai", 10, 1, 3600);
         b.pop();
+        b.push("ultimes");
+        NIVEAU_ULTIME = b.comment("Niveau ou l'onglet Ultime apparait. Il donne un point, puis un de plus par niveau").defineInRange("niveauRequis", 50, 0, 1000);
+        CHANCE_EXPLOSION = b.comment("Reaction en chaine : chance par coup, degats et rayon de chaque explosion, puis secondes minimum entre deux reactions").defineInRange("explosionChance", 0.5, 0, 1);
+        DEGATS_EXPLOSION = b.defineInRange("explosionDegats", 8.0, 0, 1000);
+        RAYON_EXPLOSION = b.defineInRange("explosionRayon", 3.0, 0.5, 16);
+        DELAI_EXPLOSION = b.defineInRange("explosionDelai", 1.5, 0, 3600);
+        DEGATS_FOUDRE = b.comment("Arc foudroyant : degats sur chaque cible, blocs maximum par saut, cibles par rang, puis delai en secondes").defineInRange("foudreDegats", 8.0, 0, 1000);
+        SAUT_FOUDRE = b.defineInRange("foudreSaut", 10.0, 1, 32);
+        CIBLES_FOUDRE = b.defineInRange("foudreCiblesParRang", 2, 1, 20);
+        DELAI_FOUDRE = b.defineInRange("foudreDelai", 4.0, 0, 3600);
+        b.pop();
+        PARADE_PAR_RANG = b.comment("Parade : chance de bloquer par rang (0.05 = 5 %), puis secondes minimum entre deux parades").defineInRange("paradeParRang", 0.05, 0, 1);
+        DELAI_PARADE = b.defineInRange("paradeDelai", 1.0, 0, 3600);
+        LIEN_PAR_RANG = b.comment("Lien entre deux amis : degats en plus par rang, et distance maximum en blocs").defineInRange("lienParRang", 0.05, 0, 10);
+        LIEN_DISTANCE = b.defineInRange("lienDistance", 16.0, 1, 128);
         BONUS_NIVEAU = b.comment("Degats en plus par niveau au-dela de niveauToutDebloquer (0.01 = 1 %)").defineInRange("bonusParNiveauSup", 0.01, 0, 10);
         CRIT_PAR_RANG = b.comment("Chance de coup critique par rang (0.05 = 5 %)").defineInRange("chanceCritiqueParRang", 0.05, 0, 1);
         CRIT_BASE = b.comment("Multiplicateur d'un coup critique, puis bonus par rang de Coup fatal").defineInRange("degatsCritiques", 1.5, 1, 100);

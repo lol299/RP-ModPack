@@ -15,6 +15,38 @@ public final class Donnees {
     /** Un bit par relique : acquise, puis coupee par le joueur. */
     public int reliques, reliquesCoupees;
     public final Ame ame = new Ame();
+    public final int[] ultimes = new int[Ultime.values().length];
+    /** Un bit par pouvoir ultime coupe par le joueur. */
+    public int ultimesCoupes;
+    /** Ami choisi pour le lien, null si aucun. */
+    public java.util.UUID ami;
+    public String amiNom = "";
+    /** Trainee des lames : couleur (0 = suit l'element, sinon arc-en-ciel) et particules. */
+    public int couleur, effet;
+    public static final int NB_COULEURS = 10;
+    public static final String[] EFFETS = {"Étincelles", "Aucun", "Flammes", "Neige", "Pétales", "Notes", "Âmes", "Étoiles"};
+    public static final int[] EFFETS_NIVEAU = {0, 0, 10, 15, 20, 30, 40, 50};
+
+    public int rang(Ultime u) { return ultimes[u.ordinal()]; }
+
+    public boolean actif(Ultime u) { return ultimesOuverts() && rang(u) > 0 && (ultimesCoupes & 1 << u.ordinal()) == 0; }
+
+    public boolean ultimesOuverts() { return niveau >= Reglages.NIVEAU_ULTIME.get(); }
+
+    /** Un point au niveau requis, puis un par niveau. */
+    public int pointsUltimes() {
+        int p = niveau - Reglages.NIVEAU_ULTIME.get() + 1;
+        for (int r : ultimes) p -= r;
+        return Math.max(0, p);
+    }
+
+    public boolean achetable(Ultime u) { return ultimesOuverts() && rang(u) < Ultime.RANG_MAX && pointsUltimes() > 0; }
+
+    public double degatsUltime(Ultime u) { return (u == Ultime.EXPLOSION ? Reglages.DEGATS_EXPLOSION : Reglages.DEGATS_FOUDRE).get() * bonusNiveau(); }
+
+    public double chanceParade() { return rang(Competence.PARADE) * Reglages.PARADE_PAR_RANG.get(); }
+
+    public double bonusLien() { return rang(Competence.LIEN) * Reglages.LIEN_PAR_RANG.get(); }
 
     public boolean a(Relique r) { return (reliques & 1 << r.ordinal()) != 0; }
 
@@ -99,6 +131,7 @@ public final class Donnees {
     void reinitialiser() {
         java.util.Arrays.fill(rangs, 0);
         java.util.Arrays.fill(ameliorations, 0);
+        java.util.Arrays.fill(ultimes, 0);
         attaque = 0;
         element = 0;
         magie = 0;
@@ -209,6 +242,14 @@ public final class Donnees {
         CompoundTag am = new CompoundTag();
         for (Amelioration a : Amelioration.values()) am.putInt(a.cle, rang(a));
         t.put("ameliorations", am);
+        CompoundTag ul = new CompoundTag();
+        for (Ultime u : Ultime.values()) ul.putInt(u.cle, rang(u));
+        t.put("ultimes", ul);
+        t.putInt("ultimesCoupes", ultimesCoupes);
+        if (ami != null) t.putUUID("ami", ami);
+        t.putString("amiNom", amiNom);
+        t.putInt("couleur", couleur);
+        t.putInt("effet", effet);
         return t;
     }
 
@@ -236,6 +277,13 @@ public final class Donnees {
         d.miroir = !t.getBoolean("deuxLibres");
         CompoundTag am = t.getCompound("ameliorations");
         for (Amelioration a : Amelioration.values()) d.ameliorations[a.ordinal()] = Math.max(0, Math.min(a.rangMax, am.getInt(a.cle)));
+        CompoundTag ul = t.getCompound("ultimes");
+        for (Ultime u : Ultime.values()) d.ultimes[u.ordinal()] = Math.max(0, Math.min(Ultime.RANG_MAX, ul.getInt(u.cle)));
+        d.ultimesCoupes = t.getInt("ultimesCoupes");
+        if (t.hasUUID("ami")) d.ami = t.getUUID("ami");
+        d.amiNom = t.getString("amiNom");
+        d.couleur = Math.floorMod(t.getInt("couleur"), NB_COULEURS);
+        d.effet = Math.floorMod(t.getInt("effet"), EFFETS.length);
         return d;
     }
 

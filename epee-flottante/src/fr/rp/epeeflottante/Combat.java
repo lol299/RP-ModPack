@@ -95,7 +95,16 @@ public final class Combat {
     /** Nuage de souffle du dragon pose au sol. */
     private record Souffle(Vec3 pos, int fin) {}
 
+    /** Pouvoir ultime en cours de propagation : creatures deja prises, et etapes restantes celle-ci comprise. */
+    private record Suite(int tick, Ultime type, LivingEntity cible, Vec3 de, java.util.Set<Integer> prises, int reste) {}
+
     private static final class Etat {
+        final List<Suite> suites = new ArrayList<>();
+        int prochaineExplosion, prochaineFoudre, prochaineParade;
+        /** Lien actif avec l'ami, et derniere cible de cette epee pour la lui montrer (en ticks du serveur). */
+        boolean lie;
+        LivingEntity visee;
+        int tickVisee, annonceLien, demandeLien;
         final List<Souffle> souffles = new ArrayList<>();
         int prochainSouffle, prochaineOnde;
         boolean journalEnvoye;
@@ -138,10 +147,10 @@ public final class Combat {
                 && j.canHarmPlayer(p);
     }
 
-    /** Jamais touches, quel que soit le mode. */
+    /** Jamais touches, quel que soit le mode. Le Shulker est un golem pour Minecraft, mais hostile. */
     private static boolean intouchable(ServerPlayer j, LivingEntity e) {
-        if (!e.isAlive() || e.isInvulnerable() || e instanceof Player p && !joueurAttaquable(j, p) || e instanceof AbstractVillager || e instanceof AbstractGolem
-                || e instanceof ArmorStand || e.getTags().contains(MARQUE) || e.getTags().contains(VEX_ALLIE) || j.isAlliedTo(e)) return true;
+        if (!e.isAlive() || e.isInvulnerable() || e instanceof Player p && !joueurAttaquable(j, p) || e instanceof AbstractVillager || e instanceof AbstractGolem && !(e instanceof Enemy)
+                || e instanceof ArmorStand || e.getTags().contains(MARQUE) || e.getTags().contains(VEX_ALLIE) || j.isAlliedTo(e) || e.getUUID().equals(etat(j).d.ami)) return true;
         if (e instanceof OwnableEntity o && o.getOwnerUUID() != null) return true;
         ResourceLocation id = ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
         for (String p : Reglages.PROTEGES.get()) if (p.equals(id.toString()) || p.equals(id.getNamespace() + ":*")) return true;
@@ -191,6 +200,11 @@ public final class Combat {
         if (s.agresseur != null && j.tickCount - s.tickAgresseur > MEMOIRE) s.agresseur = null;
         if (mode != Donnees.DEFENSE && s.frappee != null && atteignable(j, s.frappee, portee)) return s.frappee;
         if (mode != Donnees.ASSISTANCE && s.agresseur != null && atteignable(j, s.agresseur, portee)) return s.agresseur;
+        if (s.lie && mode != Donnees.DEFENSE) {
+            // La cible de l'ami passe avant la plus proche
+            Etat o = ETATS.get(s.d.ami);
+            if (o != null && o.visee != null && j.server.getTickCount() - o.tickVisee < 60 && autoAutorise(j, s, o.visee) && atteignable(j, o.visee, portee)) return o.visee;
+        }
         if (mode != Donnees.AUTO) return null;
         List<LivingEntity> proches = j.level().getEntitiesOfClass(LivingEntity.class, j.getBoundingBox().inflate(portee),
                 e -> e.distanceToSqr(j) <= portee * portee && autoAutorise(j, s, e));
@@ -222,6 +236,11 @@ public final class Combat {
         }
         if (s.finZone > 0 && j.tickCount >= s.finZone) finirZone(j, s);
         if (!s.souffles.isEmpty()) souffler(j, s);
+        if (!s.suites.isEmpty()) for (Suite x : List.copyOf(s.suites)) if (j.tickCount >= x.tick) {
+            s.suites.remove(x);
+            if (x.type == Ultime.EXPLOSION) exploser(j, s, x);
+            else arc(j, s, x);
+        }
         boolean actif = s.equipe && j.isAlive() && !j.isSpectator();
         if (!s.vex.isEmpty()) gererVex(j, s, actif);
         for (int l = 0; l < 2; l++) if (s.recharge[l] > 0) s.recharge[l]--;
@@ -290,7 +309,8 @@ public final class Combat {
             s.rechargeEveil[i] = INTERVALLE_EVEIL;
             Reseau.autour(j, new Reseau.Frappe(j.getId(), cible.getId(), Reseau.RICOCHET, (byte) (2 + i), INTERVALLE_EVEIL));
             son(j, j, SoundEvents.PLAYER_ATTACK_SWEEP, 0.08f, 1.8f);
-            s.impacts.add(new Impact(j.tickCount + VOL, cible, Reseau.RICOCHET, (float) (s.d.degats() * Reglages.EVEIL_DEGATS.get())));
+            s.impacts.add(new Impact(j.tickCount + VOL, cible, Reseau.RICOCHET, (float) (s.d.degats() * Reglages.EVEIL_DEGATS.get() * lien(s))));
+            viser(j, s, cible);
         }
     }
 
@@ -332,6 +352,124 @@ public final class Combat {
             s.prochaineOnde = j.tickCount + Reglages.DELAI_ONDE.get() * 20;
             onde(j, s, e);
         }
+    }
+
+    // ------------------------------------------------------------------ pouvoirs ultimes
+
+    private static boolean ciblable(ServerPlayer j, Etat s, LivingEntity e) { return magieAutorisee(j, s, e) || !intouchable(j, e) && (e == s.frappee || e == s.agresseur); }
+
+    /** Au tick suivant : on est peut-etre au milieu d'un coup en main sur la meme creature. */
+    private static void ultimes(ServerPlayer j, Etat s, LivingEntity e) {
+        if (s.d.actif(Ultime.EXPLOSION) && j.tickCount >= s.prochaineExplosion && j.getRandom().nextDouble() < Reglages.CHANCE_EXPLOSION.get()) {
+            s.prochaineExplosion = j.tickCount + (int) (Reglages.DELAI_EXPLOSION.get() * 20);
+            s.suites.add(new Suite(j.tickCount + 1, Ultime.EXPLOSION, e, e.getBoundingBox().getCenter(), new java.util.HashSet<>(), s.d.rang(Ultime.EXPLOSION)));
+        }
+        if (s.d.actif(Ultime.FOUDRE) && j.tickCount >= s.prochaineFoudre) {
+            s.prochaineFoudre = j.tickCount + (int) (Reglages.DELAI_FOUDRE.get() * 20);
+            s.suites.add(new Suite(j.tickCount + 1, Ultime.FOUDRE, e, j.position().add(0, 1.5, 0), new java.util.HashSet<>(), s.d.rang(Ultime.FOUDRE) * Reglages.CIBLES_FOUDRE.get()));
+        }
+    }
+
+    /** Passe a la creature la plus proche pas encore prise et visible depuis ce point. */
+    private static void propager(ServerPlayer j, Etat s, Suite x, Vec3 de, double distance, int delai) {
+        if (x.reste <= 1) return;
+        j.level().getEntitiesOfClass(LivingEntity.class, new AABB(de, de).inflate(distance),
+                        e -> !x.prises.contains(e.getId()) && e.getBoundingBox().getCenter().distanceToSqr(de) <= distance * distance && ciblable(j, s, e))
+                .stream().sorted(Comparator.comparingDouble(e -> e.getBoundingBox().getCenter().distanceToSqr(de)))
+                .filter(e -> j.level().clip(new ClipContext(de, e.getBoundingBox().getCenter(), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, j)).getType() == net.minecraft.world.phys.HitResult.Type.MISS)
+                .findFirst().ifPresent(e -> s.suites.add(new Suite(j.tickCount + delai, x.type, e, de, x.prises, x.reste - 1)));
+    }
+
+    /** Explosion sans degats de terrain, qui ne blesse que ce que l'epee a le droit d'attaquer. */
+    private static void exploser(ServerPlayer j, Etat s, Suite x) {
+        if (!j.isAlive() || x.cible.level() != j.level()) return;
+        Vec3 c = x.cible.getBoundingBox().getCenter();
+        double r = Reglages.RAYON_EXPLOSION.get();
+        x.prises.add(x.cible.getId());
+        ServerLevel monde = j.serverLevel();
+        monde.sendParticles(ParticleTypes.EXPLOSION, c.x, c.y, c.z, 4, r / 4, r / 6, r / 4, 0);
+        monde.sendParticles(ParticleTypes.FLAME, c.x, c.y, c.z, 24, 0.3, 0.3, 0.3, 0.12);
+        son(j, x.cible, SoundEvents.GENERIC_EXPLODE, 0.5f, 1.3f);
+        for (LivingEntity e : monde.getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r), e -> ciblable(j, s, e) && e.getBoundingBox().distanceToSqr(c) <= r * r))
+            blesser(j, e, (float) s.d.degatsUltime(Ultime.EXPLOSION));
+        propager(j, s, x, c, r * 2, 5);
+    }
+
+    private static void arc(ServerPlayer j, Etat s, Suite x) {
+        if (!j.isAlive() || x.cible.level() != j.level()) return;
+        Vec3 c = x.cible.getBoundingBox().getCenter();
+        x.prises.add(x.cible.getId());
+        Reseau.autour(j, new Reseau.Arc(x.de, c));
+        j.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK, c.x, c.y, c.z, 10, 0.3, 0.4, 0.3, 0.2);
+        son(j, x.cible, SoundEvents.LIGHTNING_BOLT_IMPACT, 0.3f, 1.8f);
+        if (ciblable(j, s, x.cible)) blesser(j, x.cible, (float) s.d.degatsUltime(Ultime.FOUDRE));
+        propager(j, s, x, c, Reglages.SAUT_FOUDRE.get(), 2);
+    }
+
+    // ------------------------------------------------------------------ parade et lien
+
+    /** @return vrai si une lame arrete ce coup */
+    private static boolean parer(ServerPlayer j, DamageSource source, float degats) {
+        Etat s = etat(j);
+        // Il faut une lame libre : celle du dos, ou la seconde quand la premiere est en main
+        if (!s.equipe || degats <= 0 || !s.d.a(Competence.PARADE) || s.enMain && !s.d.a(Competence.SECONDE) || !j.isAlive() || j.getAbilities().invulnerable
+                || j.invulnerableTime > 10 || j.tickCount < s.prochaineParade) return false;
+        Entity direct = source.getDirectEntity(), auteur = source.getEntity();
+        if (direct == null || auteur == null || auteur == j || direct != auteur && !(direct instanceof net.minecraft.world.entity.projectile.Projectile)
+                || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_SHIELD) || source.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION)) return false;
+        if (j.getRandom().nextDouble() >= s.d.chanceParade()) return false;
+        s.prochaineParade = j.tickCount + (int) (Reglages.DELAI_PARADE.get() * 20);
+        if (auteur instanceof LivingEntity e) {
+            s.agresseur = e;
+            s.tickAgresseur = j.tickCount;
+        }
+        int lame = j.tickCount < s.finEveil ? 2 : s.enMain ? 1 : 0;
+        Reseau.autour(j, new Reseau.Frappe(j.getId(), auteur.getId(), Reseau.PARADE, (byte) lame, 10));
+        Vec3 d = direct.position().subtract(j.position()).multiply(1, 0, 1).normalize().scale(0.8);
+        j.serverLevel().sendParticles(ParticleTypes.CRIT, j.getX() + d.x, j.getY() + 1.2, j.getZ() + d.z, 12, 0.15, 0.3, 0.15, 0.25);
+        son(j, j, SoundEvents.SHIELD_BLOCK, 0.8f, 1.5f);
+        return true;
+    }
+
+    private static double lien(Etat s) { return s.lie ? 1 + s.d.bonusLien() : 1; }
+
+    private static void viser(ServerPlayer j, Etat s, LivingEntity e) {
+        s.visee = e;
+        s.tickVisee = j.server.getTickCount();
+    }
+
+    /** Les deux joueurs se sont choisis, portent leur epee et sont proches. */
+    private static boolean lienActif(ServerPlayer j, Etat s, boolean equipe) {
+        if (!equipe || s.d.ami == null || !s.d.a(Competence.LIEN) || !j.isAlive() || !(j.level().getPlayerByUUID(s.d.ami) instanceof ServerPlayer a) || !a.isAlive() || a.isSpectator()) return false;
+        Etat o = ETATS.get(s.d.ami);
+        // Un peu de marge pour ne pas couper et remettre le lien sans arret
+        double portee = Reglages.LIEN_DISTANCE.get() + (s.lie ? 3 : 0);
+        return o != null && o.equipe && o.d.a(Competence.LIEN) && j.getUUID().equals(o.d.ami) && a.distanceToSqr(j) <= portee * portee;
+    }
+
+    static void lier(ServerPlayer j, UUID ami) {
+        Etat s = etat(j);
+        if (java.util.Objects.equals(ami, s.d.ami)) return;
+        if (ami == null) {
+            s.d.ami = null;
+            s.d.amiNom = "";
+        } else {
+            ServerPlayer a = j.server.getPlayerList().getPlayer(ami);
+            if (a == null || a == j || !s.d.a(Competence.LIEN)) return;
+            s.d.ami = ami;
+            s.d.amiNom = a.getGameProfile().getName();
+            String moi = j.getGameProfile().getName();
+            boolean mutuel = j.getUUID().equals(etat(a).d.ami);
+            j.sendSystemMessage(Component.literal(mutuel ? "Ton épée est liée à celle de " + s.d.amiNom + "." : "En attente : " + s.d.amiNom + " doit te choisir aussi (menu de l'épée, onglet Cibles).").withStyle(ChatFormatting.AQUA));
+            // Pas plus d'une demande toutes les 10 s
+            if (j.server.getTickCount() >= s.demandeLien) {
+                s.demandeLien = j.server.getTickCount() + 200;
+                a.sendSystemMessage(Component.literal(mutuel ? "Ton épée est liée à celle de " + moi + "."
+                        : moi + " veut lier son épée à la tienne. Choisis son nom dans le menu de l'épée, onglet Cibles.").withStyle(ChatFormatting.AQUA));
+            }
+        }
+        verifierEquipement(j, s);
+        enregistrer(j, s);
     }
 
     private static void souffler(ServerPlayer j, Etat s) {
@@ -475,7 +613,8 @@ public final class Combat {
     }
 
     private static void attaquer(ServerPlayer j, Etat s, LivingEntity cible, int lame) {
-        float degats = (float) (s.d.degats() * s.d.facteurDegats() * (lame == 1 ? 0.5 : 1));
+        float degats = (float) (s.d.degats() * s.d.facteurDegats() * (lame == 1 ? 0.5 : 1) * lien(s));
+        viser(j, s, cible);
         int type = s.d.attaque;
         Reseau.autour(j, new Reseau.Frappe(j.getId(), cible.getId(), (byte) type, (byte) lame, s.d.intervalle()));
         son(j, j, type == 1 ? SoundEvents.ILLUSIONER_CAST_SPELL : SoundEvents.PLAYER_ATTACK_SWEEP, type == Reseau.RICOCHET ? 0.15f : 0.35f, 1.6f);
@@ -494,6 +633,7 @@ public final class Combat {
         blesser(j, p.cible, p.degats);
         elementaire(j, s, p.cible);
         reliques(j, s, p.cible);
+        ultimes(j, s, p.cible);
         son(j, p.cible, SoundEvents.PLAYER_ATTACK_CRIT, 0.4f, 1.4f);
     }
 
@@ -728,6 +868,10 @@ public final class Combat {
     /** Les crocs invoques ne blessent ni joueurs, ni villageois, ni animaux ; les vex allies ne craignent aucun joueur. */
     @SubscribeEvent
     public static void attaque(LivingAttackEvent ev) {
+        if (ev.getEntity() instanceof ServerPlayer j && parer(j, ev.getSource(), ev.getAmount())) {
+            ev.setCanceled(true);
+            return;
+        }
         // Balayage de l'epee tenue en main, fleches, explosions... : tout ce qui vient d'un joueur ou d'une autre invocation
         Entity auteur = ev.getSource().getEntity();
         if (ev.getEntity() instanceof Vex v && v.getTags().contains(MARQUE)
@@ -766,6 +910,8 @@ public final class Combat {
                 if (!intouchable(j, ev.getEntity())) {
                     elementaire(j, s, ev.getEntity());
                     reliques(j, s, ev.getEntity());
+                    ultimes(j, s, ev.getEntity());
+                    viser(j, s, ev.getEntity());
                 }
             }
             s.frappee = ev.getEntity();
@@ -803,6 +949,8 @@ public final class Combat {
             j.sendSystemMessage(Component.literal("Ton épée passe au niveau " + s.d.niveau + " ! ").withStyle(ChatFormatting.GOLD)
                     .append(Component.literal(s.d.niveau <= Reglages.NIVEAU_MAX.get() || s.d.pointsLibres() > 0 ? s.d.pointsLibres() + " point(s) à dépenser."
                             : "Dégâts +" + Math.round((s.d.bonusNiveau() - 1) * 100) + " %.").withStyle(ChatFormatting.YELLOW)));
+            if (s.d.pointsUltimes() > 0) j.sendSystemMessage(Component.literal(niveauAvant < Reglages.NIVEAU_ULTIME.get() ? "Un nouvel onglet apparaît dans le menu de l'épée : Ultime."
+                    : s.d.pointsUltimes() + " point(s) ultime(s) à dépenser.").withStyle(ChatFormatting.LIGHT_PURPLE));
             son(j, j, SoundEvents.PLAYER_LEVELUP, 0.6f, 1.4f);
         }
         souvenirs(j, s, e, niveauAvant);
@@ -817,7 +965,7 @@ public final class Combat {
 
     // ------------------------------------------------------------------ synchronisation
 
-    private static Reseau.Perso perso(Etat s) { return new Reseau.Perso(s.d.ecrire(false), s.equipe, s.rechargeMagie, s.rechargeTotale); }
+    private static Reseau.Perso perso(Etat s) { return new Reseau.Perso(s.d.ecrire(false), s.equipe, s.rechargeMagie, s.rechargeTotale, s.lie); }
 
     private static void enregistrer(ServerPlayer j, Etat s) {
         s.d.sauver(j);
@@ -840,10 +988,20 @@ public final class Combat {
         // Le skin est note sur l'objet pour que tout le monde le voie en main
         CuriosApi.getCuriosInventory(j).ifPresent(c -> c.findFirstCurio(EpeeFlottante.EPEE.get()).ifPresent(r -> EpeeItem.habiller(r.stack(), s.d.skin, s.d.ame.nom)));
         if (s.enMain) EpeeItem.habiller(j.getMainHandItem(), s.d.skin, s.d.ame.nom);
-        Reseau.Visuel v = new Reseau.Visuel(j.getUUID(), equipe, s.enMain, s.d.a(Competence.SECONDE), (byte) s.d.element, s.d.poses(), s.d.skin);
+        boolean lie = lienActif(j, s, equipe);
+        if (lie != s.lie) {
+            s.lie = lie;
+            Reseau.a(j, perso(s));
+            if (lie && j.server.getTickCount() >= s.annonceLien) {
+                s.annonceLien = j.server.getTickCount() + 1200;
+                j.displayClientMessage(Component.literal("Épées liées avec " + s.d.amiNom + " : dégâts +" + Math.round(s.d.bonusLien() * 100) + " %").withStyle(ChatFormatting.AQUA), true);
+                son(j, j, SoundEvents.AMETHYST_BLOCK_CHIME, 0.8f, 1.2f);
+            }
+        }
+        Reseau.Visuel v = new Reseau.Visuel(j.getUUID(), equipe, s.enMain, s.d.a(Competence.SECONDE), (byte) s.d.element, (byte) s.d.couleur, (byte) s.d.effet, s.d.poses(), s.d.skin);
         bonus(j, Attributes.MOVEMENT_SPEED, VITESSE, equipe ? s.d.vitesse() : 0, AttributeModifier.Operation.MULTIPLY_BASE);
         // Valeurs de base du joueur : 1 degat, 4 coups par seconde
-        bonus(j, Attributes.ATTACK_DAMAGE, DEGATS_MAIN, s.enMain ? s.d.degatsMain() - 1 : 0, AttributeModifier.Operation.ADDITION);
+        bonus(j, Attributes.ATTACK_DAMAGE, DEGATS_MAIN, s.enMain ? s.d.degatsMain() * lien(s) - 1 : 0, AttributeModifier.Operation.ADDITION);
         bonus(j, Attributes.ATTACK_SPEED, CADENCE_MAIN, s.enMain ? s.d.vitesseMain() - 4 : 0, AttributeModifier.Operation.ADDITION);
         bonus(j, ForgeMod.ENTITY_REACH.get(), ALLONGE_MAIN, s.enMain ? s.d.allonge() : 0, AttributeModifier.Operation.ADDITION);
         if (!s.journalEnvoye || equipe && s.d.ame.naissance < 0) {
@@ -871,6 +1029,9 @@ public final class Combat {
             s.finEveil = 0;
             s.souffles.clear();
             s.prochainSouffle = s.prochaineOnde = 0;
+            s.suites.clear();
+            s.prochaineExplosion = s.prochaineFoudre = s.prochaineParade = 0;
+            s.visee = null;
             s.chaine[0] = s.chaine[1] = null;
             s.frappee = s.agresseur = null;
         }
@@ -957,6 +1118,23 @@ public final class Combat {
                     noter(j, s, "Elle absorbe " + r.journal + ".", null);
                     son(j, j, SoundEvents.TOTEM_USE, 0.5f, 0.7f);
                 }
+            }
+            case Reseau.ULTIME -> {
+                if (v < 0 || v >= Ultime.values().length || !d.achetable(Ultime.values()[v])) return;
+                d.ultimes[v]++;
+                son(j, j, SoundEvents.TOTEM_USE, 0.4f, 1.4f);
+            }
+            case Reseau.ULTIME_COUPER -> {
+                if (v < 0 || v >= Ultime.values().length || d.ultimes[v] == 0) return;
+                d.ultimesCoupes ^= 1 << v;
+            }
+            case Reseau.COULEUR -> {
+                if (v < 0 || v >= Donnees.NB_COULEURS) return;
+                d.couleur = v;
+            }
+            case Reseau.EFFET -> {
+                if (v < 0 || v >= Donnees.EFFETS.length || d.niveau < Donnees.EFFETS_NIVEAU[v]) return;
+                d.effet = v;
             }
             case Reseau.POSE -> {
                 // 0-11 : reglage x 1000 + valeur + 500 ; 12 : miroir ; 13 : tout remettre a zero

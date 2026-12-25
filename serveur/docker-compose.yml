@@ -34,7 +34,7 @@ services:
       # MAX_MEMORY doit rester sous la RAM LIBRE de la machine (ou de la VM/LXC) moins ~2 Go,
       # sinon Linux tue Java au demarrage ("Killed", code 137).
       INIT_MEMORY: "2G"
-      MAX_MEMORY: "8G"
+      MAX_MEMORY: "6G"
       USE_AIKAR_FLAGS: "true"
 
       # --- Joueurs ----------------------------------------------------------------

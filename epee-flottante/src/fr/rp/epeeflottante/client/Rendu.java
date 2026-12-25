@@ -57,7 +57,7 @@ final class Rendu {
             this.dernier = cible.getBoundingBox().getCenter();
         }
 
-        int fin() { return type == Reseau.RICOCHET ? duree + 8 : FIN; }
+        int fin() { return type == Reseau.RICOCHET ? duree + 8 : type == Reseau.PARADE ? 10 : FIN; }
 
         Vec3 centre(float pt) {
             if (!cible.isRemoved()) dernier = cible.getPosition(pt).add(0, cible.getBbHeight() * 0.55, 0);
@@ -70,6 +70,105 @@ final class Rendu {
     private record Foudre(Vec3 pos, int debut, long graine) {}
 
     private static final List<Foudre> FOUDRES = new ArrayList<>();
+
+    private record Arc(Vec3 de, Vec3 a, int debut) {}
+
+    private static final List<Arc> ARCS = new ArrayList<>();
+
+    static void arc(Vec3 de, Vec3 a) { ARCS.add(new Arc(de, a, Client.ticks)); }
+
+    /** Couleurs de trainee ; la premiere suit l'element, ou fait un arc-en-ciel sans element. */
+    static final int[] COULEURS = {0, 0xFFFFFF, 0xFF3B30, 0xFF8A1E, 0xFFD23C, 0x5BE04A, 0x36E0E0, 0x3C7BFF, 0xA24BFF, 0xFF6FC4};
+    static final String[] NOMS_COULEURS = {"Automatique (élément ou arc-en-ciel)", "Blanc", "Rouge", "Orange", "Or", "Vert", "Cyan", "Bleu", "Violet", "Rose"};
+
+    static int teinte(int couleur, int element, float temps) {
+        if (couleur > 0 && couleur < COULEURS.length) return COULEURS[couleur];
+        return element > 0 && element < 4 ? EcranEpee.COULEURS_ELEMENTS[element] : Mth.hsvToRgb(Mth.frac(temps * 0.13f), 0.55f, 1);
+    }
+
+    private static net.minecraft.core.particles.ParticleOptions particule(int effet, int teinte) {
+        return switch (effet) {
+            case 1 -> null;
+            case 2 -> net.minecraft.core.particles.ParticleTypes.FLAME;
+            case 3 -> net.minecraft.core.particles.ParticleTypes.SNOWFLAKE;
+            case 4 -> net.minecraft.core.particles.ParticleTypes.CHERRY_LEAVES;
+            case 5 -> net.minecraft.core.particles.ParticleTypes.NOTE;
+            case 6 -> net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME;
+            case 7 -> net.minecraft.core.particles.ParticleTypes.END_ROD;
+            default -> new DustParticleOptions(new Vector3f((teinte >> 16 & 255) / 255f, (teinte >> 8 & 255) / 255f, (teinte & 255) / 255f), 0.8f);
+        };
+    }
+
+    /** Ruban de lumiere derriere une lame en vol : sa place d'il y a quelques instants se recalcule, rien n'est memorise. */
+    private static void trainee(PoseStack pile, VertexConsumer c, Vec3 camera, AbstractClientPlayer j, Client.Lame l, int i, Vol v, float pt, boolean moi) {
+        Matrix4f m = pile.last().pose();
+        Vec3 haut = null, bas = null, milieu = null, bord = null;
+        final int n = 14;
+        for (int k = 0; k <= n; k++) {
+            float t = pt - k * 0.35f;
+            if (Client.ticks + t < v.debut) return;
+            Place p = placer(j, l, i, t);
+            if (v.type == 1) p = projectile(p, v, t);
+            if (p == null || moi && p.pos.distanceToSqr(camera) < 1.4) {
+                haut = milieu = null;
+                continue;
+            }
+            Vector3f d = p.sens.transform(new Vector3f(0, 1, 0));
+            Vec3 lame = new Vec3(d.x, d.y, d.z), h = p.pos.add(lame.scale(0.55)).subtract(camera), b = p.pos.add(lame.scale(-0.1)).subtract(camera);
+            if (haut != null) {
+                int c1 = teinte(l.couleur, l.element, Client.ticks + t + 0.35f), c2 = teinte(l.couleur, l.element, Client.ticks + t);
+                float a1 = 0.55f * (1 - (k - 1f) / n), a2 = 0.55f * (1 - (float) k / n);
+                // Le bord bas est transparent : la trainee s'efface vers la garde
+                sommets(m, c, new Vec3[]{haut, bas, b, h}, new int[]{c1, c1, c2, c2}, new float[]{a1, 0, 0, a2});
+            }
+            // Coeur lumineux tourne vers la camera : visible meme quand la lame vole pointe en avant
+            Vec3 o = p.pos.subtract(camera);
+            if (milieu != null) {
+                Vec3 cote = o.subtract(milieu).cross(o);
+                if (cote.lengthSqr() > 1e-8) {
+                    float e1 = 1 - (k - 1f) / n, e2 = 1 - (float) k / n;
+                    cote = cote.normalize().scale(0.16);
+                    Vec3 ici = cote.scale(e2), la = bord == null ? cote.scale(e1) : bord;
+                    int c1 = teinte(l.couleur, l.element, Client.ticks + t + 0.35f), c2 = teinte(l.couleur, l.element, Client.ticks + t);
+                    sommets(m, c, new Vec3[]{milieu.subtract(la), milieu.add(la), o.add(ici), o.subtract(ici)}, new int[]{c1, c1, c2, c2}, new float[]{0.8f * e1, 0.8f * e1, 0.8f * e2, 0.8f * e2});
+                    bord = ici;
+                }
+            } else bord = null;
+            milieu = o;
+            haut = h;
+            bas = b;
+        }
+    }
+
+    /** Quadrilatere visible des deux cotes. */
+    private static void sommets(Matrix4f m, VertexConsumer c, Vec3[] p, int[] t, float[] a) {
+        for (int k = 0; k < 8; k++) {
+            int i = k < 4 ? k : 7 - k;
+            c.vertex(m, (float) p[i].x, (float) p[i].y, (float) p[i].z).color(t[i] >> 16 & 255, t[i] >> 8 & 255, t[i] & 255, (int) (a[i] * 255)).endVertex();
+        }
+    }
+
+    /** Eclair brise entre deux points. */
+    private static void dessinerArc(PoseStack pile, VertexConsumer c, Vec3 camera, Arc f, float pt) {
+        float vie = (Client.ticks + pt - f.debut) / 8;
+        if (vie >= 1) return;
+        Vec3 d = f.a.subtract(f.de);
+        if (d.lengthSqr() < 1e-4) return;
+        Random h = new Random(f.a.hashCode() * 31L + f.debut + (Client.ticks - f.debut) / 2);
+        Vec3 u = d.normalize(), x = (Math.abs(u.y) < 0.9 ? u.cross(HAUT) : u.cross(new Vec3(1, 0, 0))).normalize(), y = u.cross(x);
+        int n = Math.max(3, (int) (d.length() / 0.7));
+        Matrix4f m = pile.last().pose();
+        Vec3 avant = f.de.subtract(camera);
+        for (int k = 1; k <= n; k++) {
+            double e = k == n ? 0 : 0.5;
+            Vec3 p = f.de.add(d.scale((double) k / n)).add(x.scale((h.nextDouble() - 0.5) * e)).add(y.scale((h.nextDouble() - 0.5) * e)).subtract(camera);
+            for (double l : new double[]{0.03, 0.1}) for (Vec3 cote : new Vec3[]{x.scale(l), y.scale(l)}) {
+                float a = (1 - vie) * (l < 0.05 ? 0.95f : 0.35f);
+                sommets(m, c, new Vec3[]{avant.subtract(cote), avant.add(cote), p.add(cote), p.subtract(cote)}, new int[]{0xA6D8FF, 0xA6D8FF, 0xA6D8FF, 0xA6D8FF}, new float[]{a, a, a, a});
+            }
+            avant = p;
+        }
+    }
 
     static void foudre(Vec3 pos) { FOUDRES.add(new Foudre(pos, Client.ticks, pos.hashCode() * 31L + Client.ticks)); }
 
@@ -179,6 +278,14 @@ final class Rendu {
         if (v == null) return r;
         float u = Client.ticks + pt - v.debut;
         if (u >= v.fin() || u < 0) return r;
+        if (v.type == Reseau.PARADE) {
+            // La lame se dresse en travers, entre le joueur et l'agresseur
+            Vec3 d = v.centre(pt).subtract(j.getPosition(pt)).multiply(1, 0, 1);
+            d = d.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : d.normalize();
+            float s = u < 2 ? doux(u / 2) : doux((10 - u) / 4);
+            Place garde = new Place(j.getPosition(pt).add(d.scale(0.85)).add(0, 1.15, 0), orienter(d.cross(HAUT).scale(0.7).add(HAUT), d));
+            return new Place(r.pos.lerp(garde.pos, s), new Quaternionf(r.sens).slerp(garde.sens, s));
+        }
         if (v.type == Reseau.RICOCHET) return ricochet(r, v, i, u, v.centre(pt));
         Vec3 but = v.centre(pt), depart = v.type == 1 ? r.pos.add(0, 0.9, 0) : r.pos;
         Vec3 d = but.subtract(depart);
@@ -220,6 +327,7 @@ final class Rendu {
 
     static void tick(Minecraft mc) {
         FOUDRES.removeIf(f -> Client.ticks - f.debut > 8);
+        ARCS.removeIf(f -> Client.ticks - f.debut > 8);
         for (AbstractClientPlayer j : mc.level.players()) {
             Client.Lame l = Client.LAMES.get(j.getUUID());
             if (!visible(j, l)) continue;
@@ -233,11 +341,12 @@ final class Rendu {
                 Place p = placer(j, l, i, 0), tir = projectile(p, v, 0);
                 Vec3 ou = tir == null ? p.pos : tir.pos;
                 if (v.type == 1 && tir == null) continue;
-                int c = l.element == 0 ? Mth.hsvToRgb((Client.ticks * 13 % 100) / 100f, 0.55f, 1) : EcranEpee.COULEURS_ELEMENTS[l.element];
-                Vector3f couleur = new Vector3f((c >> 16 & 255) / 255f, (c >> 8 & 255) / 255f, (c & 255) / 255f);
-                for (int k = 0; k < 2; k++)
-                    mc.level.addParticle(new DustParticleOptions(couleur, 0.8f), ou.x + mc.level.random.nextGaussian() * 0.12,
-                            ou.y + mc.level.random.nextGaussian() * 0.12, ou.z + mc.level.random.nextGaussian() * 0.12, 0, 0, 0);
+                var grain = particule(l.effet, teinte(l.couleur, l.element, Client.ticks));
+                // Une note ou un petale se voit bien plus qu'une etincelle
+                int combien = grain == null || (l.effet == 4 || l.effet == 5) && Client.ticks % 2 != 0 ? 0 : l.effet == 0 ? 2 : 1;
+                for (int k = 0; k < combien; k++)
+                    mc.level.addParticle(grain, ou.x + mc.level.random.nextGaussian() * 0.12,
+                            ou.y + mc.level.random.nextGaussian() * 0.12, ou.z + mc.level.random.nextGaussian() * 0.12, l.effet == 5 ? mc.level.random.nextDouble() : 0, 0, 0);
             }
         }
     }
@@ -263,8 +372,13 @@ final class Rendu {
                 dessiner(mc, pile, tampon, camera, p, l.skin, i < 2 || vraie(l, i - 2) ? 0.95f : 0.95f * Math.max(0.01f, eclosion(l, pt)));
                 Place tir = l.vols[i] == null ? null : projectile(p, l.vols[i], pt);
                 if (tir != null) dessiner(mc, pile, tampon, camera, tir, l.skin, 0.65f);
+                if (l.vols[i] != null) trainee(pile, tampon.getBuffer(RenderType.lightning()), camera, j, l, i, l.vols[i], pt, moi);
                 dessine = true;
             }
+        }
+        for (Arc f : ARCS) {
+            dessinerArc(pile, tampon.getBuffer(RenderType.lightning()), camera, f, ev.getPartialTick());
+            dessine = true;
         }
         for (Foudre f : FOUDRES) {
             eclair(pile, tampon.getBuffer(RenderType.lightning()), camera, f, ev.getPartialTick());

@@ -25,7 +25,9 @@ public enum Competence {
     EVEIL_PLUS("eveil_plus", 0, 3, 1, 50, 236, 28, "EVEIL", "Éveil prolongé", "Les 9 lames restent plus longtemps."),
     CRIT_CHANCE("crit_chance", 0, 5, 1, 10, 188, -28, "CADENCE", "Œil vif", "Taux critique : l'épée et ses sorts ont une chance de porter un coup critique."),
     CRIT_DEGATS("crit_degats", 0, 5, 1, 15, 236, -28, "CRIT_CHANCE", "Coup fatal", "Dégâts critiques : tes coups critiques font encore plus mal."),
-    BUTIN("butin", 1, 5, 1, 10, 142, 46, "VITESSE", "Pilleur", "Les créatures tuées laissent plus de butin. Ni les boss, ni l'équipement ne comptent.");
+    BUTIN("butin", 1, 5, 1, 10, 142, 46, "VITESSE", "Pilleur", "Les créatures tuées laissent plus de butin. Ni les boss, ni l'équipement ne comptent."),
+    PARADE("parade", 1, 5, 1, 10, 160, -42, "VITESSE", "Parade", "L'épée dans ton dos bloque parfois un coup ou un projectile à ta place."),
+    LIEN("lien", 1, 3, 1, 15, 200, 0, "PORTEE", "Lien", "Lie ton épée à celle d'un ami (onglet Cibles). Côte à côte, vos épées visent la même cible et frappent plus fort.");
 
     /** Direction de chaque branche autour du pentagone, en degres (0 = droite, sens horaire). */
     public static final int[] ANGLES = {-90, 198, -18, 54, 126};

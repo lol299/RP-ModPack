@@ -51,6 +51,8 @@ public final class Client {
     static int ticks;
     /** Recharge de la magie, en ticks. */
     static int recharge, rechargeTotale;
+    /** L'ami du lien est a cote. */
+    static boolean lie;
     private static final int COMBAT = 60;
     /** Tick jusqu'auquel mes epees sont considerees en train d'attaquer. */
     private static int finCombat;
@@ -64,7 +66,7 @@ public final class Client {
 
     static final class Lame {
         boolean equipe, enMain, seconde;
-        int element, debutEveil, finEveil;
+        int element, couleur, effet, debutEveil, finEveil;
         java.util.List<Integer> poses = new Donnees().poses();
         ItemStack skin = ItemStack.EMPTY;
         final Rendu.Vol[] vols = new Rendu.Vol[2 + Combat.LAMES_EVEIL];
@@ -101,6 +103,7 @@ public final class Client {
         equipe = m.equipe();
         recharge = m.recharge();
         rechargeTotale = m.rechargeTotale();
+        lie = m.lie();
     }
 
     public static void journal(Reseau.Journal m) {
@@ -115,6 +118,8 @@ public final class Client {
         l.enMain = m.enMain();
         l.seconde = m.seconde();
         l.element = m.element();
+        l.couleur = m.couleur();
+        l.effet = m.effet();
         l.poses = m.poses();
         l.skin = apparence(m.skin());
     }
@@ -132,6 +137,8 @@ public final class Client {
     }
 
     public static void foudre(Reseau.Foudre m) { Rendu.foudre(new Vec3(m.x(), m.y(), m.z())); }
+
+    public static void arc(Reseau.Arc m) { Rendu.arc(m.de(), m.a()); }
 
     /** Le clic droit doit-il lancer un sort ? (sinon il reste libre pour le bouclier) */
     public static boolean sortPret() { return donnees.magie > 0 && recharge <= 0; }
@@ -211,6 +218,7 @@ public final class Client {
         finCombat = 0;
         donnees = new Donnees();
         equipe = false;
+        lie = false;
     }
 
     private Client() {}

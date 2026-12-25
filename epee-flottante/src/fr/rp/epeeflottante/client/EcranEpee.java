@@ -36,10 +36,11 @@ final class EcranEpee extends Screen {
     private static final int L = 316, H = 206;
     private static final int FOND = 0xF217141D, CREUX = 0xFF0E0C13, BORD = 0xFF3B3446, OR = 0xFFE0B354, TEXTE = 0xFFEDE6D8,
             GRIS = 0xFF9A92A6, VERT = 0xFF79C86B, SOMBRE = 0xFF5E576A;
-    private static final String[] ONGLETS = {"Épée", "Arbre", "Âme", "Cibles", "Comportement"};
+    private static final String[] ONGLETS = {"Épée", "Arbre", "Âme", "Cibles", "Comportement", "Ultime"};
     static final ItemLike[] ICONES = {Items.IRON_SWORD, Items.CLOCK, Items.DIAMOND_SWORD, Items.FEATHER, Items.SPYGLASS,
             Items.ARROW, Items.NAUTILUS_SHELL, Items.SLIME_BALL, Items.LIGHTNING_ROD, Items.BONE, Items.TOTEM_OF_UNDYING,
-            Items.BLAZE_POWDER, Items.PACKED_ICE, Items.SPIDER_EYE, Items.FIRE_CHARGE, Items.BLUE_ICE, Items.FERMENTED_SPIDER_EYE, Items.NETHER_STAR, Items.GLOWSTONE_DUST, Items.TARGET, Items.DIAMOND_AXE, Items.CHEST};
+            Items.BLAZE_POWDER, Items.PACKED_ICE, Items.SPIDER_EYE, Items.FIRE_CHARGE, Items.BLUE_ICE, Items.FERMENTED_SPIDER_EYE, Items.NETHER_STAR, Items.GLOWSTONE_DUST, Items.TARGET, Items.DIAMOND_AXE, Items.CHEST, Items.SHIELD, Items.LEAD};
+    private static final ItemLike[] ICONES_ULTIMES = {Items.TNT, Items.TRIDENT};
     private static final ItemLike[] ICONES_RUNES = {Items.SUGAR, Items.REDSTONE, Items.AMETHYST_SHARD};
     private static final int RUNE = 0xFFB07CF0;
     /** Une couleur par branche : lame, vent, attaques, magie, elements. */
@@ -77,7 +78,7 @@ final class EcranEpee extends Screen {
     private net.minecraft.client.gui.components.EditBox champNom;
     private int defile;
     /** Reglage de l'orientation : ouvert, lame choisie, curseur tenu (-1 = aucun), angle de vue. */
-    private boolean reglage;
+    private boolean reglage, styles, choixAmi;
     private int lame, curseur = -1;
     private float vueDos = 20;
     private static final String[] AXES = {"X  gauche / droite", "Y  bas / haut", "Z  près / loin", "X  bascule", "Y  pivot", "Z  inclinaison"};
@@ -141,13 +142,16 @@ final class EcranEpee extends Screen {
         if (onglet != 2 && champNom.isFocused()) setFocused(null);
         Donnees d = Client.donnees;
         cadre(g, x0, y0, L, H, FOND, OR);
-        for (int i = 0; i < 5; i++) {
-            int l = L / 5, x = x0 + i * l + (i == 0 ? 1 : 0), n = i;
+        // Le sixieme onglet n'apparait qu'au niveau 50
+        int nb = d.ultimesOuverts() ? 6 : 5;
+        if (onglet >= nb) onglet = 0;
+        for (int i = 0; i < nb; i++) {
+            int l = L / nb, x = x0 + i * l + (i == 0 ? 1 : 0), n = i;
             boolean actif = i == onglet;
-            g.fill(x, y0 + 1, x0 + (i == 4 ? L - 1 : (i + 1) * l), y0 + 20, actif ? 0xFF2C2537 : CREUX);
-            if (actif) g.fill(x, y0 + 18, x0 + (i == 4 ? L - 1 : (i + 1) * l), y0 + 20, OR);
+            g.fill(x, y0 + 1, x0 + (i == nb - 1 ? L - 1 : (i + 1) * l), y0 + 20, actif ? 0xFF2C2537 : CREUX);
+            if (actif) g.fill(x, y0 + 18, x0 + (i == nb - 1 ? L - 1 : (i + 1) * l), y0 + 20, OR);
             float e = Math.min(1, (l - 6f) / font.width(ONGLETS[i]));
-            petit(g, ONGLETS[i], x0 + i * l + (l - font.width(ONGLETS[i]) * e) / 2, y0 + 10 - 4 * e, e, actif ? OR : GRIS);
+            petit(g, ONGLETS[i], x0 + i * l + (l - font.width(ONGLETS[i]) * e) / 2, y0 + 10 - 4 * e, e, actif ? OR : i == 5 ? 0xFFD58CFF : GRIS);
             zone(x0 + i * l, y0, l, 20, () -> onglet = n);
         }
         switch (onglet) {
@@ -155,7 +159,8 @@ final class EcranEpee extends Screen {
             case 1 -> arbre(g, d, mx, my);
             case 2 -> ame(g, d);
             case 3 -> cibles(g, d);
-            default -> comportement(g, d);
+            case 4 -> comportement(g, d);
+            default -> ultime(g, d);
         }
         super.render(g, mx, my, pt);
         for (Zone z : zones) if (!glisse && !z.bulle.isEmpty() && z.contient(mx, my)) {
@@ -171,6 +176,10 @@ final class EcranEpee extends Screen {
             orientation(g, d);
             return;
         }
+        if (styles) {
+            trainees(g, d);
+            return;
+        }
         int x = x0 + 8, y = y0 + 27;
         cadre(g, x, y, 100, 94, CREUX, BORD);
         if (!tourne) angle += pt * 1.2f;
@@ -179,7 +188,8 @@ final class EcranEpee extends Screen {
         modele(g, skin, x + 50, y + 41, 56);
         g.disableScissor();
         if (!d.ame.nom.isEmpty()) petit(g, d.ame.nom, x + 50 - font.width(d.ame.nom) * Math.min(0.75f, 94f / font.width(d.ame.nom)) / 2, y + 3, Math.min(0.75f, 94f / font.width(d.ame.nom)), 0xFFE58CFF);
-        bouton(g, x + 3, y + 79, 94, 12, "Orientation", false, true, () -> reglage = true, t("Règle la place et l'angle des épées dans ton dos."));
+        bouton(g, x + 3, y + 79, 46, 12, "Orientation", false, true, () -> reglage = true, t("Règle la place et l'angle des épées dans ton dos."));
+        bouton(g, x + 51, y + 79, 46, 12, "Traînée", false, true, () -> styles = true, t("Choisis la couleur et les effets de la traînée des épées."));
 
         int ix = x0 + 118, iy = y0 + 29, il = L - 118 - 10;
         g.drawString(font, "Niveau " + d.niveau, ix, iy, OR);
@@ -311,6 +321,86 @@ final class EcranEpee extends Screen {
         g.disableScissor();
         defile = Mth.clamp(defile, 0, Math.max(0, total - jh + 8));
         if (a.journal.isEmpty()) g.drawCenteredString(font, "Aucun souvenir", jx + jl / 2, jy + 70, SOMBRE);
+    }
+
+    // ------------------------------------------------------------------ trainees
+
+    private void trainees(GuiGraphics g, Donnees d) {
+        int x = x0 + 8, y = y0 + 27, ix = x0 + 116;
+        cadre(g, x, y, 100, 165, CREUX, BORD);
+        // Apercu : la lame tourne et laisse sa trainee
+        float t = Client.ticks + minecraft.getFrameTime();
+        for (int k = 40; k > 0; k--) {
+            float a = t * 0.16f - k * 0.045f, f = 1 - k / 40f;
+            int c = Rendu.teinte(d.couleur, d.element, t - k * 0.25f) & 0xFFFFFF, px = x + 50 + Math.round(34 * Mth.cos(a)), py = y + 80 + Math.round(34 * Mth.sin(a)), r = 1 + Math.round(4 * f);
+            g.fill(px - r, py - r, px + r, py + r, (int) (150 * f) << 24 | c);
+        }
+        float a = t * 0.16f;
+        PoseStack m = g.pose();
+        m.pushPose();
+        m.translate(x + 50 + 34 * Mth.cos(a), y + 80 + 34 * Mth.sin(a), 150);
+        m.mulPose(Axis.ZP.rotation(a + Mth.HALF_PI));
+        m.scale(1.7f, 1.7f, 1);
+        g.renderItem(Client.apparence(d.skin), -8, -8);
+        m.popPose();
+
+        g.drawString(font, "Couleur", ix, y0 + 28, OR);
+        for (int i = 0; i < Donnees.NB_COULEURS; i++) {
+            int n = i, cx = ix + i % 5 * 38, cy = y0 + 40 + i / 5 * 21;
+            cadre(g, cx, cy, 35, 18, CREUX, d.couleur == i ? OR : BORD);
+            for (int k = 0; k < 31; k++) g.fill(cx + 2 + k, cy + 2, cx + 3 + k, cy + 16, 0xFF000000 | (i == 0 && d.element == 0 ? Mth.hsvToRgb(k / 31f, 0.55f, 1) : Rendu.teinte(i, d.element, 0)));
+            zone(cx, cy, 35, 18, () -> envoyer(Reseau.COULEUR, n), t(Rendu.NOMS_COULEURS[i]));
+        }
+        g.drawString(font, "Effet", ix, y0 + 88, OR);
+        for (int i = 0; i < Donnees.EFFETS.length; i++) {
+            int n = i;
+            boolean ok = d.niveau >= Donnees.EFFETS_NIVEAU[i];
+            bouton(g, ix + i % 2 * 96, y0 + 99 + i / 2 * 18, 93, 16, ok ? Donnees.EFFETS[i] : Donnees.EFFETS[i] + " (niv. " + Donnees.EFFETS_NIVEAU[i] + ")", d.effet == i, ok, () -> envoyer(Reseau.EFFET, n),
+                    t(ok ? "Tout le monde voit cet effet. Il n'ajoute aucun dégât." : "Il faut une épée de niveau " + Donnees.EFFETS_NIVEAU[i] + ".", ok ? ChatFormatting.WHITE : ChatFormatting.RED));
+        }
+        bouton(g, ix, y0 + 177, 190, 15, "Terminé", true, true, () -> styles = false);
+    }
+
+    // ------------------------------------------------------------------ ultime
+
+    private void ultime(GuiGraphics g, Donnees d) {
+        int violet = 0xFFD58CFF;
+        g.drawString(font, "Pouvoirs ultimes", x0 + 8, y0 + 27, violet);
+        String pts = d.pointsUltimes() + (d.pointsUltimes() > 1 ? " points ultimes" : " point ultime");
+        g.drawString(font, pts, x0 + L - 8 - font.width(pts), y0 + 27, d.pointsUltimes() > 0 ? VERT : GRIS);
+        for (fr.rp.epeeflottante.Ultime u : fr.rp.epeeflottante.Ultime.values()) {
+            int n = u.ordinal(), x = x0 + 8 + n * 152, y = y0 + 40, l = 148, rang = d.rang(u);
+            boolean achat = d.achetable(u), plein = rang >= fr.rp.epeeflottante.Ultime.RANG_MAX, actif = d.actif(u);
+            cadre(g, x, y, l, 146, actif ? 0xFF241A33 : CREUX, actif ? violet : BORD);
+            g.pose().pushPose();
+            g.pose().translate(x + 6, y + 6, 0);
+            g.pose().scale(1.5f, 1.5f, 1);
+            g.renderItem(new ItemStack(ICONES_ULTIMES[n]), 0, 0);
+            g.pose().popPose();
+            petit(g, u.nom, x + 35, y + 8, Math.min(1, (l - 40f) / font.width(u.nom)), rang > 0 ? OR : TEXTE);
+            for (int k = 0; k < fr.rp.epeeflottante.Ultime.RANG_MAX; k++) g.fill(x + 35 + k * 14, y + 21, x + 47 + k * 14, y + 26, k < rang ? plein ? OR : violet : BORD);
+            int ly = y + 36;
+            for (FormattedCharSequence s : font.split(Component.literal(u.description), (int) ((l - 12) / 0.75f))) {
+                petit(g, s, x + 6, ly, 0.75f, TEXTE);
+                ly += 8;
+            }
+            ly += 4;
+            int vu = Math.max(1, rang);
+            String[] infos = u == fr.rp.epeeflottante.Ultime.EXPLOSION
+                    ? new String[]{nb(Reglages.CHANCE_EXPLOSION.get() * 100) + " % de chance par coup", "Jusqu'à " + vu + (vu > 1 ? " explosions" : " explosion") + " de suite",
+                    nb(Math.round(d.degatsUltime(u) * 10) / 10.0) + " dégâts, rayon " + nb(Reglages.RAYON_EXPLOSION.get()) + " blocs", "Attente : " + nb(Reglages.DELAI_EXPLOSION.get()) + " s"}
+                    : new String[]{"Jusqu'à " + vu * Reglages.CIBLES_FOUDRE.get() + " cibles", "Sauts de " + nb(Reglages.SAUT_FOUDRE.get()) + " blocs maximum",
+                    nb(Math.round(d.degatsUltime(u) * 10) / 10.0) + " dégâts par cible", "Attente : " + nb(Reglages.DELAI_FOUDRE.get()) + " s"};
+            for (String s : infos) {
+                petit(g, "- " + s, x + 6, ly, 0.75f, 0xFF7FD6E8);
+                ly += 9;
+            }
+            if (!plein) petit(g, u == fr.rp.epeeflottante.Ultime.EXPLOSION ? "Par rang : +1 explosion" : "Par rang : +" + Reglages.CIBLES_FOUDRE.get() + " cibles", x + 6, ly + 2, 0.75f, GRIS);
+            bouton(g, x + 5, y + 126, rang > 0 ? 88 : l - 10, 15, plein ? "Au maximum" : rang == 0 ? "Débloquer (1 point)" : "Améliorer (1 point)", achat, achat, () -> envoyer(Reseau.ULTIME, n),
+                    t(plein ? "Tous les rangs sont débloqués." : achat ? "Clique pour dépenser un point ultime." : "Gagne un niveau pour avoir un nouveau point ultime.", achat ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
+            if (rang > 0) bouton(g, x + 96, y + 126, l - 101, 15, actif ? "Actif" : "Coupé", actif, true, () -> envoyer(Reseau.ULTIME_COUPER, n), t(actif ? "Clique pour le couper." : "Clique pour le réactiver."));
+        }
+        petit(g, "Chaque niveau à partir du " + Reglages.NIVEAU_ULTIME.get() + " donne un point ultime.", x0 + 8, y0 + H - 14, 0.75f, GRIS);
     }
 
     // ------------------------------------------------------------------ orientation
@@ -594,6 +684,8 @@ final class EcranEpee extends Screen {
             case CRIT_CHANCE -> "+" + nb(Reglages.CRIT_PAR_RANG.get() * 100) + " % par rang (actuel : " + nb(d.chanceCritique() * 100) + " %)";
             case CRIT_DEGATS -> "+" + nb(Reglages.CRIT_DEGATS_PAR_RANG.get() * 100) + " % par rang (actuel : x" + nb(d.degatsCritiques()) + ")";
             case BUTIN -> "+" + nb(Reglages.BUTIN_PAR_RANG.get() * 100) + " % par rang (actuel : +" + nb(d.butin() * 100) + " %)";
+            case PARADE -> "+" + nb(Reglages.PARADE_PAR_RANG.get() * 100) + " % de chance par rang (actuel : " + nb(d.chanceParade() * 100) + " %)";
+            case LIEN -> "+" + nb(Reglages.LIEN_PAR_RANG.get() * 100) + " % de dégâts par rang (actuel : +" + nb(d.bonusLien() * 100) + " %), à " + nb(Reglages.LIEN_DISTANCE.get()) + " blocs maximum";
             case VEX -> d.nombre(3) + " vex pendant " + Reglages.DUREE_VEX.get() + " s, toutes les " + nb(d.recharge(3) / 20.0) + " s";
         };
     }
@@ -617,7 +709,37 @@ final class EcranEpee extends Screen {
         for (int i = 0; i < 4; i++) choix(g, d, x + i * 76, y0 + 183, 72, ELEMENTS[i], i == 0 ? null : d.competenceElement(i), d.element == i, Reseau.ELEMENT, i);
     }
 
+    /** Liste des joueurs connectes, pour choisir l'ami du lien. */
+    private void amis(GuiGraphics g, Donnees d) {
+        g.drawString(font, "Lier mon épée à", x0 + 8, y0 + 27, OR);
+        int n = 0;
+        for (var p : minecraft.getConnection().getOnlinePlayers()) {
+            var id = p.getProfile().getId();
+            if (id.equals(minecraft.player.getUUID()) || n >= 21) continue;
+            bouton(g, x0 + 8 + n % 3 * 101, y0 + 40 + n / 3 * 18, 98, 16, p.getProfile().getName(), id.equals(d.ami), true, () -> {
+                Reseau.lier(id);
+                choixAmi = false;
+            });
+            n++;
+        }
+        if (n == 0) g.drawCenteredString(font, "Aucun autre joueur connecté", x0 + L / 2, y0 + 85, SOMBRE);
+        bouton(g, x0 + 8, y0 + 180, 148, 16, "Personne", false, d.ami != null, () -> {
+            Reseau.lier(null);
+            choixAmi = false;
+        });
+        bouton(g, x0 + 160, y0 + 180, 148, 16, "Retour", false, true, () -> choixAmi = false);
+    }
+
     private void cibles(GuiGraphics g, Donnees d) {
+        if (choixAmi) {
+            amis(g, d);
+            return;
+        }
+        boolean lien = d.a(Competence.LIEN);
+        g.drawString(font, "Lien avec un ami", x0 + 162, y0 + 152, OR);
+        bouton(g, x0 + 162, y0 + 163, 146, 16, !lien ? "À débloquer dans l'arbre" : d.ami == null ? "Choisir un ami" : d.amiNom + (Client.lie ? " (actif)" : " (pas actif)"), Client.lie, lien, () -> choixAmi = true,
+                t("Vos épées visent la même cible et font +" + nb(d.bonusLien() * 100) + " % de dégâts. Ton épée n'attaque jamais cet ami."),
+                t("Il faut vous choisir tous les deux et rester à moins de " + nb(Reglages.LIEN_DISTANCE.get()) + " blocs.", ChatFormatting.GRAY));
         boolean auto = d.mode == Donnees.AUTO;
         g.drawString(font, "Monstres", x0 + 8, y0 + 27, OR);
         g.drawString(font, "Autres créatures", x0 + 162, y0 + 27, OR);
@@ -681,7 +803,7 @@ final class EcranEpee extends Screen {
                 z.clic.run();
                 return true;
             }
-            if (onglet == 0 && mx >= x0 + 8 && mx < x0 + 108 && my >= y0 + 27 && my < y0 + (reglage ? 192 : 121)) {
+            if (onglet == 0 && !styles && mx >= x0 + 8 && mx < x0 + 108 && my >= y0 + 27 && my < y0 + (reglage ? 192 : 121)) {
                 tourne = true;
                 return true;
             }
