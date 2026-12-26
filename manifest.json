@@ -1,8 +1,8 @@
 {
-    "version":  "24",
+    "version":  "25",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-26 23:45",
+    "date":  "2026-12-26 23:50",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -1031,10 +1031,10 @@
                      "url":  "https://cdn.modrinth.com/data/DhOXUfnP/versions/TGuBx5Qt/villagertradingplus-forge-mc1.20.1-1.1.1.jar"
                  },
                  {
-                     "file":  "vminus-3.3.2.jar",
-                     "sha1":  "2fcc79a165f88621bd6aa27827422ea36f07b3cc",
-                     "size":  1221242,
-                     "url":  "https://cdn.modrinth.com/data/fWANN5B2/versions/uuJMYLb3/vminus-3.3.2.jar"
+                     "file":  "vminus-3.2.0-forge-1.20.1.jar",
+                     "sha1":  "b39fcade908bafed3d1cb2760e99a1c01646b25e",
+                     "size":  652294,
+                     "url":  "https://cdn.modrinth.com/data/fWANN5B2/versions/lbbFjMHu/vminus-3.2.0-forge-1.20.1.jar"
                  },
                  {
                      "file":  "voicechat-forge-1.20.1-2.6.22.jar",
