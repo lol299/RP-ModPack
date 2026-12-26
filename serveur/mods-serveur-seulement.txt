@@ -23,4 +23,4 @@ https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/compteurmorts-1
 # Detecteur - objet qui fait briller entites, coffres et spawners, commande /detecteur (source : serveur/detecteur)
 https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/detecteur-1.0.0.jar
 # C2ME Forge Portage - generation et chargement des chunks sur plusieurs coeurs (MIT, derive de C2ME-fabric)
-https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/c2meforge-forge-1.20.1-0.2.2.jar
+https://raw.githubusercontent.com/lol299/RP-ModPack/main/serveur/c2meforge-forge-1.20.1-0.2.3.jar
