@@ -1,8 +1,8 @@
 {
-    "version":  "22",
+    "version":  "23",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-26 02:10",
+    "date":  "2026-12-26 23:35",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -35,10 +35,22 @@
                      "url":  "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar"
                  },
                  {
+                     "file":  "ars_elemental-1.20.1-0.6.8.0.jar",
+                     "sha1":  "50b630b6d5ea259c83d736989605ceba32e10f4c",
+                     "size":  1459126,
+                     "url":  "https://edge.forgecdn.net/files/8399/870/ars_elemental-1.20.1-0.6.8.0.jar"
+                 },
+                 {
                      "file":  "ars_nouveau-1.20.1-4.12.7-all.jar",
                      "sha1":  "6c23a97d771ea7ad43bee9bd71d2f2a1f2084170",
                      "size":  12430237,
                      "url":  "https://cdn.modrinth.com/data/TKB6INcv/versions/Hw2aD01e/ars_nouveau-1.20.1-4.12.7-all.jar"
+                 },
+                 {
+                     "file":  "ars_ocultas-1.20.1-1.2.2-all.jar",
+                     "sha1":  "4c10eb7caf380ffaf7ab1317d9783bf4340ac964",
+                     "size":  215015,
+                     "url":  "https://cdn.modrinth.com/data/Tsw8vbks/versions/si2iOQut/ars_ocultas-1.20.1-1.2.2-all.jar"
                  },
                  {
                      "file":  "ATi Structures V1.4.7.jar",
@@ -671,6 +683,12 @@
                      "url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/3tOhOJc4/modernfix-forge-5.29.1%2Bmc1.20.1.jar"
                  },
                  {
+                     "file":  "modonomicon-1.20.1-forge-1.79.3.jar",
+                     "sha1":  "bf2254dfd0d92345b7c7ed9082afb3e6b542ac2a",
+                     "size":  2239688,
+                     "url":  "https://cdn.modrinth.com/data/692GClaE/versions/J0YtwRxM/modonomicon-1.20.1-forge-1.79.3.jar"
+                 },
+                 {
                      "file":  "MoogsStructureLib-forge-1.20-4.1.2.jar",
                      "sha1":  "89b1739e1d4f9d4f9a9857675aef93fe2e251d70",
                      "size":  1189990,
@@ -711,6 +729,12 @@
                      "sha1":  "2fbb5816449fa3762d9e0f47801f6e147201d257",
                      "size":  1877968,
                      "url":  "https://cdn.modrinth.com/data/MPCX6s5C/versions/ZexkJKYT/notenoughanimations-forge-1.12.8-mc1.20.1.jar"
+                 },
+                 {
+                     "file":  "occultism-1.20.1-1.158.0.jar",
+                     "sha1":  "86e5a091b88add6ec3e7f37ee68ead0b2e162f8e",
+                     "size":  3960907,
+                     "url":  "https://cdn.modrinth.com/data/sbJh4AZw/versions/hs5pHmiU/occultism-1.20.1-1.158.0.jar"
                  },
                  {
                      "file":  "OctoLib-FORGE-0.5.0.2+1.20.1.jar",
@@ -855,6 +879,12 @@
                      "sha1":  "c4e288fe487d15404be1584b5922e16bcec1d169",
                      "size":  2097005,
                      "url":  "https://cdn.modrinth.com/data/zV5r3pPn/versions/dLPnlqQ2/skinlayers3d-forge-1.12.0-mc1.20.1.jar"
+                 },
+                 {
+                     "file":  "SmartBrainLib-forge-1.20.1-1.15.jar",
+                     "sha1":  "d278b6ca36075c4d097677345a25751f9aeed3c1",
+                     "size":  362338,
+                     "url":  "https://edge.forgecdn.net/files/5654/964/SmartBrainLib-forge-1.20.1-1.15.jar"
                  },
                  {
                      "file":  "SnowRealMagic-1.20.1-Forge-10.7.0.jar",
