@@ -1,8 +1,8 @@
 {
-    "version":  "23",
+    "version":  "24",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-26 23:35",
+    "date":  "2026-12-26 23:45",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -87,6 +87,12 @@
                      "sha1":  "9df4908f606c6dc62a358b3e04e3fdedba59a12c",
                      "size":  343925,
                      "url":  "https://cdn.modrinth.com/data/uy4Cnpcm/versions/7eS5OIHj/Bookshelf-Forge-1.20.1-20.2.15.jar"
+                 },
+                 {
+                     "file":  "Botania-1.20.1-457-FORGE.jar",
+                     "sha1":  "34f5d9a8469615dadbd3006a2920021212507066",
+                     "size":  12227976,
+                     "url":  "https://edge.forgecdn.net/files/10575/456/Botania-1.20.1-457-FORGE.jar"
                  },
                  {
                      "file":  "Bountiful-6.0.4+1.20.1-forge.jar",
@@ -617,6 +623,12 @@
                      "url":  "https://cdn.modrinth.com/data/DOB2l4oJ/versions/wl68oCTb/libraryferret-forge-1.20.1-4.0.0.jar"
                  },
                  {
+                     "file":  "LibX-1.20.1-5.0.12.jar",
+                     "sha1":  "cbf1d3c63bda4a5e2e8fff8feffa3c7fd38f5acc",
+                     "size":  1253011,
+                     "url":  "https://cdn.modrinth.com/data/qEH6GYul/versions/Lc0q4GAj/LibX-1.20.1-5.0.12.jar"
+                 },
+                 {
                      "file":  "lithostitched-forge-1.20.1-1.4.12.jar",
                      "sha1":  "c8a23f9c1975f11a8d10110aa862251a6043db78",
                      "size":  480788,
@@ -717,6 +729,12 @@
                      "sha1":  "25ffcd175cc03650e38e60d3cb7b3e038d9d3345",
                      "size":  36033850,
                      "url":  "https://cdn.modrinth.com/data/BFbX9xcm/versions/acYEfsJa/mowziesmobs-1.8.2.jar"
+                 },
+                 {
+                     "file":  "MythicBotany-1.20.1-4.0.4.jar",
+                     "sha1":  "b616c118d611459a0711931c51c9c4d41408abb4",
+                     "size":  2233413,
+                     "url":  "https://cdn.modrinth.com/data/7tl2Pt3c/versions/1IR2M8cY/MythicBotany-1.20.1-4.0.4.jar"
                  },
                  {
                      "file":  "naturalist-5.0pre2+forge-1.20.1.jar",
