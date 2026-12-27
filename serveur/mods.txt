@@ -146,6 +146,8 @@ https://cdn.modrinth.com/data/kkmrDlKT/versions/IfcgopfA/TerraBlender-forge-1.20
 https://cdn.modrinth.com/data/8oi3bsk5/versions/WeYhEb5d/Terralith_1.20.x_v2.5.4.jar
 https://cdn.modrinth.com/data/EEIwvQVo/versions/ahvrY85Y/tidal-towns-2.0.jar
 https://cdn.modrinth.com/data/AMCbgyVw/versions/bOsklji6/Tips-Forge-1.20.1-12.1.9.jar
+https://cdn.modrinth.com/data/XZNI4Cpy/versions/XELeoPjZ/toms_storage-1.20-1.7.1.jar
+https://edge.forgecdn.net/files/4813/803/toomanyglyphs-1.20.1-2.3.2.12345.jar
 https://cdn.modrinth.com/data/T8Fpxcl7/versions/wlh6wjOS/toomanypaintings-26.08.16-1.20-forge.jar
 https://cdn.modrinth.com/data/54eqfZSC/versions/miiEOeso/totw_modded-forge-1.20.1-1.0.9.jar
 https://cdn.modrinth.com/data/DjLobEOy/versions/7ZwnSrVW/Towns-and-Towers-1.12-Fabric%2BForge.jar

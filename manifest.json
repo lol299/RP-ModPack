@@ -1,8 +1,8 @@
 {
-    "version":  "27",
+    "version":  "28",
     "minecraft":  "1.20.1",
     "forge":  "47.4.28",
-    "date":  "2026-12-27 00:00",
+    "date":  "2026-12-27 01:21",
     "mods":  [
                  {
                      "file":  "alexsmobs-1.22.9.jar",
@@ -147,12 +147,6 @@
                      "sha1":  "0b782d12b4ac3b03a94c28f32e9b2d5587d1dd50",
                      "size":  341451,
                      "url":  "https://cdn.modrinth.com/data/fALzjamp/versions/4FTDk9wv/Chunky-1.3.146.jar"
-                 },
-                 {
-                     "file":  "Cinematic Interaction-Forge-1.20.1-0.18.30.jar",
-                     "sha1":  "9fb8423c3963ddd3449c480daae7d81e72632762",
-                     "size":  1314545,
-                     "url":  "https://edge.forgecdn.net/files/9345/399/Cinematic%20Interaction-Forge-1.20.1-0.18.30.jar"
                  },
                  {
                      "file":  "citadel-2.6.3-1.20.1.jar",
@@ -435,6 +429,12 @@
                      "sha1":  "6e42883f86871830bd09e1795b2b85bc31cfb162",
                      "size":  1725896,
                      "url":  "https://cdn.modrinth.com/data/H5XMjpHi/versions/JZeQnkgC/firstperson-forge-2.8.0-mc1.20.1.jar"
+                 },
+                 {
+                     "file":  "ForgeGGTU-1.2.6-mc1.20.1.jar",
+                     "sha1":  "0931aeb0f4f0b3d89b29e938bb274667d71e87be",
+                     "size":  3014130,
+                     "url":  "https://cdn.modrinth.com/data/yUGpMO4t/versions/f3UX1c4C/ForgeGGTU-1.2.6%2Bmc1.20.1.jar"
                  },
                  {
                      "file":  "fruitsdelight-1.1.4.jar",
@@ -987,6 +987,18 @@
                      "sha1":  "033d62395ecf7939f82e5a69ef53cf62ad1afb7f",
                      "size":  127186,
                      "url":  "https://cdn.modrinth.com/data/AMCbgyVw/versions/bOsklji6/Tips-Forge-1.20.1-12.1.9.jar"
+                 },
+                 {
+                     "file":  "toms_storage-1.20-1.7.1.jar",
+                     "sha1":  "8b70aed9e35ad78fdc2f9fcb94a29dc64ba8d757",
+                     "size":  520148,
+                     "url":  "https://cdn.modrinth.com/data/XZNI4Cpy/versions/XELeoPjZ/toms_storage-1.20-1.7.1.jar"
+                 },
+                 {
+                     "file":  "toomanyglyphs-1.20.1-2.3.2.12345.jar",
+                     "sha1":  "5adbcc67259deaad1e1625dae3947b415ed81bac",
+                     "size":  102190,
+                     "url":  "https://edge.forgecdn.net/files/4813/803/toomanyglyphs-1.20.1-2.3.2.12345.jar"
                  },
                  {
                      "file":  "toomanypaintings-26.08.16-1.20-forge.jar",
