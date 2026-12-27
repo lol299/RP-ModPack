@@ -1,0 +1,24 @@
+modLoader = "lowcodefml"
+loaderVersion = "[47,)"
+license = "All rights reserved"
+
+[[mods]]
+modId = "poudremeule"
+version = "1.0.0"
+displayName = "Poudre à la meule"
+displayTest = "IGNORE_SERVER_VERSION"
+description = "Moudre du silex dans la meule de Create donne de la poudre à canon (serveur uniquement)."
+
+[[dependencies.poudremeule]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.poudremeule]]
+modId = "create"
+mandatory = true
+versionRange = "[6.0,)"
+ordering = "AFTER"
+side = "BOTH"
